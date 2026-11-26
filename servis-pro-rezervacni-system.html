@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERVIS PRO – Rezervace řemeslných služeb</title>
+<style>
+:root{--ink:#30271f;--muted:#817466;--sand:#f3eee6;--paper:#fffdf9;--line:#e6ddd1;--brown:#9a7655;--brown-dark:#6f5036;--accent:#c58d5b;--soft:#e9dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}.shell{max-width:1120px;margin:auto;padding:28px 22px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em}.mark{width:42px;height:42px;border-radius:13px;background:var(--ink);color:#f8f1e8;display:grid;place-items:center;font-size:20px}.brand span{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:650;margin-top:3px}.demo{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--muted);font-size:12px;background:#faf7f1}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:34px 38px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;box-shadow:0 12px 35px #49351c0b}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--brown);text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}.hero p{color:var(--muted);line-height:1.7;max-width:590px;margin:0}.hero-art{min-height:150px;border-radius:20px;background:linear-gradient(145deg,#e9dfd2,#f7f1e8);display:grid;place-items:center;position:relative;overflow:hidden}.toolbox{width:126px;height:90px;border-radius:14px;background:#8b694a;position:relative;box-shadow:0 15px 25px #51381e2b}.toolbox:before{content:"";position:absolute;width:52px;height:20px;border:6px solid #6f5036;border-bottom:0;border-radius:12px 12px 0 0;left:31px;top:-18px}.toolbox:after{content:"";position:absolute;left:0;right:0;top:24px;height:8px;background:#b58d67}.spark{position:absolute;font-size:26px;color:#987553}.s1{top:22px;left:30px}.s2{bottom:22px;right:28px}
+.content{display:grid;grid-template-columns:1fr 330px;gap:22px;margin-top:22px;align-items:start}.panel,.summary{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 28px #49351c08}.section-head{display:flex;gap:12px;align-items:center;margin-bottom:20px}.num{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--brown-dark);font-size:13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.02em}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.service{border:1px solid var(--line);background:#fffdfa;border-radius:15px;padding:14px;text-align:left;cursor:pointer;transition:.18s}.service:hover,.service.active{border-color:var(--brown);background:#f7f1e9;transform:translateY(-1px)}.service .ico{font-size:21px;display:block;margin-bottom:9px}.service strong{display:block;font-size:13px}.service small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+label{display:block;font-size:12px;font-weight:700;margin:0 0 7px;color:#514538}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdfa;padding:12px 13px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--brown);box-shadow:0 0 0 3px #9a76551a}textarea{min-height:85px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-top:16px}.field.full{grid-column:1/-1}
+.times{display:flex;flex-wrap:wrap;gap:8px}.time{border:1px solid var(--line);border-radius:10px;background:#fffdfa;padding:9px 13px;font-size:12px;cursor:pointer}.time.active,.time:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.submit{width:100%;border:0;border-radius:13px;padding:15px;background:var(--ink);color:#fff8ef;font-weight:750;cursor:pointer;margin-top:20px}.submit:hover{background:var(--brown-dark)}
+.summary{position:sticky;top:18px}.summary h3{margin:0 0 5px;font-size:18px}.summary>p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.summary-card{background:#f5efe7;border-radius:15px;padding:16px;margin-top:18px}.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:9px 0;border-bottom:1px solid #e6dbcd}.sumrow:last-child{border:0}.sumrow span:first-child{color:var(--muted)}.sumrow strong{text-align:right}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}.success{display:none;margin-top:16px;padding:14px;border-radius:13px;background:#edf3e9;color:#3f633e;font-size:13px;line-height:1.5}.footer{text-align:center;color:#968879;font-size:11px;margin-top:24px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:26px}.hero-art{min-height:115px}.content{grid-template-columns:1fr}.summary{position:static}.top{margin-bottom:18px}}
+@media(max-width:520px){.shell{padding:18px 13px 36px}.panel,.summary{padding:19px}.grid,.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.demo{font-size:10px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark">⌁</div><div>SERVIS PRO<span>ŘEMESLNÉ SLUŽBY JEDNODUŠE</span></div></div>
+    <div class="demo">PORTFOLIO DEMO · UKÁZKA REZERVACE</div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">Objednání řemeslníka online</div><h1>Práci vyřešíme.<br>Termín si vyberete.</h1><p>Vyberte si službu, popište, co potřebujete, a navrhněte termín návštěvy. Vše přehledně na jednom místě.</p></div>
+    <div class="hero-art"><span class="spark s1">✦</span><div class="toolbox"></div><span class="spark s2">✧</span></div>
+  </section>
+  <div class="content">
+    <main class="panel">
+      <div class="section-head"><div class="num">01</div><div><h2>Jakou službu potřebujete?</h2><p>Vyberte oblast, se kterou vám máme pomoci.</p></div></div>
+      <div class="grid" id="services">
+        <button class="service active" data-service="Instalatérské práce"><span class="ico">🚿</span><strong>Instalatérské práce</strong><small>Voda, odpady, baterie</small></button>
+        <button class="service" data-service="Elektroinstalace"><span class="ico">⚡</span><strong>Elektroinstalace</strong><small>Opravy a zapojení</small></button>
+        <button class="service" data-service="Montáž dveří a oken"><span class="ico">🚪</span><strong>Montáž dveří a oken</strong><small>Montáž, seřízení, opravy</small></button>
+        <button class="service" data-service="Opravy v domácnosti"><span class="ico">🛠️</span><strong>Opravy v domácnosti</strong><small>Drobné opravy a údržba</small></button>
+        <button class="service" data-service="Topení a vytápění"><span class="ico">♨️</span><strong>Topení a vytápění</strong><small>Radiátory a topné systémy</small></button>
+        <button class="service" data-service="Jiná služba"><span class="ico">＋</span><strong>Jiná služba</strong><small>Popište, co potřebujete</small></button>
+      </div>
+      <div class="section-head" style="margin-top:28px"><div class="num">02</div><div><h2>Popište zakázku</h2><p>Pomůže nám to připravit se na návštěvu.</p></div></div>
+      <div class="field"><label for="details">Co je potřeba opravit nebo namontovat?</label><textarea id="details" placeholder="Např. protéká baterie v kuchyni, potřebuji její opravu..."></textarea></div>
+      <div class="fields">
+        <div class="field"><label for="date">Preferovaný den</label><input id="date" type="date"></div>
+        <div class="field"><label for="time">Preferovaný čas</label><select id="time"><option value="">Vyberte čas</option><option>8:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:00</option></select></div>
+        <div class="field full"><label for="address">Adresa realizace</label><input id="address" placeholder="Ulice, město, PSČ"></div>
+      </div>
+      <div class="section-head" style="margin-top:28px"><div class="num">03</div><div><h2>Kontaktní údaje</h2><p>Kam vám můžeme poslat potvrzení?</p></div></div>
+      <div class="fields">
+        <div class="field"><label for="name">Jméno a příjmení</label><input id="name" placeholder="Vaše jméno"></div>
+        <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" placeholder="+420 000 000 000"></div>
+        <div class="field full"><label for="email">E-mail</label><input id="email" type="email" placeholder="vas@email.cz"></div>
+      </div>
+      <button class="submit" id="send">Odeslat poptávku →</button>
+      <div class="success" id="success">✓ Děkujeme! Vaše ukázková poptávka byla připravena. Toto je pouze portfolio demonstrace – údaje se nikam neodesílají.</div>
+    </main>
+    <aside class="summary">
+      <h3>Vaše poptávka</h3><p>Průběžný přehled zadaných informací.</p>
+      <div class="summary-card">
+        <div class="sumrow"><span>Služba</span><strong id="sumService">Instalatérské práce</strong></div>
+        <div class="sumrow"><span>Termín</span><strong id="sumDate">Nevybrán</strong></div>
+        <div class="sumrow"><span>Čas</span><strong id="sumTime">Nevybrán</strong></div>
+        <div class="sumrow"><span>Adresa</span><strong id="sumAddress">Nevyplněna</strong></div>
+        <div class="sumrow"><span>Kontakt</span><strong id="sumName">Nevyplněn</strong></div>
+      </div>
+      <p class="note">Po odeslání by v ostrém provozu následovalo potvrzení termínu a kontaktování zákazníka. Tato verze slouží jako interaktivní ukázka do portfolia.</p>
+    </aside>
+  </div>
+  <div class="footer">SERVIS PRO · Jednoduché objednání řemeslných služeb</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let service='Instalatérské práce';
+document.querySelectorAll('.service').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.service').forEach(b=>b.classList.remove('active'));btn.classList.add('active');service=btn.dataset.service;$('sumService').textContent=service;}));
+function update(){ $('sumDate').textContent=$('date').value?new Date($('date').value+'T12:00:00').toLocaleDateString('cs-CZ'):'Nevybrán';$('sumTime').textContent=$('time').value||'Nevybrán';$('sumAddress').textContent=$('address').value||'Nevyplněna';$('sumName').textContent=$('name').value||'Nevyplněn';}
+['date','time','address','name'].forEach(id=>$(id).addEventListener('input',update));
+$('date').min=new Date().toISOString().split('T')[0];
+$('send').addEventListener('click',()=>{const required=['details','date','time','address','name','phone','email'];for(const id of required){if(!$(id).value.trim()){ $(id).focus();$(id).reportValidity?.();alert('Prosím vyplňte všechna pole.');return;}}if(!$('email').checkValidity()){alert('Zkontrolujte prosím e-mailovou adresu.');$('email').focus();return;}$('success').style.display='block';$('success').scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script>
+</body></html>
