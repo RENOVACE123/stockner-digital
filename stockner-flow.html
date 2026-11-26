@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKNER FLOW — Firemní přehled</title>
+<style>
+:root{
+ --ink:#17243a;--muted:#758198;--line:#e8edf3;--paper:#f5f7fb;--white:#fff;
+ --blue:#3769e8;--blue2:#2453c7;--cyan:#dff5f4;--teal:#168b87;
+ --green:#16865f;--amber:#b8791b;--red:#cf5a61;--shadow:0 12px 32px rgba(27,45,79,.07);
+ --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:#17243a;color:#fff;padding:27px 18px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 31px}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#78a3ff,#3b67e8);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 18px #10275d}
+.brand strong{display:block;font-size:13px;letter-spacing:1.6px}
+.brand small{display:block;color:#aab8d0;font-size:10px;letter-spacing:2.4px;margin-top:1px}
+.nav-label{color:#8190aa;font-size:10px;letter-spacing:1.7px;font-weight:800;padding:0 12px;margin:9px 0 10px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#aebbd0;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600;transition:.18s}
+.nav button:hover{background:#23344f;color:#fff}
+.nav button.active{background:#2b4165;color:#fff;box-shadow:inset 3px 0 #79a2ff}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto}
+.plan{background:#223651;border:1px solid #334966;border-radius:15px;padding:14px;margin:16px 3px 13px}
+.plan b{font-size:12px}.plan p{font-size:11px;color:#aab8ce;margin:5px 0 11px}
+.plan span{display:inline-block;background:#d9f4e8;color:#17734f;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:800}
+.profile{display:flex;align-items:center;gap:10px;padding:14px 8px 0;border-top:1px solid #30415b}
+.avatar{width:34px;height:34px;border-radius:50%;background:#dce7ff;color:#3159ba;display:grid;place-items:center;font-weight:800}
+.profile b{font-size:12px;display:block}.profile small{font-size:10px;color:#9eacc2}
+main{min-width:0;padding:27px 34px 42px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:850;text-transform:uppercase}
+h1{font-size:27px;letter-spacing:-.8px;margin:4px 0 0}
+.top-right{display:flex;align-items:center;gap:10px}
+.date-chip,.status-chip{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;color:#617089;font-size:12px}
+.primary{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:11px 15px;font-weight:750;box-shadow:0 7px 16px #3769e82b}
+.primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.ghost{border:1px solid var(--line);background:#fff;color:#40506a;padding:9px 12px;border-radius:10px;font-weight:650}
+.page{display:none}.page.active{display:block}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(110deg,#eaf0ff,#eff9fb);border:1px solid #e1e9fa;border-radius:20px;padding:23px 26px;margin-bottom:20px;overflow:hidden}
+.welcome h2{margin:3px 0 5px;font-size:20px;letter-spacing:-.4px}.welcome p{margin:0;color:#6b7890;font-size:12px}
+.welcome-art{width:128px;height:86px;position:relative;flex:none}
+.welcome-art:before,.welcome-art:after{content:"";position:absolute;border-radius:22px;transform:rotate(-13deg)}
+.welcome-art:before{width:88px;height:65px;background:#cbd9ff;right:13px;top:11px}
+.welcome-art:after{width:65px;height:50px;background:#8eb5ed;right:0;top:23px;opacity:.7}
+.spark{position:absolute;z-index:2;right:33px;top:17px;font-size:38px;color:#fff}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:18px 19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:#718099;font-size:11px;font-weight:700}
+.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px}
+.i-blue{background:#eaf0ff;color:#3769e8}.i-teal{background:#e5f7f5;color:#168b87}.i-amber{background:#fff3df;color:#b8791b}.i-green{background:#e4f6ed;color:#16865f}
+.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:9px 0 1px}
+.stat small{color:#8994a7;font-size:10px}.positive{color:var(--green)!important;font-weight:800}
+.main-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);align-items:start}
+.panel{padding:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-head h3{margin:0;font-size:14px;letter-spacing:-.2px}
+.panel-head p{margin:3px 0 0;color:#8a95a7;font-size:11px}
+.link{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:800}
+.activity{display:grid;gap:0}
+.activity-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f6}
+.activity-row:last-child{border-bottom:0}
+.activity-dot{width:31px;height:31px;flex:none;border-radius:10px;display:grid;place-items:center;background:#edf2ff;color:#416be1}
+.activity-row b{font-size:11px;display:block}.activity-row p{font-size:10px;color:#8590a2;margin:2px 0 0}
+.activity-row time{margin-left:auto;white-space:nowrap;color:#9aa3b1;font-size:10px}
+.flow-list{display:grid;gap:11px}
+.flow-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #edf0f5;border-radius:12px}
+.flow-symbol{width:34px;height:34px;display:grid;place-items:center;background:#edf5ff;border-radius:10px;color:#416be1}
+.flow-item b{font-size:11px;display:block}.flow-item small{font-size:10px;color:#8792a4}
+.switch{margin-left:auto;width:36px;height:21px;border:0;border-radius:20px;background:#dce2eb;padding:3px;transition:.2s}
+.switch:after{content:"";display:block;width:15px;height:15px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0002}
+.switch.on{background:#4b78e9}.switch.on:after{transform:translateX(15px)}
+.table-card{padding:0;overflow:hidden}
+.table-head{padding:19px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.table-head h3{margin:0;font-size:14px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;color:#8994a7;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;background:#fafbfd;padding:12px 20px}
+td{padding:14px 20px;border-top:1px solid #f0f2f6;font-size:11px;color:#4f5d73}
+td b{color:#26364f;font-size:11px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;background:#edf2ff;color:#416be1}
+.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.pill.green{background:#e5f6ed;color:#16865f}.pill.orange{background:#fff3df;color:#b8791b}.pill.gray{background:#eff1f4;color:#738097}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.search{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;min-width:210px;color:#40506a;outline:none}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:#8ba8f5;box-shadow:0 0 0 3px #3769e817;outline:none}
+.task-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.task-card{padding:16px}
+.task-card h4{margin:11px 0 5px;font-size:12px}
+.task-card p{color:#8994a7;font-size:10px;margin:0 0 14px}
+.task-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f2f6;padding-top:11px;font-size:10px;color:#8290a4}
+.automation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.auto-card{padding:19px}
+.auto-head{display:flex;align-items:center;gap:11px}
+.auto-head .flow-symbol{width:40px;height:40px}
+.auto-head h3{margin:0;font-size:13px}.auto-head small{color:#8792a4;font-size:10px}
+.auto-card p{color:#748197;font-size:11px;min-height:34px}
+.auto-actions{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #eff2f6;padding-top:13px}
+.secondary{background:#edf2ff;border:0;border-radius:9px;padding:8px 11px;color:#3769e8;font-size:10px;font-weight:800}
+.chart{height:175px;display:flex;align-items:end;gap:13px;padding:14px 5px 0;border-bottom:1px solid var(--line)}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.bar{width:min(28px,70%);background:linear-gradient(180deg,#83a6ff,#426fe7);border-radius:7px 7px 2px 2px;min-height:8px}
+.bar-wrap small{color:#8994a7;font-size:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:10px;font-weight:800;color:#68768d}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:#31415a}
+.field textarea{min-height:80px;resize:vertical}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#13213c80;z-index:20;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;width:min(520px,100%);border-radius:20px;padding:23px;box-shadow:0 24px 70px #10204040}
+.modal h3{margin:0 0 5px;font-size:17px}.modal>p{margin:0 0 18px;color:#8792a4;font-size:11px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.toast{position:fixed;right:24px;bottom:24px;background:#17243a;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px #17243a40;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:30;font-size:12px}
+.toast.show{opacity:1;transform:translateY(0)}
+.empty{padding:35px;text-align:center;color:#8994a7}
+.footer-note{text-align:center;color:#9aa4b4;font-size:10px;margin-top:28px}
+@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:24px}.main-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{height:auto;min-height:0;position:relative;padding:15px}.brand{padding:0 5px 12px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.nav button .ico{display:none}main{padding:20px 14px}.topbar{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.welcome{padding:18px}.welcome-art{display:none}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:23px}.task-grid,.automation-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">S</div><div><strong>STOCKNER</strong><small>FLOW</small></div></div>
+ <div class="nav-label">PRACOVNÍ PROSTOR</div>
+ <nav class="nav" aria-label="Hlavní navigace">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Přehled</button>
+  <button data-page="leads"><span class="ico">↗</span>Poptávky</button>
+  <button data-page="customers"><span class="ico">◎</span>Zákazníci</button>
+  <button data-page="tasks"><span class="ico">✓</span>Úkoly</button>
+  <button data-page="automations"><span class="ico">⌘</span>Automatizace</button>
+  <button data-page="stats"><span class="ico">▥</span>Statistiky</button>
+ </nav>
+ <div class="side-bottom">
+  <div class="plan"><b>Demo pracovní prostor</b><p>Ukázková verze bez připojeného serveru.</p><span>● BEZ PŘIHLÁŠENÍ</span></div>
+  <div class="profile"><div class="avatar">SD</div><div><b>STOCKNER DIGITAL</b><small>Ukázkový účet</small></div></div>
+ </div>
+</aside>
+<main>
+ <header class="topbar">
+  <div><div class="eyebrow">STOCKNER DIGITAL / FLOW</div><h1 id="page-title">Přehled</h1></div>
+  <div class="top-right"><div class="date-chip" id="today">Dnes</div><button class="primary" id="quick-add">＋ Nová poptávka</button></div>
+ </header>
+
+ <section class="page active" id="page-dashboard">
+  <div class="welcome"><div><div class="eyebrow">VÍTEJTE ZPĚT</div><h2>Všechno důležité na jednom místě.</h2><p>Spravujte firemní požadavky, zákazníky a každodenní úkoly přehledně.</p></div><div class="welcome-art"><span class="spark">✦</span></div></div>
+  <div class="grid stats">
+   <div class="card stat"><div class="stat-top">Nové poptávky <span class="stat-icon i-blue">↗</span></div><strong id="stat-leads">12</strong><small><span class="positive">+3</span> za posledních 7 dní</small></div>
+   <div class="card stat"><div class="stat-top">Aktivní zákazníci <span class="stat-icon i-teal">◎</span></div><strong id="stat-customers">48</strong><small>V ukázkové databázi</small></div>
+   <div class="card stat"><div class="stat-top">Otevřené úkoly <span class="stat-icon i-amber">✓</span></div><strong id="stat-tasks">7</strong><small>2 mají blízký termín</small></div>
+   <div class="card stat"><div class="stat-top">Spuštěné procesy <span class="stat-icon i-green">⌘</span></div><strong id="stat-runs">26</strong><small><span class="positive">+8</span> tento týden</small></div>
+  </div>
+  <div class="grid main-grid">
+   <div class="card panel"><div class="panel-head"><div><h3>Poslední aktivita</h3><p>Co se ve firmě právě děje</p></div><button class="link" data-go="leads">Zobrazit vše →</button></div><div class="activity" id="activity-list"></div></div>
+   <div class="card panel"><div class="panel-head"><div><h3>Rychlé automatizace</h3><p>Zapněte proces jedním kliknutím</p></div><button class="link" data-go="automations">Všechny →</button></div><div class="flow-list" id="quick-flows"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-leads">
+  <div class="panel-head"><div><h3>Správa poptávek</h3><p>Všechny požadavky na jednom místě.</p></div><div class="toolbar"><input class="search" id="lead-search" placeholder="Hledat poptávku…"><button class="primary" id="add-lead">＋ Přidat poptávku</button></div></div>
+  <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Zákazník</th><th>Předmět</th><th>Datum</th><th>Priorita</th><th>Stav</th><th></th></tr></thead><tbody id="leads-table"></tbody></table></div></div>
+ </section>
+
+ <section class="page" id="page-customers">
+  <div class="panel-head"><div><h3>Kontakty a zákazníci</h3><p>Přehled vztahů a kontaktních údajů.</p></div><div class="toolbar"><input class="search" id="customer-search" placeholder="Hledat zákazníka…"><button class="primary" id="add-customer">＋ Přidat zákazníka</button></div></div>
+  <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Jméno</th><th>Společnost</th><th>E-mail</th><th>Telefon</th><th>Typ</th></tr></thead><tbody id="customers-table"></tbody></table></div></div>
+ </section>
+
+ <section class="page" id="page-tasks">
+  <div class="panel-head"><div><h3>Úkoly týmu</h3><p>Naplánujte práci a sledujte její průběh.</p></div><button class="primary" id="add-task">＋ Nový úkol</button></div>
+  <div class="grid task-grid" id="tasks-grid"></div>
+ </section>
+
+ <section class="page" id="page-automations">
+  <div class="panel-head"><div><h3>Automatizační centrum</h3><p>Zapněte procesy a spusťte jejich ukázkový průběh.</p></div><span class="status-chip">● Vše běží lokálně v demo režimu</span></div>
+  <div class="grid automation-grid" id="automation-grid"></div>
+ </section>
+
+ <section class="page" id="page-stats">
+  <div class="panel-head"><div><h3>Výkonnostní přehled</h3><p>Modelová data pro demonstraci fungování systému.</p></div><span class="status-chip">Posledních 7 dní</span></div>
+  <div class="grid stats">
+   <div class="card stat"><div class="stat-top">Vyřízené požadavky <span class="stat-icon i-green">✓</span></div><strong>84 %</strong><small>Modelová úspěšnost</small></div>
+   <div class="card stat"><div class="stat-top">Průměrná reakce <span class="stat-icon i-blue">◷</span></div><strong>18 min</strong><small>Simulovaný údaj</small></div>
+   <div class="card stat"><div class="stat-top">Ušetřený čas <span class="stat-icon i-teal">⌁</span></div><strong>6,5 h</strong><small>Odhad v demo scénáři</small></div>
+   <div class="card stat"><div class="stat-top">Dokončené úkoly <span class="stat-icon i-amber">☑</span></div><strong id="done-count">14</strong><small>V ukázkovém přehledu</small></div>
+  </div>
+  <div class="card panel"><div class="panel-head"><div><h3>Aktivita během týdne</h3><p>Počet zpracovaných událostí</p></div></div><div class="chart" id="chart"></div></div>
+ </section>
+ <div class="footer-note">STOCKNER FLOW · Ukázková aplikace STOCKNER DIGITAL · Data se ukládají pouze v tomto prohlížeči.</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop"><div class="modal"><h3 id="modal-title">Nová položka</h3><p id="modal-subtitle">Vyplňte základní údaje.</p><form id="modal-form"><div id="modal-fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="ghost" id="modal-cancel">Zrušit</button><button type="submit" class="primary">Uložit</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const demoLeads=[
+ {name:"Anna Novotná",subject:"Poptávka firemního webu",date:"Dnes, 09:42",priority:"Vysoká",status:"Nová"},
+ {name:"Petr Dvořák",subject:"Servisní spolupráce",date:"Dnes, 08:15",priority:"Střední",status:"Zpracovává se"},
+ {name:"Studio Forma",subject:"Cenová nabídka",date:"Včera, 15:30",priority:"Nízká",status:"Čeká na odpověď"},
+ {name:"Martin Král",subject:"Automatizace objednávek",date:"Včera, 11:06",priority:"Vysoká",status:"Nová"},
+ {name:"Eva Malá",subject:"Úprava rezervačního systému",date:"24. 11. 2026",priority:"Střední",status:"Dokončeno"}
+];
+const demoCustomers=[
+ {name:"Anna Novotná",company:"Ateliér AN",email:"anna@atelier-demo.cz",phone:"+420 601 234 567",type:"Klient"},
+ {name:"Petr Dvořák",company:"Dvořák servis",email:"petr@servis-demo.cz",phone:"+420 602 345 678",type:"Partner"},
+ {name:"Martin Král",company:"MK Solutions",email:"martin@mk-demo.cz",phone:"+420 603 456 789",type:"Klient"},
+ {name:"Eva Malá",company:"Studio Malá",email:"eva@studio-demo.cz",phone:"+420 604 567 890",type:"Klient"},
+ {name:"Tomáš Veselý",company:"Veselý & syn",email:"tomas@firma-demo.cz",phone:"+420 605 678 901",type:"Kontakt"}
+];
+const demoTasks=[
+ {title:"Připravit cenovou nabídku",desc:"Ateliér AN · Webová prezentace",due:"Dnes",status:"Probíhá"},
+ {title:"Zavolat novému zájemci",desc:"Martin Král · Automatizace",due:"Dnes",status:"Nový"},
+ {title:"Zkontrolovat podklady",desc:"Dvořák servis · Spolupráce",due:"Zítra",status:"Probíhá"},
+ {title:"Odeslat návrh řešení",desc:"Studio Forma · Konzultace",due:"27. 11.",status:"Nový"},
+ {title:"Uzavřít požadavek",desc:"Eva Malá · Rezervace",due:"Hotovo",status:"Dokončeno"}
+];
+const flows=[
+ {id:"new-lead",icon:"↗",name:"Nová poptávka",desc:"Přidá příchozí požadavek do seznamu a označí ho jako nový.",on:true},
+ {id:"welcome",icon:"✉",name:"Uvítací potvrzení",desc:"Nasimuluje potvrzení, že požadavek byl přijat a čeká na zpracování.",on:true},
+ {id:"task",icon:"✓",name:"Vytvoření úkolu",desc:"Z nového požadavku vytvoří navazující úkol pro tým.",on:false},
+ {id:"priority",icon:"⚑",name:"Kontrola priority",desc:"Přiřadí požadavku prioritu podle zvoleného typu a naléhavosti.",on:true}
+];
+let leads=JSON.parse(localStorage.getItem("sf_leads")||"null")||demoLeads;
+let customers=JSON.parse(localStorage.getItem("sf_customers")||"null")||demoCustomers;
+let tasks=JSON.parse(localStorage.getItem("sf_tasks")||"null")||demoTasks;
+let runs=Number(localStorage.getItem("sf_runs")||26);
+let activity=[
+ {icon:"↗",title:"Přijata nová poptávka",desc:"Anna Novotná · Poptávka firemního webu",time:"Před 18 min"},
+ {icon:"✓",title:"Úkol byl aktualizován",desc:"Připravit cenovou nabídku",time:"Před 42 min"},
+ {icon:"⌘",title:"Automatizace dokončena",desc:"Uvítací potvrzení · Demo režim",time:"Před 1 h"}
+];
+function save(){localStorage.setItem("sf_leads",JSON.stringify(leads));localStorage.setItem("sf_customers",JSON.stringify(customers));localStorage.setItem("sf_tasks",JSON.stringify(tasks));localStorage.setItem("sf_runs",runs)}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("#page-"+page).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={dashboard:"Přehled",leads:"Poptávky",customers:"Zákazníci",tasks:"Úkoly",automations:"Automatizace",stats:"Statistiky"};$("#page-title").textContent=names[page];render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function render(){
+ $("#stat-leads").textContent=leads.length+7;$("#stat-customers").textContent=customers.length+43;$("#stat-tasks").textContent=tasks.filter(t=>t.status!=="Dokončeno").length+2;$("#stat-runs").textContent=runs;
+ $("#activity-list").innerHTML=activity.slice(0,5).map(a=>`<div class="activity-row"><div class="activity-dot">${a.icon}</div><div><b>${a.title}</b><p>${a.desc}</p></div><time>${a.time}</time></div>`).join("");
+ $("#quick-flows").innerHTML=flows.slice(0,3).map(f=>`<div class="flow-item"><div class="flow-symbol">${f.icon}</div><div><b>${f.name}</b><small>${f.on?"Aktivní":"Pozastaveno"}</small></div><button class="switch ${f.on?"on":""}" data-toggle="${f.id}" aria-label="Přepnout ${f.name}"></button></div>`).join("");
+ document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleFlow(b.dataset.toggle));
+ renderLeads($("#lead-search")?.value||"");renderCustomers($("#customer-search")?.value||"");renderTasks();renderFlows();
+ $("#done-count").textContent=tasks.filter(t=>t.status==="Dokončeno").length+9;
+ $("#chart").innerHTML=[36,54,43,72,61,88,68].map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${v}%"></div><small>${["PO","ÚT","ST","ČT","PÁ","SO","NE"][i]}</small></div>`).join("");
+}
+function pill(status){let c=status==="Dokončeno"?"green":status==="Nová"||status==="Nový"?"orange":status==="Zpracovává se"||status==="Probíhá"?"":"gray";return `<span class="pill ${c}">${status}</span>`}
+function renderLeads(q=""){let rows=leads.filter(x=>(x.name+x.subject).toLowerCase().includes(q.toLowerCase()));$("#leads-table").innerHTML=rows.length?rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.subject)}</td><td>${esc(x.date)}</td><td>${pill(x.priority==="Vysoká"?"Vysoká":x.priority)}</td><td>${pill(x.status)}</td><td><button class="link" data-lead-status="${i}">Změnit stav</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">Žádná poptávka nebyla nalezena.</td></tr>`;
+ document.querySelectorAll("[data-lead-status]").forEach(b=>b.onclick=()=>{let x=rows[Number(b.dataset.leadStatus)];let idx=leads.indexOf(x);let states=["Nová","Zpracovává se","Čeká na odpověď","Dokončeno"];x.status=states[(states.indexOf(x.status)+1)%states.length];save();render();toast("Stav poptávky byl změněn.")})}
+function renderCustomers(q=""){let rows=customers.filter(x=>(x.name+x.company+x.email).toLowerCase().includes(q.toLowerCase()));$("#customers-table").innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.company)}</td><td>${esc(x.email)}</td><td>${esc(x.phone)}</td><td>${pill(x.type)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">Žádný zákazník nebyl nalezen.</td></tr>`}
+function renderTasks(){$("#tasks-grid").innerHTML=tasks.map((t,i)=>`<div class="card task-card"><span class="pill ${t.status==="Dokončeno"?"green":t.status==="Nový"?"orange":""}">${t.status}</span><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p><div class="task-foot"><span>◷ ${esc(t.due)}</span><button class="link" data-task="${i}">${t.status==="Dokončeno"?"Vrátit zpět":"Dokončit ✓"}</button></div></div>`).join("");document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{let t=tasks[Number(b.dataset.task)];t.status=t.status==="Dokončeno"?"Probíhá":"Dokončeno";save();render();toast("Úkol byl aktualizován.")})}
+function renderFlows(){$("#automation-grid").innerHTML=flows.map(f=>`<div class="card auto-card"><div class="auto-head"><div class="flow-symbol">${f.icon}</div><div><h3>${f.name}</h3><small>${f.on?"● Aktivní":"○ Pozastaveno"}</small></div><button class="switch ${f.on?"on":""}" data-toggle="${f.id}" aria-label="Přepnout ${f.name}"></button></div><p>${f.desc}</p><div class="auto-actions"><span class="status-chip">Demo proces</span><button class="secondary" data-run="${f.id}">▶ Spustit ukázku</button></div></div>`).join("");document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleFlow(b.dataset.toggle));document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runFlow(b.dataset.run))}
+function toggleFlow(id){let f=flows.find(x=>x.id===id);f.on=!f.on;render();toast(`${f.name}: ${f.on?"zapnuto":"pozastaveno"}.`)}
+function runFlow(id){let f=flows.find(x=>x.id===id);if(!f.on){toast("Nejdřív tuto automatizaci zapněte.");return}runs++;save();activity.unshift({icon:f.icon,title:"Automatizace spuštěna",desc:f.name+" · Ukázkový proces úspěšně dokončen",time:"Právě teď"});if(id==="task"){tasks.unshift({title:"Zpracovat novou poptávku",desc:"Automaticky vytvořený úkol · Demo",due:"Dnes",status:"Nový"});save()}if(id==="new-lead"){leads.unshift({name:"Nový demo zájemce",subject:"Testovací poptávka",date:"Právě teď",priority:"Střední",status:"Nová"});save()}render();toast("Hotovo! Ukázkový proces proběhl.");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const backdrop=$("#modal-backdrop"),fields=$("#modal-fields");let modalType="";
+function field(label,name,placeholder,type="text",full=false){return `<div class="field ${full?"full":""}"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" required></div>`}
+function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option>${o}</option>`).join("")}</select></div>`}
+function openModal(type){modalType=type;const configs={
+ lead:{title:"Nová poptávka",sub:"Přidejte ukázkový požadavek do evidence.",html:field("Jméno zákazníka","name","Např. Jana Nová")+field("Předmět poptávky","subject","O co má zákazník zájem?")+selectField("Priorita","priority",["Střední","Vysoká","Nízká"])+selectField("Stav","status",["Nová","Zpracovává se","Čeká na odpověď","Dokončeno"])},
+ customer:{title:"Nový zákazník",sub:"Uložte kontakt do lokální demo evidence.",html:field("Jméno","name","Jméno a příjmení")+field("Společnost","company","Název firmy")+field("E-mail","email","jmeno@email.cz","email")+field("Telefon","phone","+420…")+selectField("Typ kontaktu","type",["Klient","Partner","Kontakt"])},
+ task:{title:"Nový úkol",sub:"Vytvořte úkol pro ukázkový tým.",html:field("Název úkolu","title","Co je potřeba udělat?")+field("Popis","desc","Krátký popis")+field("Termín","due","Např. Zítra")+selectField("Stav","status",["Nový","Probíhá","Dokončeno"])}
+};let c=configs[type];$("#modal-title").textContent=c.title;$("#modal-subtitle").textContent=c.sub;fields.innerHTML=c.html;backdrop.classList.add("show")}
+function closeModal(){backdrop.classList.remove("show")}
+$("#modal-cancel").onclick=closeModal;backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
+$("#modal-form").onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(modalType==="lead"){leads.unshift({...d,date:"Právě teď"});activity.unshift({icon:"↗",title:"Přidána nová poptávka",desc:d.name+" · "+d.subject,time:"Právě teď"});toast("Poptávka byla přidána.")}if(modalType==="customer"){customers.unshift(d);toast("Zákazník byl přidán.")}if(modalType==="task"){tasks.unshift(d);toast("Úkol byl vytvořen.")}save();closeModal();e.target.reset();render()};
+$("#quick-add").onclick=()=>openModal("lead");$("#add-lead").onclick=()=>openModal("lead");$("#add-customer").onclick=()=>openModal("customer");$("#add-task").onclick=()=>openModal("task");
+$("#lead-search").addEventListener("input",e=>renderLeads(e.target.value));$("#customer-search").addEventListener("input",e=>renderCustomers(e.target.value));
+const now=new Date();$("#today").textContent=now.toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+render();
+</script>
+</body>
+</html>
