@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12171C">
+<title>Autoservis Hájek – co se s vaším autem děje?</title>
+<meta name="description" content="Vyberte, co se s autem děje, a zjistíte, co to může být, kolik to stojí a jestli se s tím dá jet.">
+<!-- Ukázkový web s vymyšlenou firmou: vyhledávače ho neindexují. U skutečného klienta tento řádek smaž. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23CFEF3A'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Autoservis Hájek","telephone":"+420777123456","address":{"@type":"PostalAddress","streetAddress":"Průmyslová 5","addressLocality":"Vaše město","addressCountry":"CZ"},"openingHours":["Mo-Fr 07:30-17:00"]}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#12171C; --paper:#F1F3EF; --accent:#CFEF3A; --grey:#5B6571; --rule:#C9CEC8; --err:#B3261E;
+    --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:72px; --ring:3px solid var(--ink); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 18px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+  .mono { font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:var(--ring); outline-offset:3px; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 var(--s4); }
+  header .wrap { display:flex; justify-content:space-between; align-items:baseline; gap:var(--s3); padding-top:var(--s4); padding-bottom:var(--s4); border-bottom:1px solid var(--ink); }
+  .brand { font-weight:600; font-size:1.15rem; text-decoration:none; letter-spacing:-.01em; }
+  .hdr { font-size:.92rem; text-align:right; }
+  .hdr a { font-weight:500; }
+  .hdr small { display:block; color:var(--grey); font-size:.85rem; }
+
+  .tool { display:grid; grid-template-columns:5fr 7fr; gap:var(--s5); padding:var(--s5) 0 var(--s6); align-items:start; }
+  h1 { font:600 clamp(2.5rem,6.4vw,5.4rem)/1 "IBM Plex Sans",system-ui,sans-serif; letter-spacing:-.035em; margin:0 0 var(--s3); }
+  .lead { color:var(--grey); max-width:38ch; margin:0 0 var(--s4); }
+  .sy-list { list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule); }
+  .sy { display:grid; grid-template-columns:2.4rem 1fr; gap:var(--s2); width:100%; text-align:left; padding:14px 8px; min-height:52px; background:none; border:0; border-top:1px solid var(--rule); font:inherit; color:inherit; cursor:pointer; align-items:baseline; }
+  .sy span { color:var(--grey); font-size:.85rem; }
+  .sy:hover { background:rgba(18,23,28,.05); }
+  .sy[aria-pressed="true"] { background:var(--accent); font-weight:600; }
+  .sy[aria-pressed="true"] span { color:var(--ink); }
+
+  .panel { position:sticky; top:var(--s4); border-top:4px solid var(--ink); padding-top:var(--s3); scroll-margin-top:var(--s3); }
+  .car { width:100%; height:auto; display:block; margin-bottom:var(--s3); }
+  .car .line { fill:none; stroke:var(--ink); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+  #dotg { transition:transform .55s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  .dot { fill:var(--accent); stroke:var(--ink); stroke-width:3; }
+  .ring { fill:none; stroke:var(--ink); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:pulse 1.8s ease-out infinite; }
+  @keyframes pulse { from { transform:scale(1); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
+  .empty { color:var(--grey); margin:0; max-width:46ch; }
+  .res h2 { font:600 clamp(1.6rem,3vw,2.2rem)/1.1 "IBM Plex Sans",sans-serif; letter-spacing:-.02em; margin:0 0 var(--s3); }
+  .row { display:grid; grid-template-columns:9.5rem 1fr; gap:var(--s3); padding:14px 0; border-top:1px solid var(--rule); }
+  .row dt { color:var(--grey); font-size:.88rem; padding-top:3px; }
+  .row dd { margin:0; }
+  .row ul { margin:0; padding-left:1.1em; }
+  .badge { display:inline-block; padding:4px 12px; font-weight:600; border:2px solid var(--ink); }
+  .b-ano { background:var(--accent); } .b-opatrne { background:#fff; } .b-ne { background:var(--ink); color:var(--accent); }
+  .price { font-size:1.35rem; font-weight:500; }
+  .disc { color:var(--grey); font-size:.88rem; margin:var(--s3) 0 0; }
+  .acts { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 var(--s4); background:var(--ink); color:var(--paper); font:600 1rem "IBM Plex Sans",sans-serif; border:2px solid var(--ink); text-decoration:none; cursor:pointer; }
+  .btn:hover { background:var(--accent); color:var(--ink); }
+  .btn.alt { background:transparent; color:var(--ink); }
+  .btn.alt:hover { background:var(--ink); color:var(--accent); }
+  .btn:disabled { opacity:.55; cursor:wait; }
+
+  section { padding:var(--s6) 0; border-top:1px solid var(--ink); }
+  h2.sec { font:600 clamp(1.8rem,4vw,3rem)/1.05 "IBM Plex Sans",sans-serif; letter-spacing:-.03em; margin:0 0 var(--s4); }
+  .jobs { list-style:none; margin:0; padding:0; max-width:880px; }
+  .jobs li { display:grid; grid-template-columns:1fr 8rem 9rem; gap:var(--s3); padding:16px 0; border-top:1px solid var(--rule); align-items:baseline; }
+  .jobs li:last-child { border-bottom:1px solid var(--rule); }
+  .jobs .t { color:var(--grey); font-size:.9rem; } .jobs .p { text-align:right; }
+  .note { color:var(--grey); font-size:.9rem; margin:var(--s3) 0 0; max-width:60ch; }
+
+  .pledge { font:600 clamp(2.2rem,6vw,5rem)/1.02 "IBM Plex Sans",sans-serif; letter-spacing:-.035em; max-width:17ch; margin:0 0 var(--s5); }
+  mark { background:linear-gradient(var(--accent),var(--accent)) 0 90%/100% 40% no-repeat; color:inherit; transition:background-size .9s ease .3s; }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s4); border-top:1px solid var(--ink); padding-top:var(--s3); }
+  .facts b { display:block; font-weight:500; margin-bottom:var(--s1); } .facts span { color:var(--grey); font-size:.95rem; }
+
+  .contact { display:grid; grid-template-columns:5fr 7fr; gap:var(--s5); }
+  .info p { margin:0 0 var(--s3); } .info small { display:block; color:var(--grey); font-size:.85rem; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+  .fields .full { grid-column:1 / -1; }
+  label { display:grid; gap:6px; font-weight:500; font-size:.95rem; }
+  input, select, textarea { font:inherit; padding:12px; min-height:48px; border:1px solid var(--ink); border-radius:0; background:#fff; color:var(--ink); }
+  textarea { min-height:110px; resize:vertical; }
+  [aria-invalid="true"] { border:2px solid var(--err); }
+  .err { color:var(--err); font-size:.88rem; min-height:1.2em; font-weight:500; }
+  .hp { position:absolute; left:-9999px; }
+  .status { margin:var(--s3) 0 0; min-height:1.4em; font-weight:500; }
+  .ok h3 { font:600 clamp(1.8rem,4vw,2.8rem)/1.1 "IBM Plex Sans",sans-serif; margin:0 0 var(--s3); }
+
+  .carwrap { animation:drive 1.3s cubic-bezier(.15,.8,.2,1) both; }
+  .carbody { animation:idle 1.4s ease-in-out 1.4s infinite; }
+  .wheel { transform-box:fill-box; transform-origin:center; animation:spin .35s linear 4, spin 3.2s linear 1.4s infinite; }
+  .arm { transform-box:fill-box; transform-origin:0% 100%; animation:wave 1.8s ease-in-out infinite; }
+  .mech.busy .arm { animation-duration:.55s; }
+  @keyframes drive { from { transform:translateX(-760px); } to { transform:none; } }
+  @keyframes idle { 50% { transform:translateY(1.6px); } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes wave { 0%,100% { transform:rotate(-10deg); } 50% { transform:rotate(14deg); } }
+  @keyframes blink { 50% { opacity:.15; } }
+  @keyframes rise { from { transform:translateY(0); opacity:1; } to { transform:translateY(-34px); opacity:0; } }
+  @keyframes shake { 0%,100% { transform:translateX(-2px); } 50% { transform:translateX(2px); } }
+  @keyframes draw { from { stroke-dashoffset:60; } to { stroke-dashoffset:0; } }
+  .car .lamp { fill:var(--accent); }
+  .fxs { fill:none; stroke:var(--ink); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .fxf { fill:var(--accent); stroke:var(--ink); stroke-width:2.5; }
+  .blink { animation:blink .8s ease-in-out infinite; }
+  .spark { animation:blink .3s ease-in-out infinite; }
+  .shake { animation:shake .25s linear infinite; }
+  .puffs circle { animation:rise 1.8s ease-out infinite; }
+  .spin2 { transform-box:fill-box; transform-origin:center; animation:spin 3s linear infinite; }
+  .draw { stroke-dasharray:60; animation:draw .7s ease-out both; }
+  .quote { margin:0 0 var(--s3); font-size:.9rem; color:var(--grey); }
+  .live { margin:0 0 var(--s4); font-size:.9rem; display:flex; align-items:center; }
+  .led { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--grey); margin-right:8px; flex:none; }
+  .led.on { background:var(--accent); box-shadow:0 0 0 2px var(--ink); animation:blink 1.8s ease-in-out infinite; }
+  .js .jobs li { opacity:0; transform:translateY(14px); transition:opacity .5s ease var(--d,0s), transform .5s ease var(--d,0s); }
+  .js .jobs.in li { opacity:1; transform:none; }
+  .js .pledge:not(.in) mark { background-size:0% 40%; }
+
+  footer { border-top:1px solid var(--ink); padding:var(--s4) 0 var(--s5); color:var(--grey); font-size:.88rem; }
+  .callbar { display:none; }
+
+  @media (max-width:900px) {
+    .tool, .contact { grid-template-columns:1fr; gap:var(--s4); }
+    .panel { position:static; }
+    .row { grid-template-columns:1fr; gap:2px; }
+    .jobs li { grid-template-columns:1fr auto; } .jobs .t { grid-column:1; grid-row:2; } .jobs .p { grid-row:1; grid-column:2; }
+    .facts { grid-template-columns:1fr; }
+    .hdr small { display:none; }
+    .callbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:10; min-height:56px; align-items:center; justify-content:center; background:var(--ink); color:var(--accent); font-weight:600; text-decoration:none; }
+    footer { padding-bottom:88px; }
+  }
+  @media (max-width:520px) { body { font-size:17px; } .fields { grid-template-columns:1fr; } .wrap { padding:0 var(--s3); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } #dotg { transition:none; } .ring, .carwrap, .carbody, .wheel, .arm, .blink, .spark, .shake, .puffs circle, .spin2, .draw, .led { animation:none !important; } .js .jobs li { opacity:1; transform:none; transition:none; } .js .pledge:not(.in) mark { background-size:100% 40%; } }
+  /* Mobil a dotyková zařízení */
+  html { -webkit-text-size-adjust:100%; }
+  body { overflow-x:clip; -webkit-tap-highlight-color:rgba(18,23,28,.12); }
+  a, button, summary, label { touch-action:manipulation; }
+  .hdr a { display:inline-block; padding:10px 0; }
+  .only-m { display:none; }
+  @media (hover:none) {
+    .sy:not([aria-pressed="true"]):hover { background:none; }
+    .btn:not(.alt):hover { background:var(--ink); color:var(--paper); }
+    .btn.alt:hover { background:transparent; color:var(--ink); }
+  }
+  @media (max-width:900px) {
+    .only-m { display:inline-flex; }
+    .callbar { padding-bottom:env(safe-area-inset-bottom); min-height:calc(56px + env(safe-area-inset-bottom)); }
+    footer { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+    body.typing .callbar { display:none; }
+  }
+  @media (max-width:700px) { .people { display:none; } .car { margin-bottom:var(--s2); } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">Autoservis Hájek</a>
+  <div class="hdr mono"><a href="tel:+420777123456">777 123 456</a><small>Po–Pá 7:30–17:00</small></div>
+</div></header>
+
+<main id="top">
+  <div class="wrap tool">
+    <div>
+      <h1>Co se s&nbsp;autem děje?</h1>
+      <p class="lead">Vyberte, co vás trápí. Ukážeme vám, co to může být, kolik to zhruba stojí a jestli se s&nbsp;tím dá jet.</p>
+      <p class="live mono" id="live"></p>
+      <ul class="sy-list" id="sy"></ul>
+    </div>
+    <div class="panel" id="panel" aria-live="polite">
+      <svg class="car" viewBox="-90 0 810 240" role="img" aria-label="Schéma auta se zákazníkem a mechanikem a vyznačeným místem možné závady">
+        <defs>
+          <linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#DCE1E4"/><stop offset="1" stop-color="#98A1A8"/></linearGradient>
+          <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52606D"/><stop offset="1" stop-color="#141B22"/></linearGradient>
+          <radialGradient id="rimg"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#C9D0D5"/><stop offset="1" stop-color="#7E8890"/></radialGradient>
+          <radialGradient id="discg"><stop offset="0" stop-color="#8A949C"/><stop offset="1" stop-color="#4B545B"/></radialGradient>
+          <radialGradient id="lampg"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#CFEF3A"/><stop offset="1" stop-color="#9BB52A"/></radialGradient>
+          <linearGradient id="pipeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E8EA"/><stop offset="1" stop-color="#6E7881"/></linearGradient>
+          <filter id="blur" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <g class="line">
+          <g class="carwrap"><g class="carbody">
+            <ellipse cx="300" cy="216" rx="276" ry="7" fill="#12171C" opacity=".35" stroke="none" filter="url(#blur)"/>
+            <path d="M40 172V152C40 140 46 132 62 128L118 116L184 72Q194 60 214 60H394Q412 60 426 72L470 110L540 120Q562 124 562 144V172H496A44 44 0 0 0 408 172H194A44 44 0 0 0 106 172Z" fill="url(#bodyg)"/>
+            <path d="M40 160H98L106 172H40Z M562 160H500L496 172H562Z M198 163H404V172H198Z" fill="#2A323A" stroke="none"/>
+            <path d="M62 128L118 116L184 72Q194 62 214 62H394" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+            <path d="M200 78L162 108H298V78Z" fill="url(#glassg)"/><path d="M310 78V108H440L412 78Z" fill="url(#glassg)"/>
+            <path d="M216 78L190 108H210L236 78Z M326 78L326 108H346L372 78Z" fill="#FFFFFF" opacity=".16" stroke="none"/>
+            <path d="M304 108V172M164 108L158 134M440 108L446 130" stroke="#69747D" stroke-width="2"/>
+            <rect x="262" y="121" width="26" height="6" rx="3" fill="#F4F6F7" stroke-width="1.5"/><rect x="330" y="121" width="26" height="6" rx="3" fill="#F4F6F7" stroke-width="1.5"/>
+            <path d="M170 106q-16-2-18 8q10 4 20-2z" fill="url(#glassg)"/>
+            <path d="M366 60q8-10 20-10l6 10" fill="#2A323A"/>
+            <path d="M42 136Q60 128 92 128L86 142Q60 144 44 144Z" fill="url(#lampg)"/>
+            <path d="M52 158H92M56 164H90" stroke="#8B959D" stroke-width="2.5"/>
+            <path d="M544 121Q562 125 562 142H548Q548 130 540 124Z" fill="url(#lampg)"/>
+            <circle cx="500" cy="134" r="5" fill="#C9D0D5" stroke-width="1.5"/>
+            <rect x="556" y="164" width="18" height="8" rx="2" fill="url(#pipeg)" stroke-width="2"/>
+            <path d="M106 172A44 44 0 0 1 194 172Z M408 172A44 44 0 0 1 496 172Z" fill="#1A2026" stroke="none"/>
+            <rect x="155" y="147" width="15" height="15" rx="3" fill="#CFEF3A" stroke-width="1.5"/><g class="wheel"><circle cx="150" cy="175" r="34.5" stroke="#12171C" stroke-width="7"/><circle cx="150" cy="175" r="31" stroke="#46505A" stroke-width="1"/><circle cx="150" cy="175" r="24" fill="url(#discg)" stroke="none"/><circle cx="150" cy="175" r="27" stroke="url(#rimg)" stroke-width="4.5"/><path d="M150.0 166.0L150.0 149.0M158.6 172.2L174.7 167.0M155.3 182.3L165.3 196.0M144.7 182.3L134.7 196.0M141.4 172.2L125.3 167.0" stroke="#4B545B" stroke-width="8" stroke-linecap="round"/><path d="M150.0 166.0L150.0 149.0M158.6 172.2L174.7 167.0M155.3 182.3L165.3 196.0M144.7 182.3L134.7 196.0M141.4 172.2L125.3 167.0" stroke="#D6DCE0" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="175" r="7" fill="url(#rimg)" stroke="#12171C" stroke-width="1.5"/><circle cx="150.0" cy="171.0" r="1.4" fill="#12171C" stroke="none"/><circle cx="153.8" cy="173.8" r="1.4" fill="#12171C" stroke="none"/><circle cx="152.4" cy="178.2" r="1.4" fill="#12171C" stroke="none"/><circle cx="147.6" cy="178.2" r="1.4" fill="#12171C" stroke="none"/><circle cx="146.2" cy="173.8" r="1.4" fill="#12171C" stroke="none"/></g>
+            <rect x="457" y="147" width="15" height="15" rx="3" fill="#CFEF3A" stroke-width="1.5"/><g class="wheel"><circle cx="452" cy="175" r="34.5" stroke="#12171C" stroke-width="7"/><circle cx="452" cy="175" r="31" stroke="#46505A" stroke-width="1"/><circle cx="452" cy="175" r="24" fill="url(#discg)" stroke="none"/><circle cx="452" cy="175" r="27" stroke="url(#rimg)" stroke-width="4.5"/><path d="M452.0 166.0L452.0 149.0M460.6 172.2L476.7 167.0M457.3 182.3L467.3 196.0M446.7 182.3L436.7 196.0M443.4 172.2L427.3 167.0" stroke="#4B545B" stroke-width="8" stroke-linecap="round"/><path d="M452.0 166.0L452.0 149.0M460.6 172.2L476.7 167.0M457.3 182.3L467.3 196.0M446.7 182.3L436.7 196.0M443.4 172.2L427.3 167.0" stroke="#D6DCE0" stroke-width="5" stroke-linecap="round"/><circle cx="452" cy="175" r="7" fill="url(#rimg)" stroke="#12171C" stroke-width="1.5"/><circle cx="452.0" cy="171.0" r="1.4" fill="#12171C" stroke="none"/><circle cx="455.8" cy="173.8" r="1.4" fill="#12171C" stroke="none"/><circle cx="454.4" cy="178.2" r="1.4" fill="#12171C" stroke="none"/><circle cx="449.6" cy="178.2" r="1.4" fill="#12171C" stroke="none"/><circle cx="448.2" cy="173.8" r="1.4" fill="#12171C" stroke="none"/></g>
+          </g></g>
+          <path d="M-90 214H720" stroke-width="2"/>
+          <g id="cust" class="people" fill="#F1F3EF">
+            <circle cx="-45" cy="84" r="16"/><path d="M-62 108h34v48h-34z"/><path d="M-57 156v58M-33 156v58M-62 114l-12 -22M-28 114l12 20"/>
+          </g>
+          <g class="mech people">
+            <path d="M634 76a16 13 0 0 1 32 0z" fill="#CFEF3A"/><circle cx="650" cy="86" r="16" fill="#F1F3EF"/>
+            <path d="M632 106h36v58h-36z" fill="#12171C"/><path d="M632 124h36" stroke="#CFEF3A" stroke-width="4"/>
+            <path d="M640 164v50M660 164v50M632 112l-22 14"/>
+            <g class="arm"><path d="M668 112l26-24"/><circle cx="698" cy="84" r="7"/></g>
+          </g>
+        </g>
+        <text id="mark" class="people" x="-45" y="56" text-anchor="middle" font-size="34" font-weight="500" font-family="IBM Plex Mono,monospace" fill="#12171C">?</text>
+        <g id="fx" style="transform:translate(300px,100px)"></g>
+        <g id="dotg" style="opacity:0;transform:translate(300px,140px)"><circle class="ring" r="10"/><circle class="dot" r="10"/></g>
+      </svg>
+      <div id="res">
+        <p class="empty">Vyberte vlevo, co se s autem děje. Tady se objeví, co to může být, kolik to stojí a jestli se s tím dá jet.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="cenik"><div class="wrap">
+    <h2 class="sec">Kolik to stojí</h2>
+    <ul class="jobs mono">
+      <li><span>Výměna oleje a filtrů</span><span class="t">asi 45 min</span><span class="p">od 1 190 Kč</span></li>
+      <li><span>Přezutí kol</span><span class="t">asi 30 min</span><span class="p">od 590 Kč</span></li>
+      <li><span>Brzdové destičky (jedna náprava)</span><span class="t">asi 1,5 h</span><span class="p">od 1 490 Kč</span></li>
+      <li><span>Diagnostika závady</span><span class="t">asi 30 min</span><span class="p">od 490 Kč</span></li>
+      <li><span>Plnění klimatizace</span><span class="t">asi 1 h</span><span class="p">od 1 290 Kč</span></li>
+      <li><span>Příprava na STK</span><span class="t">asi 1 h</span><span class="p">od 690 Kč</span></li>
+      <li><span>Nastavení geometrie</span><span class="t">asi 1 h</span><span class="p">od 890 Kč</span></li>
+    </ul>
+    <p class="note">Ceny jsou orientační, bez dílů. Přesnou cenu vám řekneme po prohlídce a ještě před opravou.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <p class="pledge">Nejdřív prohlídka. Pak <mark>cena</mark>. Pak oprava.</p>
+    <div class="facts">
+      <div><b>Nic bez souhlasu</b><span>Neopravíme nic, s čím jste nesouhlasili.</span></div>
+      <div><b>Staré díly vám vrátíme</b><span>Ukážeme, co bylo vadné.</span></div>
+      <div><b>Záruka na práci</b><span>Na provedenou opravu dostanete písemnou záruku.</span></div>
+    </div>
+  </div></section>
+
+  <section id="objednat"><div class="wrap contact">
+    <div class="info">
+      <h2 class="sec">Objednat termín</h2>
+      <p>Autoservis Hájek<br>Průmyslová 5<br>Vaše město</p>
+      <p>Po–Pá 7:30–17:00<small>Víkend zavřeno</small></p>
+      <p>Parkování před dílnou<small>Auto můžete nechat přes noc po domluvě.</small></p>
+      <!-- Do odkazu dej skutečnou adresu klienta. -->
+      <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Pr%C5%AFmyslov%C3%A1+5" target="_blank" rel="noopener">Otevřít v mapách</a>
+    </div>
+    <div id="formbox">
+      <form id="f" novalidate>
+        <div class="fields">
+          <label>Jméno<input name="jmeno" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></label>
+          <label>Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e2"><span class="err" id="e2"></span></label>
+          <label>Auto (značka a model)<input name="auto" placeholder="Např. Škoda Octavia"></label>
+          <label>Kdy se vám to hodí
+            <select name="kdy"><option>Co nejdřív</option><option>Tento týden</option><option>Příští týden</option></select>
+          </label>
+          <label class="full">Co se s autem děje<textarea name="popis" id="popis"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Nevyplňovat<input name="web" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <p class="note">Jméno a telefon použijeme jen k domluvě termínu.</p>
+        <button class="btn" type="submit" id="send">Odeslat poptávku</button>
+        <p class="status" id="st" role="status"></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">Ukázkový web. Název servisu, ceny a údaje jsou vymyšlené. Informace o závadách jsou orientační a nenahrazují prohlídku v servisu.</div></footer>
+<a class="callbar mono" href="tel:+420777123456">Zavolat 777 123 456</a>
+
+<script>
+  // Sem vlož adresu webhooku z n8n (uzel Webhook, POST). Bez ní běží formulář v ukázkovém režimu.
+  var WEBHOOK_URL = "VLOZ_SEM_ADRESU_Z_N8N";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  var SAFE = {
+    ano: ["b-ano", "Ano, s tím se dá jet."],
+    opatrne: ["b-opatrne", "Opatrně. Jeďte krátce a nejlépe rovnou k nám."],
+    ne: ["b-ne", "Ne. Zavolejte a poradíme, co dál."]
+  };
+  var SY = [
+    { n:"Auto nenastartuje", x:112, y:130, s:"ne", c:["Vybitá nebo vadná baterie", "Startér nebo alternátor"], w:"Přeměříme baterii a nabíjení a zkontrolujeme startér. Když to jde, opravíme na místě.", p:[490, 3200], t:"1–2 hodiny" },
+    { n:"Svítí kontrolka motoru", x:150, y:112, s:"opatrne", c:["Chyba čidla nebo zapalování", "Problém se vstřikováním nebo filtrem"], w:"Přečteme chybové kódy z řídicí jednotky a ukážeme vám je. Pak navrhneme opravu.", p:[490, 2500], t:"30–60 minut" },
+    { n:"Skřípají nebo dřou brzdy", x:150, y:175, s:"opatrne", c:["Opotřebené destičky", "Zkorodované nebo vadné kotouče"], w:"Změříme destičky a kotouče. Vyměníme jen to, co je opravdu potřeba.", p:[1490, 5900], t:"1–2 hodiny" },
+    { n:"Auto táhne do strany", x:150, y:175, s:"opatrne", c:["Špatná geometrie", "Tlak v pneumatikách, pneumatiky nebo podvozek"], w:"Zkontrolujeme tlak a pneumatiky a nastavíme geometrii.", p:[890, 3500], t:"1–2 hodiny" },
+    { n:"Z výfuku jde kouř", x:548, y:162, s:"opatrne", c:["Modrý kouř: pálí se olej", "Bílý hustý kouř: chladicí kapalina"], w:"Podle barvy a vůně kouře zjistíme příčinu. Když ubývá kapalina, je potřeba rychlá kontrola.", p:[690, 9800], t:"od 1 hodiny" },
+    { n:"Klimatizace nechladí", x:300, y:90, s:"ano", c:["Málo chladiva", "Netěsnost nebo vadný kompresor"], w:"Změříme tlak, zkontrolujeme těsnost a doplníme chladivo.", p:[1290, 6500], t:"1–2 hodiny" },
+    { n:"Klepe to v podvozku", x:452, y:175, s:"opatrne", c:["Vadný tlumič nebo silentblok", "Uvolněná tyčka stabilizátoru"], w:"Prohlédneme podvozek na zvedáku a ukážeme vám vůle.", p:[690, 6800], t:"1–3 hodiny" },
+    { n:"Blíží se STK", x:300, y:140, s:"ano", c:["Prověříme brzdy, světla, podvozek a emise", "Opravíme to, co by neprošlo"], w:"Předem projdeme auto podle toho, co kontroluje stanice, aby vás u ní nic nepřekvapilo.", p:[690, 2900], t:"1–2 hodiny" }
+  ];
+  var FXK = ["start", "light", "brake", "pull", "smoke", "ac", "knock", "stk"];
+  var FX = {
+    start: '<path class="fxf blink" d="M2 -24L-10 2H0L-5 26L13 -6H3L9 -24Z"/>',
+    light: '<g class="fxs blink"><rect x="-16" y="-9" width="32" height="18" rx="3"/><path d="M-20 -3h4M16 -3h4M-8 -9v-5h16v5"/></g>',
+    brake: '<g class="fxs spark"><path d="M-30 -12l-14 -8M-32 2l-18 2M-30 16l-14 8"/></g>',
+    pull: '<g class="fxs shake"><path d="M-30 -34h-24M-30 -34l8 -8M-30 -34l8 8M30 34h24M30 34l-8 -8M30 34l-8 8"/></g>',
+    smoke: '<g class="fxf puffs"><circle r="7" cx="12" cy="-4"/><circle r="9" cx="26" cy="-10" style="animation-delay:.6s"/><circle r="6" cx="40" cy="-16" style="animation-delay:1.2s"/></g>',
+    ac: '<g class="fxs spin2"><path d="M0 -22V22M-19 -11L19 11M-19 11L19 -11"/></g>',
+    knock: '<g class="fxs shake"><path d="M-28 -36l-8 -10M-14 -44l-3 -12M0 -46v-12"/></g>',
+    stk: '<path class="fxs draw" pathLength="60" d="M-24 0l14 16 32-36"/>'
+  };
+  var QUOTE = { ano: "V pohodě, to zvládneme.", opatrne: "Podíváme se na to.", ne: "Zavolejte, pomůžeme vám." };
+  var cur = null;
+  function kc(n) { return n.toLocaleString("cs-CZ").replace(/\s/g, "\u00a0"); }
+  function esc(t) { return String(t).replace(/[<>&"]/g, ""); }
+
+  var list = document.getElementById("sy");
+  SY.forEach(function (y, i) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "sy"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="mono">' + ("0" + (i + 1)).slice(-2) + '</span>' + y.n;
+    b.addEventListener("click", function () { pick(i); });
+    li.appendChild(b); list.appendChild(li);
+  });
+
+  function pick(i) {
+    cur = i; var y = SY[i];
+    list.querySelectorAll(".sy").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    var g = document.getElementById("dotg");
+    g.style.opacity = 1; g.style.transform = "translate(" + y.x + "px," + y.y + "px)";
+    var fx = document.getElementById("fx");
+    fx.innerHTML = FX[FXK[i]]; fx.style.transform = "translate(" + y.x + "px," + (y.y - 36) + "px)";
+    document.getElementById("mark").textContent = y.s === "ano" ? "✓" : "!";
+    document.querySelector(".mech").classList.add("busy");
+    var sf = SAFE[y.s];
+    document.getElementById("res").innerHTML =
+      '<div class="res"><h2>' + y.n + '</h2><p class="quote mono">„' + QUOTE[y.s] + '“ Pan Hájek, mechanik</p><dl style="margin:0">' +
+      '<div class="row"><dt class="mono">Můžu s tím jet?</dt><dd><span class="badge ' + sf[0] + '">' + sf[1] + '</span></dd></div>' +
+      '<div class="row"><dt class="mono">Co to může být</dt><dd><ul>' + y.c.map(function (c) { return "<li>" + c + "</li>"; }).join("") + '</ul></dd></div>' +
+      '<div class="row"><dt class="mono">Co uděláme</dt><dd>' + y.w + '</dd></div>' +
+      '<div class="row"><dt class="mono">Orientačně</dt><dd><span class="price mono">' + kc(y.p[0]) + ' až ' + kc(y.p[1]) + '&nbsp;Kč</span><br>doba opravy: ' + y.t + '</dd></div></dl>' +
+      '<p class="disc">Orientační pomoc, ne diagnóza. Přesnou příčinu a cenu řekneme po prohlídce.</p>' +
+      '<div class="acts"><a class="btn" href="tel:+420777123456">Zavolat 777 123 456</a><button class="btn alt" type="button" id="order">Objednat k tomuto</button><a class="btn alt only-m" href="#sy">Jiný příznak</a></div></div>';
+    document.getElementById("order").addEventListener("click", function () {
+      document.getElementById("popis").value = "Příznak: " + y.n;
+      document.getElementById("objednat").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      setTimeout(function () { document.querySelector("#f [name=jmeno]").focus({ preventScroll: true }); }, reduce ? 0 : 500);
+    });
+    if (innerWidth <= 900) { document.getElementById("panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  }
+
+  // Formulář
+  var f = document.getElementById("f"), send = document.getElementById("send"), st = document.getElementById("st");
+  function nameOk() { return f.elements.jmeno.value.trim().length >= 2; }
+  function telOk() { return f.elements.telefon.value.replace(/\D/g, "").length >= 9; }
+  function field(input, ok, msg, id) {
+    var e = document.getElementById(id);
+    if (ok) { input.removeAttribute("aria-invalid"); e.textContent = ""; } else { input.setAttribute("aria-invalid", "true"); e.textContent = msg; }
+    return ok;
+  }
+  f.elements.jmeno.addEventListener("input", function () { if (nameOk()) { field(this, true, "", "e1"); } });
+  f.elements.telefon.addEventListener("input", function () { if (telOk()) { field(this, true, "", "e2"); } });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f.elements.web.value) { return; }
+    var a = field(f.elements.jmeno, nameOk(), "Napište prosím své jméno.", "e1");
+    var b = field(f.elements.telefon, telOk(), "Telefon má mít aspoň 9 číslic.", "e2");
+    if (!a || !b) { st.textContent = "Opravte prosím označená pole."; (a ? f.elements.telefon : f.elements.jmeno).focus(); return; }
+    var data = new FormData(f), jmeno = f.elements.jmeno.value.trim();
+    send.disabled = true; st.textContent = "Odesílám…";
+    function done(demo) {
+      document.getElementById("formbox").innerHTML = '<div class="ok"><h3 tabindex="-1">Děkujeme, ' + esc(jmeno) + '.</h3><p>Ozveme se vám v pracovní době, obvykle do hodiny.</p>' +
+        (demo ? '<p class="note">Ukázkový režim: poptávka se zatím nikam neodesílá.</p>' : "") + '</div>';
+      document.querySelector("#formbox h3").focus();
+    }
+    if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
+    fetch(WEBHOOK_URL, { method:"POST", body:data })
+      .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
+      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 777 123 456."; });
+  });
+  // Mobil: scéna se přiblíží jen na auto, při psaní se skryje spodní lišta
+  var carSvg = document.querySelector(".car");
+  function fit() { carSvg.setAttribute("viewBox", innerWidth <= 700 ? "10 30 580 190" : "-90 0 810 240"); }
+  fit(); addEventListener("resize", fit);
+  f.addEventListener("focusin", function () { document.body.classList.add("typing"); });
+  f.addEventListener("focusout", function () { document.body.classList.remove("typing"); });
+
+  // Živý stav provozovny podle skutečného času
+  function live() {
+    var n = new Date(), d = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), el = document.getElementById("live");
+    if (d >= 1 && d <= 5 && m >= 450 && m < 1020) { el.innerHTML = '<i class="led on"></i>Právě otevřeno do 17:00'; return; }
+    var next = (d === 5 && m >= 1020) || d === 6 ? "v pondělí" : (d >= 1 && d <= 5 && m < 450) ? "dnes" : "zítra";
+    el.innerHTML = '<i class="led"></i>Zavřeno, otevíráme ' + next + ' v 7:30';
+  }
+  live(); setInterval(live, 60000);
+
+  // Objevování při scrollování
+  var jobs = document.querySelector(".jobs"), pledge = document.querySelector(".pledge");
+  jobs.querySelectorAll("li").forEach(function (li, i) { li.style.setProperty("--d", (i * 0.06) + "s"); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (a) { a.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+    io.observe(jobs); io.observe(pledge);
+  } else { jobs.classList.add("in"); pledge.classList.add("in"); }
+</script>
+</body>
+</html>
