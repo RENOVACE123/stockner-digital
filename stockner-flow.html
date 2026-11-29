@@ -212,11 +212,11 @@ const demoLeads=[
  {name:"Eva Malá",subject:"Úprava rezervačního systému",date:"24. 11. 2026",priority:"Střední",status:"Dokončeno"}
 ];
 const demoCustomers=[
- {name:"Anna Novotná",company:"Ateliér AN",email:"anna@atelier-demo.cz",phone:"+420 601 234 567",type:"Klient"},
- {name:"Petr Dvořák",company:"Dvořák servis",email:"petr@servis-demo.cz",phone:"+420 602 345 678",type:"Partner"},
- {name:"Martin Král",company:"MK Solutions",email:"martin@mk-demo.cz",phone:"+420 603 456 789",type:"Klient"},
- {name:"Eva Malá",company:"Studio Malá",email:"eva@studio-demo.cz",phone:"+420 604 567 890",type:"Klient"},
- {name:"Tomáš Veselý",company:"Veselý & syn",email:"tomas@firma-demo.cz",phone:"+420 605 678 901",type:"Kontakt"}
+ {name:"Anna Novotná",company:"Ateliér AN",email:"fiktivni@example.com",phone:"000 000 000",type:"Klient"},
+ {name:"Petr Dvořák",company:"Dvořák servis",email:"fiktivni@example.com",phone:"000 000 000",type:"Partner"},
+ {name:"Martin Král",company:"MK Solutions",email:"fiktivni@example.com",phone:"000 000 000",type:"Klient"},
+ {name:"Eva Malá",company:"Studio Malá",email:"fiktivni@example.com",phone:"000 000 000",type:"Klient"},
+ {name:"Tomáš Veselý",company:"Veselý & syn",email:"fiktivni@example.com",phone:"000 000 000",type:"Kontakt"}
 ];
 const demoTasks=[
  {title:"Připravit cenovou nabídku",desc:"Ateliér AN · Webová prezentace",due:"Dnes",status:"Probíhá"},
@@ -268,7 +268,7 @@ function field(label,name,placeholder,type="text",full=false){return `<div class
 function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option>${o}</option>`).join("")}</select></div>`}
 function openModal(type){modalType=type;const configs={
  lead:{title:"Nová poptávka",sub:"Přidejte ukázkový požadavek do evidence.",html:field("Jméno zákazníka","name","Např. Jana Nová")+field("Předmět poptávky","subject","O co má zákazník zájem?")+selectField("Priorita","priority",["Střední","Vysoká","Nízká"])+selectField("Stav","status",["Nová","Zpracovává se","Čeká na odpověď","Dokončeno"])},
- customer:{title:"Nový zákazník",sub:"Uložte kontakt do lokální demo evidence.",html:field("Jméno","name","Jméno a příjmení")+field("Společnost","company","Název firmy")+field("E-mail","email","jmeno@email.cz","email")+field("Telefon","phone","+420…")+selectField("Typ kontaktu","type",["Klient","Partner","Kontakt"])},
+ customer:{title:"Nový zákazník",sub:"Uložte kontakt do lokální demo evidence.",html:field("Jméno","name","Jméno a příjmení")+field("Společnost","company","Název firmy")+field("E-mail","email","fiktivni@example.com","email")+field("Telefon","phone","000 000 000")+selectField("Typ kontaktu","type",["Klient","Partner","Kontakt"])},
  task:{title:"Nový úkol",sub:"Vytvořte úkol pro ukázkový tým.",html:field("Název úkolu","title","Co je potřeba udělat?")+field("Popis","desc","Krátký popis")+field("Termín","due","Např. Zítra")+selectField("Stav","status",["Nový","Probíhá","Dokončeno"])}
 };let c=configs[type];$("#modal-title").textContent=c.title;$("#modal-subtitle").textContent=c.sub;fields.innerHTML=c.html;backdrop.classList.add("show")}
 function closeModal(){backdrop.classList.remove("show")}
