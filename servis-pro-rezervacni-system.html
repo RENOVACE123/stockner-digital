@@ -53,7 +53,7 @@ label{display:block;font-size:12px;font-weight:700;margin:0 0 7px;color:#514538}
       <div class="fields">
         <div class="field"><label for="name">Jméno a příjmení</label><input id="name" placeholder="Vaše jméno"></div>
         <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" placeholder="+420 000 000 000"></div>
-        <div class="field full"><label for="email">E-mail</label><input id="email" type="email" placeholder="vas@email.cz"></div>
+        <div class="field full"><label for="email">E-mail</label><input id="email" type="email" placeholder="fiktivni@example.com"></div>
       </div>
       <button class="submit" id="send">Odeslat poptávku →</button>
       <div class="success" id="success">✓ Děkujeme! Vaše ukázková poptávka byla připravena. Toto je pouze portfolio demonstrace – údaje se nikam neodesílají.</div>
@@ -81,4 +81,5 @@ function update(){ $('sumDate').textContent=$('date').value?new Date($('date').v
 $('date').min=new Date().toISOString().split('T')[0];
 $('send').addEventListener('click',()=>{const required=['details','date','time','address','name','phone','email'];for(const id of required){if(!$(id).value.trim()){ $(id).focus();$(id).reportValidity?.();alert('Prosím vyplňte všechna pole.');return;}}if(!$('email').checkValidity()){alert('Zkontrolujte prosím e-mailovou adresu.');$('email').focus();return;}$('success').style.display='block';$('success').scrollIntoView({behavior:'smooth',block:'nearest'});});
 </script>
+<div style="padding:12px;text-align:center;font-size:13px;color:#777">DEMO PROJEKT · Kontaktní údaje jsou smyšlené. Formulář slouží pouze k ukázce.</div>
 </body></html>
