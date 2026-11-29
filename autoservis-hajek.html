@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23CFEF3A'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Autoservis Hájek","telephone":"+420777123456","address":{"@type":"PostalAddress","streetAddress":"Průmyslová 5","addressLocality":"Vaše město","addressCountry":"CZ"},"openingHours":["Mo-Fr 07:30-17:00"]}
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Autoservis Hájek","telephone":"+420000000000","address":{"@type":"PostalAddress","streetAddress":"Fiktivní 123","addressLocality":"Demo město","addressCountry":"CZ"},"openingHours":["Mo-Fr 07:30-17:00"]}
 </script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -158,8 +158,9 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top">Autoservis Hájek</a>
-  <div class="hdr mono"><a href="tel:+420777123456">777 123 456</a><small>Po–Pá 7:30–17:00</small></div>
+  <div class="hdr mono"><a href="tel:+420000000000">000 000 000</a><small>Po–Pá 7:30–17:00</small></div>
 </div></header>
+<div class="wrap" style="padding-top:12px;padding-bottom:12px;font-size:.85rem;color:#5B6571">DEMO PROJEKT · Kontaktní údaje jsou smyšlené. Objednávka slouží pouze k ukázce.</div>
 
 <main id="top">
   <div class="wrap tool">
@@ -248,7 +249,7 @@
   <section id="objednat"><div class="wrap contact">
     <div class="info">
       <h2 class="sec">Objednat termín</h2>
-      <p>Autoservis Hájek<br>Průmyslová 5<br>Vaše město</p>
+      <p>Autoservis Hájek<br>Fiktivní 123<br>Demo město</p>
       <p>Po–Pá 7:30–17:00<small>Víkend zavřeno</small></p>
       <p>Parkování před dílnou<small>Auto můžete nechat přes noc po domluvě.</small></p>
       <!-- Do odkazu dej skutečnou adresu klienta. -->
@@ -275,7 +276,7 @@
 </main>
 
 <footer><div class="wrap">Ukázkový web. Název servisu, ceny a údaje jsou vymyšlené. Informace o závadách jsou orientační a nenahrazují prohlídku v servisu.</div></footer>
-<a class="callbar mono" href="tel:+420777123456">Zavolat 777 123 456</a>
+<a class="callbar mono" href="tel:+420000000000">Zavolat 000 000 000</a>
 
 <script>
   // Sem vlož adresu webhooku z n8n (uzel Webhook, POST). Bez ní běží formulář v ukázkovém režimu.
@@ -340,7 +341,7 @@
       '<div class="row"><dt class="mono">Co uděláme</dt><dd>' + y.w + '</dd></div>' +
       '<div class="row"><dt class="mono">Orientačně</dt><dd><span class="price mono">' + kc(y.p[0]) + ' až ' + kc(y.p[1]) + '&nbsp;Kč</span><br>doba opravy: ' + y.t + '</dd></div></dl>' +
       '<p class="disc">Orientační pomoc, ne diagnóza. Přesnou příčinu a cenu řekneme po prohlídce.</p>' +
-      '<div class="acts"><a class="btn" href="tel:+420777123456">Zavolat 777 123 456</a><button class="btn alt" type="button" id="order">Objednat k tomuto</button><a class="btn alt only-m" href="#sy">Jiný příznak</a></div></div>';
+      '<div class="acts"><a class="btn" href="tel:+420000000000">Zavolat 000 000 000</a><button class="btn alt" type="button" id="order">Objednat k tomuto</button><a class="btn alt only-m" href="#sy">Jiný příznak</a></div></div>';
     document.getElementById("order").addEventListener("click", function () {
       document.getElementById("popis").value = "Příznak: " + y.n;
       document.getElementById("objednat").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -376,7 +377,7 @@
     if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
     fetch(WEBHOOK_URL, { method:"POST", body:data })
       .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
-      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 777 123 456."; });
+      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 000 000 000."; });
   });
   // Mobil: scéna se přiblíží jen na auto, při psaní se skryje spodní lišta
   var carSvg = document.querySelector(".car");
