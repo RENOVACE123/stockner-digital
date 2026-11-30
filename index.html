@@ -1,276 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1013">
-<title>Šimek Elektro – elektrikář, revize, havárie</title>
-<meta name="description" content="Opravy poruch, rozvaděče, zásuvky, wallboxy a revize. Při havárii zavolejte.">
-<!-- Ukázkový web s vymyšlenou firmou: vyhledávače ho neindexují. U skutečného klienta tento řádek smaž. -->
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1013'/%3E%3Cpath d='M36 8L18 36h12l-4 20 20-30H34z' fill='%23FFB224'/%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Electrician","name":"Šimek Elektro","telephone":"+420000000000","address":{"@type":"PostalAddress","addressLocality":"Vaše město","addressCountry":"CZ"},"openingHours":["Mo-Fr 07:00-18:00"]}
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKNER DIGITAL — návrh portfolia</title>
 <style>
-  :root { --bg:#0E1013; --panel:#171A1F; --line:#2A2F37; --text:#F2EFE8; --muted:#9AA1AD; --amber:#FFB224; --alert:#FF5A36;
-    --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:80px; --r:10px; --ring:3px solid var(--amber); }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--bg); color:var(--text); font:400 18px/1.6 "Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; overflow-x:clip; -webkit-tap-highlight-color:rgba(255,178,36,.2); }
-  h1,h2,h3 { font-family:"Bricolage Grotesque","Arial Black",system-ui,sans-serif; font-weight:800; letter-spacing:-.03em; line-height:1.02; margin:0; }
-  a { color:inherit; }
-  a, button, input, textarea, label { touch-action:manipulation; }
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:var(--ring); outline-offset:3px; }
-  .wrap { max-width:1180px; margin:0 auto; padding:0 var(--s4); }
-
-  .alert { background:var(--alert); color:#0E1013; font-weight:600; font-size:.95rem; text-align:center; padding:10px var(--s3); }
-  .alert a { font-weight:800; white-space:nowrap; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); padding-top:var(--s3); padding-bottom:var(--s3); }
-  .brand { display:flex; align-items:center; gap:10px; font:800 1.25rem "Bricolage Grotesque",sans-serif; letter-spacing:-.02em; text-decoration:none; }
-  .brand svg { width:26px; height:26px; }
-  .tel { font-weight:600; text-decoration:none; padding:10px 0; }
-  .tel small { display:block; color:var(--muted); font-weight:400; font-size:.8rem; text-align:right; }
-
-  .story { display:grid; grid-template-columns:1fr 1fr; gap:6vw; }
-  .steps { grid-column:1; grid-row:1; padding-bottom:20vh; }
-  .house { grid-column:2; grid-row:1; align-self:start; position:sticky; top:5vh; height:90vh; display:grid; place-items:center; }
-  .house svg { width:100%; height:100%; }
-  .step { min-height:80vh; display:flex; flex-direction:column; justify-content:center; padding:var(--s5) 0; opacity:.45; transition:opacity .5s; }
-  .step.on { opacity:1; }
-  .step:first-child { min-height:88vh; }
-  .step h1 { font-size:clamp(2.6rem,6vw,5rem); margin-bottom:var(--s4); }
-  .step h2 { font-size:clamp(2rem,4vw,3.2rem); margin-bottom:var(--s3); }
-  .step p { margin:0 0 var(--s3); max-width:38ch; color:#CFCBC2; }
-  .num { font:800 .95rem "Bricolage Grotesque",sans-serif; color:var(--amber); margin-bottom:var(--s2); }
-  .price { display:inline-block; align-self:flex-start; margin-top:var(--s2); padding:8px 16px; border:2px solid var(--amber); border-radius:999px; font-weight:600; }
-  .price small { color:var(--muted); font-weight:400; margin-left:8px; }
-  .rules { list-style:none; padding:0; margin:0 0 var(--s4); display:grid; gap:var(--s3); max-width:46ch; counter-reset:r; }
-  .rules li { counter-increment:r; display:grid; grid-template-columns:2.2rem 1fr; gap:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line); color:#E4E0D8; }
-  .rules li::before { content:counter(r); font:800 1.4rem "Bricolage Grotesque",sans-serif; color:var(--amber); line-height:1.2; }
-  .fine { font-size:.85rem; color:var(--muted); max-width:46ch; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 var(--s4); background:var(--amber); color:#0E1013; font:800 1.05rem "Figtree",sans-serif; border:2px solid var(--amber); border-radius:var(--r); text-decoration:none; cursor:pointer; }
-  .btn:hover { filter:brightness(1.08); }
-  .btn.ghost { background:transparent; color:var(--text); border-color:var(--line); }
-  .btn:disabled { opacity:.55; cursor:wait; }
-  .row { display:flex; flex-wrap:wrap; gap:var(--s2); }
-
-  /* dům */
-  .rbg { fill:#14171B; stroke:#4A4F58; stroke-width:2; }
-  .glow { fill:url(#gl); opacity:1; transition:opacity .9s; pointer-events:none; }
-  .js .glow { opacity:0; }
-  .room.lit .glow { opacity:1; }
-  .room.cur .rbg { stroke:var(--amber); stroke-width:3; }
-  .dc { fill:none; stroke:#5C626C; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
-  .lamp { fill:#3A3F47; transition:fill .6s; } .room.lit .lamp { fill:#FFF3D1; }
-  .sw { fill:#3A3F47; transition:fill .6s; } .room.lit .sw { fill:var(--amber); }
-  .w { fill:none; stroke:var(--amber); stroke-width:2; stroke-dasharray:5 7; opacity:.2; transition:opacity .6s; }
-  .w.lit { opacity:1; animation:flow 1.1s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset:-24; } }
-  .rod { fill:none; stroke:#5C626C; stroke-width:3; stroke-linecap:round; transition:stroke .6s; } .room.lit .rod { stroke:var(--amber); }
-  .spark { fill:var(--amber); opacity:0; } .room.lit .spark { opacity:1; animation:zap 1.2s steps(2) infinite; }
-  @keyframes zap { 50% { opacity:.1; } }
-  .soil { fill:#101318; } .gline { stroke:#4A4F58; stroke-width:2; }
-
-  section.end { padding:var(--s6) 0; border-top:1px solid var(--line); }
-  .end .grid { display:grid; grid-template-columns:5fr 6fr; gap:var(--s5); }
-  .end h2 { font-size:clamp(2.4rem,6vw,4.6rem); margin-bottom:var(--s4); }
-  .big { display:inline-block; font:800 clamp(2rem,5vw,3.4rem) "Bricolage Grotesque",sans-serif; letter-spacing:-.03em; text-decoration:none; color:var(--amber); margin-bottom:var(--s4); }
-  .info p { margin:0 0 var(--s3); color:#CFCBC2; } .info small { display:block; color:var(--muted); font-size:.85rem; }
-  .fields { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
-  .fields .full { grid-column:1 / -1; }
-  label { display:grid; gap:6px; font-weight:600; font-size:.95rem; }
-  input, textarea { font:inherit; color:var(--text); background:var(--panel); border:2px solid var(--line); border-radius:var(--r); padding:var(--s3); min-height:52px; }
-  textarea { min-height:110px; resize:vertical; }
-  [aria-invalid="true"] { border-color:var(--alert); }
-  .chk { display:flex; align-items:center; gap:12px; font-weight:400; min-height:48px; }
-  .chk input { width:24px; height:24px; min-height:0; accent-color:var(--amber); padding:0; }
-  .err { color:#FF8A70; font-size:.88rem; min-height:1.2em; }
-  .hp { position:absolute; left:-9999px; }
-  .status { margin:var(--s3) 0 0; min-height:1.4em; font-weight:600; }
-  .ok h3 { font-size:clamp(1.8rem,4vw,2.8rem); color:var(--amber); margin-bottom:var(--s3); }
-  footer { border-top:1px solid var(--line); padding:var(--s4) 0 var(--s5); color:var(--muted); font-size:.88rem; }
-  .callbar { display:none; }
-
-  @media (max-width:860px) {
-    .story { display:block; }
-    .house { position:sticky; top:0; height:38vh; z-index:5; background:linear-gradient(var(--bg) 85%, transparent); padding-top:var(--s2); }
-    .steps { padding-bottom:12vh; }
-    .step { min-height:62vh; padding:var(--s4) 0; }
-    .step:first-child { min-height:62vh; }
-    .end .grid { grid-template-columns:1fr; }
-    .tel small { display:none; }
-    .callbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; align-items:center; justify-content:center; min-height:calc(56px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:var(--amber); color:#0E1013; font-weight:800; text-decoration:none; }
-    body.typing .callbar { display:none; }
-    footer { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
-  }
-  @media (max-width:520px) { body { font-size:17px; } .fields { grid-template-columns:1fr; } .wrap { padding:0 var(--s3); } }
-  @media (hover:none) { .btn:hover { filter:none; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .glow, .step, .lamp, .sw, .w, .rod { transition:none; } .w.lit, .room.lit .spark { animation:none; } }
-</style>
-</head>
+:root{--bg:#071426;--panel:#102541;--blue:#287dff;--cyan:#64d5ff;--text:#f4f8ff;--muted:#a9bad0;--line:#29415e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 4%,#17477d 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#071426ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{font-weight:950;letter-spacing:.11em}.logo span{color:var(--cyan)}nav{display:flex;gap:25px;color:#c5d3e6;font-size:.92rem}nav a:hover{color:white}
+.hero{padding:105px 0 85px;background:radial-gradient(ellipse at 80% 30%,#287dff45,transparent 40%),radial-gradient(ellipse at 0% 100%,#1d5ca633,transparent 36%)}
+.pill,.kicker{color:var(--cyan);font-size:.76rem;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.pill{display:inline-block;border:1px solid #64d5ff55;border-radius:99px;padding:8px 13px;background:#287dff1a}
+h1{font-size:clamp(3.2rem,7.4vw,6.1rem);line-height:.98;letter-spacing:-.065em;margin:23px 0;max-width:900px}h1 span{background:linear-gradient(90deg,#fff,#64d5ff,#438bff);color:transparent;background-clip:text}
+.lead{max-width:670px;color:var(--muted);font-size:1.15rem}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 20px;border-radius:11px;background:linear-gradient(120deg,#318bff,#1459d4);font-weight:850;box-shadow:0 12px 30px #1769e544}.btn.alt{background:transparent;border:1px solid #54708e;box-shadow:none}
+.stats{display:flex;gap:42px;margin-top:44px;color:var(--muted);font-size:.9rem}.stats strong{display:block;color:white;font-size:1.4rem}
+section{padding:78px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:31px}.head h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.05em;margin:9px 0}.head p{color:var(--muted);max-width:440px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:linear-gradient(145deg,#122d4c,#0b1d32);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#64d5ff88}
+.art{height:165px;position:relative;overflow:hidden;display:flex;align-items:end;padding:22px;background:linear-gradient(130deg,#143b69,#237bd0)}.art:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff55;border-radius:50%;right:-18px;top:-76px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 46px #ffffff08}.art:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #ffffff38;border-radius:50%;right:34px;top:-35px}.art span{position:relative;font-size:1.35rem;font-weight:950;letter-spacing:.02em}
+.art.a2{background:linear-gradient(130deg,#12344d,#147f9f)}.art.a3{background:linear-gradient(130deg,#292536,#8a5940)}.art.a4{background:linear-gradient(130deg,#15364d,#589fc1)}.art.a5{background:linear-gradient(130deg,#272b47,#596da8)}.art.a6{background:linear-gradient(130deg,#193a5b,#347ac0)}
+.body{padding:21px}.label{color:#8fcaff;font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;font-weight:850}.body h3{margin:7px 0;font-size:1.2rem}.body p{color:var(--muted);min-height:65px;margin:0 0 15px;font-size:.93rem}.link{color:var(--cyan);font-weight:850;font-size:.92rem}
+.band{background:#0b1c30;border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.feature{padding:30px;border-radius:19px;background:linear-gradient(145deg,#122d4c,#0b1d32);border:1px solid var(--line);min-height:220px}.feature h3{font-size:1.45rem;margin:10px 0}.feature p{color:var(--muted)}.feature a{color:var(--cyan);font-weight:850}
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;align-items:center}.mark{height:230px;border:1px solid var(--line);border-radius:23px;background:radial-gradient(circle,#2369a855,transparent 60%),#102541;display:grid;place-items:center;font-size:3rem;font-weight:950}.about p{color:var(--muted)}
+.contact{padding:38px;border-radius:22px;background:linear-gradient(110deg,#1554a0,#0d2b50);display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{font-size:clamp(2rem,4vw,3rem);margin:7px 0}.contact p{margin:0;color:#d4e6ff}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8298b4;font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.head{display:block}.head p{margin-top:12px}.about{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{height:auto;padding:17px 0;align-items:flex-start;flex-direction:column}nav{gap:13px;flex-wrap:wrap}.hero{padding:72px 0}.grid,.two{grid-template-columns:1fr}.stats{gap:20px;flex-wrap:wrap}.contact{display:block}.contact .btn{margin-top:20px}section{padding:60px 0}}
+</style></head>
 <body>
-<div class="alert">Jiskří to nebo zapáchá spáleninou? Vypněte hlavní jistič a volejte <a href="tel:+420000000000">000 000 000</a></div>
-<header><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 6L16 36h13l-4 22 23-32H34z" fill="#FFB224"/></svg>Šimek Elektro</a>
-  <a class="tel" href="tel:+420000000000">000 000 000<small>Po–Pá 7–18 h, havárie i o víkendu</small></a>
-</div></header>
-
-<main id="top">
-  <div class="wrap story" id="story">
-    <div class="house" aria-hidden="false">
-      <svg viewBox="0 0 480 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Řez domem. Při posouvání stránky se v něm rozsvěcují místnosti podle jednotlivých služeb.">
-        <defs><radialGradient id="gl" cx="50%" cy="22%" r="80%"><stop offset="0" stop-color="#FFD27A" stop-opacity=".95"/><stop offset=".55" stop-color="#FFB224" stop-opacity=".42"/><stop offset="1" stop-color="#FFB224" stop-opacity=".08"/></radialGradient></defs>
-        <rect class="soil" x="0" y="370" width="480" height="100"/>
-        <path class="gline" d="M0 370H480"/>
-
-        <g class="room" data-s="1"><rect class="rbg" x="40" y="370" width="400" height="80"/><rect class="glow" x="40" y="370" width="400" height="80"/>
-          <rect class="dc" x="58" y="384" width="62" height="56" rx="3"/>
-          <g><rect class="sw" x="66" y="392" width="10" height="16" rx="2"/><rect class="sw" x="82" y="392" width="10" height="16" rx="2"/><rect class="sw" x="98" y="392" width="10" height="16" rx="2"/><rect class="sw" x="66" y="414" width="10" height="16" rx="2"/><rect class="sw" x="82" y="414" width="10" height="16" rx="2"/><rect class="sw" x="98" y="414" width="10" height="16" rx="2"/></g>
-          <path class="dc" d="M260 370v14"/><circle class="lamp" cx="260" cy="392" r="7"/></g>
-
-        <g class="room" data-s="2"><rect class="rbg" x="40" y="262" width="160" height="108"/><rect class="glow" x="40" y="262" width="160" height="108"/>
-          <rect class="dc" x="52" y="330" width="130" height="30"/><path class="dc" d="M74 330v-16h28v16M130 346h34"/>
-          <path class="dc" d="M120 262v16"/><circle class="lamp" cx="120" cy="284" r="7"/></g>
-
-        <g class="room" data-s="3"><rect class="rbg" x="200" y="262" width="140" height="108"/><rect class="glow" x="200" y="262" width="140" height="108"/>
-          <rect class="dc" x="214" y="334" width="92" height="26" rx="6"/><path class="dc" d="M214 334v-14h92v14M318 360v-40"/>
-          <path class="dc" d="M270 262v16"/><circle class="lamp" cx="270" cy="284" r="7"/></g>
-
-        <g class="room" data-s="6"><rect class="rbg" x="340" y="262" width="100" height="108"/><rect class="glow" x="340" y="262" width="100" height="108"/>
-          <rect class="dc" x="350" y="334" width="62" height="24" rx="8"/><circle class="dc" cx="364" cy="360" r="6"/><circle class="dc" cx="400" cy="360" r="6"/>
-          <rect class="dc" x="422" y="296" width="12" height="22" rx="2"/><path class="dc" d="M428 318v26"/>
-          <path class="dc" d="M392 262v16"/><circle class="lamp" cx="392" cy="284" r="7"/></g>
-
-        <g class="room" data-s="4"><rect class="rbg" x="40" y="152" width="200" height="110"/><rect class="glow" x="40" y="152" width="200" height="110"/>
-          <rect class="dc" x="56" y="222" width="96" height="28" rx="4"/><path class="dc" d="M56 222v-18M64 222v-8h24v8"/>
-          <rect class="dc" x="196" y="172" width="30" height="40" rx="2"/>
-          <path class="dc" d="M120 152v16"/><circle class="lamp" cx="120" cy="174" r="7"/></g>
-
-        <g class="room" data-s="5"><rect class="rbg" x="240" y="152" width="200" height="110"/><rect class="glow" x="240" y="152" width="200" height="110"/>
-          <rect class="dc" x="300" y="226" width="110" height="24" rx="12"/><path class="dc" d="M256 250v-40h20v40M280 172a14 14 0 0 1 28 0"/>
-          <path class="dc" d="M340 152v16"/><circle class="lamp" cx="340" cy="174" r="7"/></g>
-
-        <g class="room" data-s="7"><path class="rbg" d="M26 152L240 44L454 152Z"/><path class="glow" d="M26 152L240 44L454 152Z" fill="url(#gl)"/>
-          <path class="rod" d="M240 44V14M230 24h20"/><path class="spark" d="M244 14l-8 -10h10l-8 -10"/></g>
-
-        <g fill="none">
-          <path class="w" data-s="1" d="M120 412H260V398"/>
-          <path class="w" data-s="2" d="M88 386V300H120V292"/>
-          <path class="w" data-s="3" d="M100 386V378H270V292"/>
-          <path class="w" data-s="6" d="M108 386V382H392V292"/>
-          <path class="w" data-s="4" d="M76 386V230H120V182"/>
-          <path class="w" data-s="5" d="M286 378V240H340V182"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="steps">
-      <article class="step on" data-i="0">
-        <h1>Když to vypadne, nejdřív bezpečnost.</h1>
-        <ol class="rules">
-          <li>Jiskří to, zapáchá spáleninou nebo je něco horké? Na nic nesahejte, vypněte hlavní jistič a zavolejte nám. Při požáru volejte 150.</li>
-          <li>Vypadl jen jeden jistič? Zkuste ho zapnout jednou. Když vypadne znovu, dál ho nezapínejte. Něco je špatně.</li>
-          <li>Je kolem rozvaděče voda? Nesahejte na nic a zavolejte.</li>
-        </ol>
-        <div class="row"><a class="btn" href="tel:+420000000000">Zavolat 000 000 000</a><a class="btn ghost" href="#kontakt">Napsat</a></div>
-        <p class="fine" style="margin-top:16px">Obecné rady, které nenahrazují posouzení elektrikářem. Posuňte stránku dolů a rozsvítíme dům.</p>
-      </article>
-      <article class="step" data-i="1"><div class="num">01 · Sklep</div><h2>Rozvaděč a jističe</h2><p>Jističe vypadávají nebo je rozvaděč starý? Vyměníme ho za nový, přehledně popsaný, s proudovými chrániči.</p><span class="price">od 6 900 Kč<small>asi půl dne</small></span></article>
-      <article class="step" data-i="2"><div class="num">02 · Kuchyň</div><h2>Zásuvky a spotřebiče</h2><p>Chybí zásuvky nebo potřebujete přívod pro novou troubu a indukci? Přidáme je tam, kde jsou opravdu potřeba.</p><span class="price">od 450 Kč<small>za zásuvku</small></span></article>
-      <article class="step" data-i="3"><div class="num">03 · Obývák</div><h2>Osvětlení a rozvody</h2><p>Nová svítidla, stmívače a kabeláž. Řekneme vám, co se vejde do rozpočtu a co počká.</p><span class="price">od 590 Kč<small>za svítidlo</small></span></article>
-      <article class="step" data-i="4"><div class="num">04 · Ložnice</div><h2>Elektroinstalace při rekonstrukci</h2><p>Rozvody v celém bytě nebo domě, od prvního kabelu po vypínače. Domluvíme se s ostatními řemeslníky.</p><span class="price">cena po prohlídce</span></article>
-      <article class="step" data-i="5"><div class="num">05 · Koupelna</div><h2>Chrániče a zemnění</h2><p>Vlhké prostředí chce proudové chrániče a správné zemnění. Tady se nešetří.</p><span class="price">od 1 490 Kč</span></article>
-      <article class="step" data-i="6"><div class="num">06 · Garáž</div><h2>Wallbox pro elektromobil</h2><p>Navrhneme přívod, jistič a instalaci wallboxu v garáži nebo před domem.</p><span class="price">od 9 900 Kč<small>bez zařízení</small></span></article>
-      <article class="step" data-i="7"><div class="num">07 · Celý dům</div><h2>Revize a hromosvod</h2><p>Revizi potřebujete při prodeji, po rekonstrukci a pravidelně. Zkontrolujeme celý dům i hromosvod a dostanete písemný protokol.</p><span class="price">od 2 500 Kč</span></article>
-    </div>
-  </div>
-
-  <section class="end" id="kontakt"><div class="wrap grid">
-    <div class="info">
-      <h2>Rozsvítíme to i u vás.</h2>
-      <a class="big" href="tel:+420000000000">000 000 000</a>
-      <p>Po–Pá 7–18 h<small>Havárie i o víkendu 8–20 h</small></p>
-      <p>Jezdíme do 40 km od města<small>Vyjedeme i k vám na vesnici.</small></p>
-    </div>
-    <div id="formbox">
-      <form id="f" novalidate>
-        <div class="fields">
-          <label>Jméno<input name="jmeno" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></label>
-          <label>Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e2"><span class="err" id="e2"></span></label>
-          <label class="full">Obec nebo adresa<input name="adresa" autocomplete="address-level2"></label>
-          <label class="full">Co potřebujete<textarea name="popis"></textarea></label>
-          <label class="chk full"><input type="checkbox" name="havarie" value="ano">Je to havárie (nesvítí, jiskří nebo zapáchá)</label>
-          <div class="hp" aria-hidden="true"><label>Nevyplňovat<input name="web" tabindex="-1" autocomplete="off"></label></div>
-        </div>
-        <p class="fine" style="margin:16px 0">Jméno a telefon použijeme jen k domluvě. Při havárii raději volejte.</p>
-        <button class="btn" type="submit" id="send">Odeslat poptávku</button>
-        <p class="status" id="st" role="status"></p>
-      </form>
-    </div>
-  </div></section>
-</main>
-
-<footer><div class="wrap">Ukázkový web. Název firmy, ceny a údaje jsou vymyšlené.</div></footer>
-<a class="callbar" href="tel:+420000000000">Zavolat 000 000 000</a>
-
-<script>
-  // Sem vlož adresu webhooku z n8n (uzel Webhook, POST). Bez ní běží formulář v ukázkovém režimu.
-  var WEBHOOK_URL = "VLOZ_SEM_ADRESU_Z_N8N";
-  document.documentElement.classList.add("js");
-
-  // Dům: při posouvání se rozsvěcují místnosti a vedení
-  var steps = [].slice.call(document.querySelectorAll(".step"));
-  var parts = [].slice.call(document.querySelectorAll("[data-s]"));
-  function setCur(c) {
-    steps.forEach(function (st, i) { st.classList.toggle("on", i === c); });
-    parts.forEach(function (el) {
-      var n = Number(el.dataset.s);
-      el.classList.toggle("lit", c >= n);
-      el.classList.toggle("cur", c === n);
-    });
-  }
-  setCur(0);
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { setCur(Number(e.target.dataset.i)); } });
-    }, { rootMargin: "-50% 0px -50% 0px" });
-    steps.forEach(function (st) { io.observe(st); });
-  } else { setCur(7); steps.forEach(function (st) { st.classList.add("on"); }); }
-
-  // Formulář
-  var f = document.getElementById("f"), send = document.getElementById("send"), st = document.getElementById("st");
-  function nameOk() { return f.elements.jmeno.value.trim().length >= 2; }
-  function telOk() { return f.elements.telefon.value.replace(/\D/g, "").length >= 9; }
-  function field(input, ok, msg, id) {
-    var e = document.getElementById(id);
-    if (ok) { input.removeAttribute("aria-invalid"); e.textContent = ""; } else { input.setAttribute("aria-invalid", "true"); e.textContent = msg; }
-    return ok;
-  }
-  f.elements.jmeno.addEventListener("input", function () { if (nameOk()) { field(this, true, "", "e1"); } });
-  f.elements.telefon.addEventListener("input", function () { if (telOk()) { field(this, true, "", "e2"); } });
-  f.addEventListener("focusin", function () { document.body.classList.add("typing"); });
-  f.addEventListener("focusout", function () { document.body.classList.remove("typing"); });
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (f.elements.web.value) { return; }
-    var a = field(f.elements.jmeno, nameOk(), "Napište prosím své jméno.", "e1");
-    var b = field(f.elements.telefon, telOk(), "Telefon má mít aspoň 9 číslic.", "e2");
-    if (!a || !b) { st.textContent = "Opravte prosím označená pole."; (a ? f.elements.telefon : f.elements.jmeno).focus(); return; }
-    var data = new FormData(f), jmeno = f.elements.jmeno.value.trim().replace(/[<>&"]/g, ""), urgent = f.elements.havarie.checked;
-    send.disabled = true; st.textContent = "Odesílám…";
-    function done(demo) {
-      document.getElementById("formbox").innerHTML = '<div class="ok"><h3 tabindex="-1">Děkujeme, ' + jmeno + '.</h3><p>' +
-        (urgent ? 'Označili jste havárii. Pro rychlejší pomoc nám raději zavolejte na 000 000 000.' : 'Ozveme se vám v pracovní době, obvykle do hodiny.') + '</p>' +
-        (demo ? '<p class="fine">Ukázkový režim: poptávka se zatím nikam neodesílá.</p>' : '') + '</div>';
-      document.querySelector("#formbox h3").focus();
-    }
-    if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
-    fetch(WEBHOOK_URL, { method:"POST", body:data })
-      .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
-      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 000 000 000."; });
-  });
-</script>
-</body>
-</html>
+<header><div class="wrap nav"><a class="logo" href="#">STOCKNER <span>DIGITAL</span></a><nav><a href="#weby">Webové ukázky</a><a href="#rezervace">Rezervace</a><a href="#automatizace">Automatizace</a><a href="#kontakt">Kontakt</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><span class="pill">● Digitální studio · Weby & automatizace</span><h1>Digitální svět,<br><span>který dává smysl.</span></h1><p class="lead">Moderní webové prezentace, rezervační systémy a chytré automatizace. Prohlédněte si ukázky digitálních řešení na jednom místě.</p><div class="actions"><a class="btn" href="#weby">Prohlédnout weby ↗</a><a class="btn alt" href="#automatizace">Prohlédnout automatizace</a></div><div class="stats"><div><strong>06</strong>webových projektů</div><div><strong>02</strong>rezervační ukázky</div><div><strong>∞</strong>možností automatizace</div></div></div></section>
+<section id="weby"><div class="wrap"><div class="head"><div><div class="kicker">01 / Webové portfolio</div><h2>Webové ukázky</h2></div><p>Šest samostatných projektů. Každý bude mít vlastní osobitý design a vlastní stránku. Zatím zde ukazujeme pouze rozvržení portfolia.</p></div><div class="grid">
+<article class="card"><div class="art"><span>RELAX STUDIO</span></div><div class="body"><div class="label">Wellness & péče</div><h3>Masážní studio</h3><p>Elegantní prezentace služeb, ceníku a prostředí studia.</p><a class="link" href="https://renovace123.github.io/portfolio/" target="_blank" rel="noopener">Zobrazit web ↗</a></div></article>
+<article class="card"><div class="art a2"><span>VOLT ELEKTRO</span></div><div class="body"><div class="label">Řemesla & služby</div><h3>Elektrikář</h3><p>Profesionální web pro elektroinstalace, opravy a servis.</p><span class="link">Ukázka se připravuje ↗</span></div></article>
+<article class="card"><div class="art a3"><span>THE BARBER</span></div><div class="body"><div class="label">Péče & styl</div><h3>Barbershop</h3><p>Prémiová prezentace barber studia, služeb a atmosféry.</p><span class="link">Ukázka se připravuje ↗</span></div></article>
+<article class="card"><div class="art a4"><span>OKNA PRO</span></div><div class="body"><div class="label">Dům & bydlení</div><h3>Okna a dveře</h3><p>Přehledná nabídka oken, dveří, montáže a servisu.</p><span class="link">Ukázka se připravuje ↗</span></div></article>
+<article class="card"><div class="art a5"><span>AUTOSERVIS HÁJEK</span></div><div class="body"><div class="label">Automobily & servis</div><h3>Autoservis</h3><p>Moderní web autoservisu s přehledem závad, orientačními cenami a možností objednání.</p><a class="link" href="autoservis-hajek.html" target="_blank" rel="noopener">Zobrazit web ↗</a></div></article>
+<article class="card"><div class="art a6"><span>FIT ZONE</span></div><div class="body"><div class="label">Sport & pohyb</div><h3>Fitness studio</h3><p>Moderní prezentace fitness centra, lekcí a členství.</p><span class="link">Ukázka se připravuje ↗</span></div></article>
+</div></div></section>
+<section class="band" id="rezervace"><div class="wrap"><div class="head"><div><div class="kicker">02 / Samostatná sekce</div><h2>Rezervační systémy</h2></div><p>Vlastní prostor pro interaktivní rezervační ukázky, které si návštěvníci budou moct sami projít.</p></div><div class="two"><article class="feature"><div class="kicker">Rezervace / 01</div><h3>KLID</h3><p>Elegantní a přehledný rezervační systém pro pohodlné objednání služeb a výběr termínu.</p><a class="link" href="https://renovace123.github.io/portfolio/rezervace-demo/" target="_blank" rel="noopener">Vyzkoušet KLID ↗</a></article><article class="feature"><div class="kicker">Rezervace / 02</div><h3>SERVIS PRO</h3><p>Moderní rezervační systém pro řemeslníky a servisní firmy. Výběr služby, popis zakázky, termín i adresa na jednom místě.</p><a class="link" href="servis-pro-rezervacni-system.html" target="_blank" rel="noopener">Vyzkoušet SERVIS PRO ↗</a></article></div></div></section>
+<section id="automatizace"><div class="wrap"><div class="head"><div><div class="kicker">03 / Chytré procesy</div><h2>Automatizace</h2></div><p>Samostatná galerie automatizací. U každé bude možné zobrazit postup, vyzkoušet simulaci nebo otevřít demo.</p></div><div class="two"><article class="feature"><div class="kicker">Automatizace / 01</div><h3>STOCKNER FLOW</h3><p>Interaktivní ukázka firemního systému pro správu poptávek, zákazníků, úkolů a automatizovaných procesů.</p><a class="link" href="stockner-flow.html" target="_blank" rel="noopener">Vyzkoušet STOCKNER FLOW ↗</a></article><article class="feature"><div class="kicker">Automatizace / 02</div><h3>E-maily a propojení aplikací</h3><p>Demonstrace automatických odpovědí a předávání informací mezi aplikacemi.</p><span class="link">Ukázka se připravuje ↗</span></article></div></div></section>
+<section><div class="wrap about"><div class="mark">SD<span style="color:#64d5ff">.</span></div><div><div class="kicker">O STOCKNER DIGITAL</div><h2>Jednoduše. Přehledně. S nápadem.</h2><p>STOCKNER DIGITAL představuje webové projekty, rezervační systémy a automatizace. Cílem je ukázat přehledná a praktická digitální řešení v moderním provedení.</p></div></div></section>
+<section id="kontakt"><div class="wrap"><div class="contact"><div><div class="kicker">Pojďme něco vytvořit</div><h2>Máte nápad na web nebo automatizaci?</h2><p>Ozvěte se a můžeme probrat možnosti.</p></div><a class="btn alt" href="mailto:">Kontaktovat ↗</a></div></div></section>
+</main><footer><div class="wrap foot"><span>© STOCKNER DIGITAL</span><span>Webové prezentace · Rezervace · Automatizace</span></div></footer>
+</body></html>
