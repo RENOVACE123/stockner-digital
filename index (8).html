@@ -262,14 +262,14 @@
     send.disabled = true; st.textContent = "Odesílám…";
     function done(demo) {
       document.getElementById("formbox").innerHTML = '<div class="ok"><h3 tabindex="-1">Děkujeme, ' + jmeno + '.</h3><p>' +
-        (urgent ? 'Označili jste havárii. Pro rychlejší pomoc nám raději zavolejte na 777 123 456.' : 'Ozveme se vám v pracovní době, obvykle do hodiny.') + '</p>' +
+        (urgent ? 'Označili jste havárii. Pro rychlejší pomoc nám raději zavolejte na 000 000 000.' : 'Ozveme se vám v pracovní době, obvykle do hodiny.') + '</p>' +
         (demo ? '<p class="fine">Ukázkový režim: poptávka se zatím nikam neodesílá.</p>' : '') + '</div>';
       document.querySelector("#formbox h3").focus();
     }
     if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
     fetch(WEBHOOK_URL, { method:"POST", body:data })
       .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
-      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 777 123 456."; });
+      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 000 000 000."; });
   });
 </script>
 </body>
