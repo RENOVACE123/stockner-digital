@@ -1,56 +1,15 @@
 <!doctype html>
-<html lang="cs">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKNA PRO — animovaná ukázka</title>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKNA PRO — animovaný příběh oken</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#101713;color:#fff;font-family:Arial,sans-serif}
-header{position:absolute;z-index:5;top:0;left:0;right:0;padding:24px 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#101713cc,transparent)}
-.logo{font-size:20px;font-weight:900;letter-spacing:3px}.logo span{color:#c6d59d}
-header a{color:white;text-decoration:none;border:1px solid #ffffff88;border-radius:30px;padding:12px 18px;font-size:13px}
-#show{height:100svh;min-height:600px;position:relative;overflow:hidden;background:#9eb4b6}
-.scene{position:absolute;inset:0;overflow:hidden}
-.sky{position:absolute;inset:0;background:linear-gradient(#9bb6c0 0%,#dce2d7 70%,#718c67 100%)}
-.sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#f4dfae;right:13%;top:13%;filter:blur(1px)}
-.garden{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(170deg,#7f9b68,#344e39)}
-.house{position:absolute;width:min(66vw,850px);height:57%;left:50%;top:48%;transform:translate(-50%,-50%);filter:drop-shadow(0 28px 25px #14231c55)}
-.wall{position:absolute;inset:18% 0 0;background:linear-gradient(110deg,#e6e1d4,#b8b8a9);clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%)}
-.roof{position:absolute;left:-4%;top:0;width:108%;height:28%;background:#353d3a;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.window{position:absolute;left:23%;top:28%;width:54%;height:58%;border:13px solid #303a37;background:linear-gradient(120deg,#9dbec4,#d8e6d9 48%,#729078);box-shadow:inset 0 0 0 5px #dce1d7,0 8px 20px #0005}
-.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;background:#303a37;transform:translateX(-50%)}
-.window:after{content:"";position:absolute;left:0;right:0;top:50%;height:8px;background:#303a37}
-.reflection{position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff8 26%,transparent 42%,transparent 65%,#fff5 66%,transparent 76%)}
-.tree{position:absolute;bottom:17%;width:18%;height:38%;background:#38563e;border-radius:50% 50% 12% 12%;filter:blur(1px)}
-.tree:after{content:"";position:absolute;left:45%;top:72%;width:10%;height:50%;background:#574c3d}
-.tree.left{left:5%}.tree.right{right:5%;height:46%;width:20%}
-.roomwall{position:absolute;inset:0 0 12%;background:linear-gradient(90deg,#d5d0c4,#f2eee5 65%,#d4d0c5)}
-.floor{position:absolute;bottom:0;left:0;right:0;height:15%;background:linear-gradient(#9a8065,#554b40)}
-.interior-window{position:absolute;left:16%;top:10%;width:68%;height:75%;border:22px solid #f5f1e8;background:linear-gradient(120deg,#9dbec4,#dce7dc 48%,#6e906f);box-shadow:0 0 0 7px #38433e,inset 0 0 0 8px #fff9}
-.interior-window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;background:#3d4942}
-.interior-window:after{content:"";position:absolute;top:50%;left:0;right:0;height:10px;background:#3d4942}
-.sill{position:absolute;bottom:10%;left:11%;width:78%;height:4%;background:#f5f0e5;box-shadow:0 10px 15px #0003}
-.detailview{position:absolute;inset:0;background:linear-gradient(135deg,#a8c0c4,#e8e8dd 50%,#778c78)}
-.profile{position:absolute;left:35%;top:-20%;height:145%;width:30%;background:linear-gradient(90deg,#1d2825,#59645d 20%,#222c29 42%,#89938b 47%,#26322e 58%,#111b18);box-shadow:0 0 0 8px #e9eee5,0 0 0 17px #293530,30px 0 55px #0006;transform:rotate(9deg)}
-.glass{position:absolute;inset:0 0 0 65%;background:linear-gradient(115deg,#d8e8e7aa,#7e9f9a55 40%,#f7ffff88 41%,#94b4b1aa);border-left:3px solid #dfece7}
-.gasket{position:absolute;left:33%;top:0;height:100%;width:4%;background:#101a17;transform:rotate(9deg)}
-.copy{position:absolute;z-index:4;left:8%;top:27%;max-width:560px;text-shadow:0 3px 20px #0008;transition:opacity .4s}
-.kicker{font-size:11px;letter-spacing:3px;color:#d9e8b8;font-weight:bold}
-h1{font-size:clamp(44px,6vw,82px);line-height:.98;letter-spacing:-3px;margin:17px 0}
-.copy p{font-size:16px;line-height:1.65;max-width:430px;color:#f3f4ed}
-.caption{position:absolute;z-index:4;bottom:7%;left:8%;right:8%;display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px;color:#fff}
-.progress{position:absolute;bottom:0;left:0;height:4px;background:#c6d59d;width:0;z-index:5}
-#show[data-phase="1"] .interior-window{animation:approach 4s cubic-bezier(.2,.7,.2,1) both}
-#show[data-phase="2"] .house{animation:revealHouse 4s cubic-bezier(.2,.7,.2,1) both}
-#show[data-phase="2"] .wall{animation:wallLight 4s ease both}
-#show[data-phase="3"] .detailview{animation:detailIn 4s ease both}
-#show[data-phase="3"] .profile{animation:profileMove 4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes approach{0%{transform:scale(1.05)}100%{transform:scale(1.32)}}
-@keyframes revealHouse{0%{transform:translate(-50%,-50%) scale(2.7);opacity:.2}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
-@keyframes wallLight{0%{filter:brightness(1.4)}100%{filter:brightness(1)}}
-@keyframes detailIn{0%{transform:scale(1.4);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes profileMove{0%{transform:translateX(60%) rotate(9deg) scale(1.3)}100%{transform:translateX(0) rotate(9deg) scale(1)}}
-@media(max-width:650px){header{padding:18px 5vw}.house{width:90vw;height:42%}.copy{left:7%;right:7%;top:25%}.copy p{font-size:14px}.caption{left:7%;right:7%;font-size:9px}.interior-window{left:8%;width:84%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101713;color:#fff;font-family:'DM Sans',sans-serif}.top{position:absolute;z-index:10;top:0;left:0;right:0;padding:24px 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0b100dd9,transparent)}.logo{font:800 20px Manrope;letter-spacing:2px}.logo span{color:#c6d59d}.top a{color:white;text-decoration:none;border:1px solid #ffffff80;border-radius:30px;padding:12px 18px;font-size:13px}
+.story{height:360vh;position:relative}.stage{height:100vh;min-height:600px;position:sticky;top:0;overflow:hidden;background:#18211b}.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;overflow:hidden}.scene.active{opacity:1}.scene img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1511d9 0%,#0d15117a 40%,transparent 78%),linear-gradient(0deg,#0d1511a8,transparent 45%)}
+#s1 img{object-position:center 55%;transform:scale(1.05)}#s2 img{object-position:center 52%;transform:scale(1.12)}#s3 img{object-position:center;transform:scale(1.08)}
+.copy{position:absolute;z-index:4;left:8vw;top:24%;max-width:570px;text-shadow:0 3px 25px #0009;transition:opacity .5s,transform .5s}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#d4e4b0;font-weight:700}h1{font:800 clamp(46px,6.6vw,88px)/.98 Manrope;letter-spacing:-4px;margin:18px 0}.copy p{font-size:16px;line-height:1.75;color:#f1f2eb;max-width:430px}.step{position:absolute;z-index:5;left:8vw;right:8vw;bottom:7%;display:flex;justify-content:space-between;align-items:end}.step small{font-size:11px;letter-spacing:2px;color:#ffffffc9}.step b{font:700 14px Manrope;letter-spacing:2px}.bar{position:absolute;z-index:8;bottom:0;left:0;height:4px;width:0;background:#c6d59d}.hint{position:absolute;z-index:6;right:6vw;bottom:7%;font-size:10px;letter-spacing:2px;color:#ffffffb8}
+.detail{background:#e9e7df;color:#1d2822;padding:90px 8vw;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.detail h2{font:800 clamp(38px,5vw,68px)/1 Manrope;letter-spacing:-3px;margin:14px 0}.detail p{color:#58645a;line-height:1.8}.detail img{width:100%;max-height:430px;object-fit:cover;border-radius:3px}.detail a{display:inline-block;background:#314c3d;color:#fff;text-decoration:none;padding:15px 22px;border-radius:30px;margin-top:12px}
+@media(max-width:700px){.top{padding:17px 5vw}.copy{left:7vw;right:7vw;top:21%}h1{font-size:49px;letter-spacing:-2px}.copy p{font-size:14px}.step{left:7vw;right:7vw;bottom:6%}.hint{display:none}.detail{grid-template-columns:1fr;padding:65px 7vw}}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+/* Obsah webu pod animovaným příběhem */
 .below{background:#f2f0e8;color:#1d2b24;padding:88px 7vw}
 .section-head{max-width:760px;margin:0 auto 42px;text-align:center}
 .eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;color:#71834f}
@@ -75,18 +34,22 @@ h1{font-size:clamp(44px,6vw,82px);line-height:.98;letter-spacing:-3px;margin:17p
 .form-note{font-size:11px;color:#aeb9ad}
 footer{background:#101713;color:#aeb9ad;padding:22px 7vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}
 @media(max-width:750px){.review-grid{grid-template-columns:1fr}.contact-inner{grid-template-columns:1fr}.below,.contact{padding:65px 6vw}}
-</style></head>
-<body>
-<header><div class="logo">OKNA<span>PRO</span></div><a href="#show">Animovaná ukázka</a></header>
-<main id="show" data-phase="1">
- <div class="scene" id="inside"><div class="roomwall"></div><div class="floor"></div><div class="interior-window"><div class="reflection"></div></div><div class="sill"></div></div>
- <div class="scene" id="outside" hidden><div class="sky"></div><div class="sun"></div><div class="garden"></div><div class="tree left"></div><div class="tree right"></div><div class="house"><div class="roof"></div><div class="wall"></div><div class="window"><div class="reflection"></div></div></div></div>
- <div class="scene" id="close" hidden><div class="detailview"></div><div class="glass"></div><div class="profile"></div><div class="gasket"></div></div>
- <div class="copy"><div class="kicker" id="kicker">01 / POHLED ZE VNITŘ</div><h1 id="heading">Nejdřív<br>uvidíte svět.</h1><p id="description">Kamera se blíží k velkému oknu. Sledujte, jak se rám přibližuje a výhled za sklem se zvětšuje.</p></div>
- <div class="caption"><span id="caption">POHLED ZE ZÁKAZNÍKOVA POKOJE</span><b id="counter">01 / 03</b></div><div class="progress" id="progress"></div>
-</main>
+
+</style></head><body>
+<header class="top"><div class="logo">OKNA<span>PRO</span></div><a href="#kontakt">Nezávazná nabídka ↗</a></header>
+<section class="story" id="story"><div class="stage">
+<div class="scene active" id="s1"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90" alt="Pohled z moderního obývacího pokoje přes velké okno do zahrady"></div>
+<div class="scene" id="s2"><img src="https://www.glass-store.ru/assets/images/resources/4165/alyuminievyie-okna-schuco-min.jpeg" alt="Moderní dům s velkými hliníkovými okny"></div>
+<div class="scene" id="s3"><img src="https://www.gealan.de/getContentAsset/45af857f-9550-40ef-9f95-445645d16ac3/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/GEALAN-LINEAR-13.jpg?language=lt" alt="Detail okenního rámu a napojení skla"></div>
+<div class="copy" id="copy"><div class="eyebrow" id="eyebrow">01 / POHLED SKRZ OKNO</div><h1 id="title">Nejdřív<br>uvidíte svět.</h1><p id="desc">Začínáme pohledem zevnitř. Kamera se pomalu přibližuje k velkému oknu a zvýrazní jeho čisté linie.</p></div>
+<div class="step"><small id="label">PŘÍBĚH OKNA — POSOUVEJTE DOLŮ</small><b id="number">01 / 03</b></div><div class="hint">ANIMACE SE SPOUSTÍ AUTOMATICKY</div><div class="bar" id="bar"></div>
+</div></section>
 <section class="below" aria-labelledby="reviews-title">
- <div class="section-head"><div class="eyebrow">ZKUŠENOSTI ZÁKAZNÍKŮ</div><h2 id="reviews-title">Dobré okno poznáte každý den.</h2><p>Spokojenost zákazníků je pro nás stejně důležitá jako kvalita samotného okna. Níže jsou ukázkové recenze pro prezentační demo.</p></div>
+ <div class="section-head">
+  <div class="eyebrow">ZKUŠENOSTI ZÁKAZNÍKŮ</div>
+  <h2 id="reviews-title">Dobré okno poznáte každý den.</h2>
+  <p>Spokojenost zákazníků je pro nás stejně důležitá jako kvalita samotného okna. Níže jsou ukázkové recenze pro prezentační demo.</p>
+ </div>
  <div class="review-grid">
   <article class="review"><div class="stars" aria-label="5 z 5 hvězdiček">★★★★★</div><blockquote>„Od první konzultace až po montáž vše proběhlo přehledně. Nová okna krásně těsní a celý dům je tišší.“</blockquote><strong>Jana K.</strong><small>Výměna oken v rodinném domě · ukázková recenze</small></article>
   <article class="review"><div class="stars" aria-label="5 z 5 hvězdiček">★★★★★</div><blockquote>„Oceňujeme vysvětlení jednotlivých možností i čistě odvedenou práci. Výsledek přesně odpovídá domluvě.“</blockquote><strong>Martin S.</strong><small>Novostavba · ukázková recenze</small></article>
@@ -94,17 +57,28 @@ footer{background:#101713;color:#aeb9ad;padding:22px 7vw;display:flex;justify-co
  </div>
 </section>
 <section class="contact" id="kontakt" aria-labelledby="contact-title">
- <div class="contact-inner"><div><div class="eyebrow">POJĎME TO PROBRAT</div><h2 id="contact-title">Začněme vašimi okny.</h2><p>Plánujete nová okna, výměnu nebo jen potřebujete poradit s výběrem? Ozvěte se nám. Společně najdeme vhodné řešení.</p><div class="contact-details"><a href="tel:+420000000000">☎ &nbsp;000 000 000</a><a href="mailto:info@example.com">✉ &nbsp;info@example.com</a><span>OKNA PRO · Kontaktní údaje jsou v této ukázce fiktivní.</span></div></div>
- <form class="contact-form" id="contact-form"><label for="name">JMÉNO</label><input id="name" name="name" placeholder="Vaše jméno" required><label for="email">E-MAIL</label><input id="email" name="email" type="email" placeholder="vas@email.cz" required><label for="message">S ČÍM POTŘEBUJETE PORADIT?</label><textarea id="message" name="message" placeholder="Napište nám stručně, co plánujete…" required></textarea><button type="submit">ODESLAT POPTÁVKU</button><div class="form-note" id="form-note">Ukázkový formulář – údaje se nikam neodesílají.</div></form></div>
+ <div class="contact-inner">
+  <div>
+   <div class="eyebrow">POJĎME TO PROBRAT</div>
+   <h2 id="contact-title">Začněme vašimi okny.</h2>
+   <p>Plánujete nová okna, výměnu nebo jen potřebujete poradit s výběrem? Ozvěte se nám. Společně najdeme vhodné řešení.</p>
+   <div class="contact-details">
+    <a href="tel:+420000000000">☎ &nbsp;000 000 000</a>
+    <a href="mailto:info@example.com">✉ &nbsp;info@example.com</a>
+    <span>OKNA PRO · Kontaktní údaje jsou v této ukázce fiktivní.</span>
+   </div>
+  </div>
+  <form class="contact-form" id="contact-form">
+   <label for="name">JMÉNO</label><input id="name" name="name" placeholder="Vaše jméno" required>
+   <label for="email">E-MAIL</label><input id="email" name="email" type="email" placeholder="vas@email.cz" required>
+   <label for="message">S ČÍM POTŘEBUJETE PORADIT?</label><textarea id="message" name="message" placeholder="Napište nám stručně, co plánujete…" required></textarea>
+   <button type="submit">ODESLAT POPTÁVKU</button>
+   <div class="form-note" id="form-note">Ukázkový formulář – údaje se nikam neodesílají.</div>
+  </form>
+ </div>
 </section>
 <footer><span>© 2026 OKNA PRO — ukázkový web STOCKNER DIGITAL</span><span>Poctivá okna. Promyšlený detail.</span></footer>
 <script>
-(()=>{const root=document.getElementById('show'),phases=[
-{id:'inside',k:'01 / POHLED ZE VNITŘ',h:'Nejdřív<br>uvidíte svět.',d:'Kamera se blíží k velkému oknu. Sledujte, jak se rám přibližuje a výhled za sklem se zvětšuje.',c:'POHLED ZE ZÁKAZNÍKOVA POKOJE'},
-{id:'outside',k:'02 / CELÉ OKNO NA DOMĚ',h:'Teď vidíte<br>celé okno.',d:'Záběr se prudce stáhne: z detailu okna vyletíme ven a uvidíme celé okno zasazené do fasády domu.',c:'POHLED ZVENKU — CELÁ FASÁDA'},
-{id:'close',k:'03 / DETAIL SKLA A RÁMU',h:'A teď<br>každý detail.',d:'Kamera znovu přiletí až k oknu. Zblízka ukáže profil rámu, těsnění a plochu izolačního skla.',c:'MAKRO DETAIL PROFILU A ZASKLENÍ'}];
-function show(i){root.dataset.phase=String(i+1);document.querySelectorAll('.scene').forEach(el=>{el.hidden=el.id!==phases[i].id});document.getElementById('kicker').textContent=phases[i].k;document.getElementById('heading').innerHTML=phases[i].h;document.getElementById('description').textContent=phases[i].d;document.getElementById('caption').textContent=phases[i].c;document.getElementById('counter').textContent='0'+(i+1)+' / 03';document.getElementById('progress').style.width=((i+1)/3*100)+'%'}
-function run(){show(0);setTimeout(()=>show(1),4200);setTimeout(()=>show(2),8400);setTimeout(()=>{document.getElementById('caption').textContent='UKÁZKA DOKONČENA — SPUSTÍ SE ZNOVU';setTimeout(run,1800)},12600)}
-run();document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('form-note').textContent='Děkujeme! Toto je pouze demo, zpráva nebyla odeslána.';e.target.reset()});
-})();
+(()=>{const story=document.getElementById('story'),scenes=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')],copy=document.getElementById('copy'),ey=document.getElementById('eyebrow'),title=document.getElementById('title'),desc=document.getElementById('desc'),number=document.getElementById('number'),label=document.getElementById('label'),bar=document.getElementById('bar');const text=[['01 / POHLED SKRZ OKNO','Nejdřív<br>uvidíte svět.','Začínáme pohledem zevnitř. Kamera se pomalu přibližuje k velkému oknu a zvýrazní jeho čisté linie.'],['02 / CELÉ OKNO NA DOMĚ','Potom uvidíte<br>celé okno.','Kamera projde ven a odhalí okna zasazená do fasády. Na chvíli se zastaví, aby bylo vidět jejich velikost, členění i vzhled zvenku.'],['03 / DETAIL RÁMU A SKLA','A nakonec<br>samotný detail.','Kamera se přiblíží až k profilu. Ukáže hranu rámu, napojení skla a vrstvy zasklení — přesně tam, kde záleží na kvalitním zpracování.']];let start=performance.now(),duration=12500,manual=false;function render(p){let idx=p<.34?0:p<.69?1:2,local=idx===0?p/.34:idx===1?(p-.34)/.35:(p-.69)/.31;scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));ey.textContent=text[idx][0];title.innerHTML=text[idx][1];desc.textContent=text[idx][2];number.textContent='0'+(idx+1)+' / 03';label.textContent=['POHLED ZE VNITŘ — KAMERA MÍŘÍ K OKNU','CELÉ OKNO A JEHO UMÍSTĚNÍ V DOMĚ','PŘIBLÍŽENÍ NA RÁM A SKLO'][idx];bar.style.width=(p*100)+'%';const imgs=scenes.map(s=>s.querySelector('img'));imgs[0].style.transform=`scale(${1.05+local*.23}) translateX(${-local*1.5}%)`;imgs[1].style.transform=`scale(${1.12+local*.16}) translate(${local*-1.5}%,${local*-1}%)`;imgs[2].style.transform=`scale(${1.08+local*.58}) translate(${local*-1}%,${local*-.5}%)`;copy.style.opacity=idx===2?Math.max(.15,1-local*.6):1;copy.style.transform=`translateY(${idx===1?-local*12:0}px)`;}
+function auto(now){if(!manual){let p=Math.min(1,(now-start)/duration);render(p);if(p<1)requestAnimationFrame(auto);else label.textContent='PŘÍBĚH DOKONČEN — POSUŇTE DOLŮ PRO DETAIL';}}requestAnimationFrame(auto);function onScroll(){let rect=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-rect.top/total));if(p>.025){manual=true;render(p);}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{if(manual)onScroll()});})();
 </script></body></html>
