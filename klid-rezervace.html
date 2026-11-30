@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KLID — Online rezervace</title>
+<meta name="description" content="Rezervujte si masáž v masážním studiu KLID. Vyberte službu, termín a čas.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#24352e;--muted:#758078;--paper:#f7f6f1;--white:#fff;--green:#365747;--sage:#e5ebe3;--line:#e7e9e3;--gold:#c7a779}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+.top{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fbfaf6}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:5px}.logo small{display:block;font:9px 'DM Sans';letter-spacing:3px;color:var(--muted);margin-top:-2px}
+.topright{font-size:12px;color:var(--muted);letter-spacing:1px}
+.wrap{max-width:1180px;margin:0 auto;padding:54px 24px 80px}
+.intro{text-align:center;margin-bottom:38px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8b9b8e;font-weight:700}
+h1{font:600 clamp(38px,5vw,58px)/1.08 'Playfair Display',serif;margin:13px 0 12px}
+.intro p{color:var(--muted);font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 14px 40px #26382c0a}
+.steps{display:flex;gap:8px;margin-bottom:27px}.step{flex:1;padding:11px 8px;border-radius:9px;background:#f5f6f2;color:#89928b;font-size:11px;text-align:center}.step b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e5e9e2;margin-right:5px;font-size:10px}.step.active{background:#eaf0e9;color:var(--green)}.step.active b{background:var(--green);color:white}
+.section{margin-bottom:28px}.section h2{font:600 23px 'Playfair Display',serif;margin:0 0 6px}.hint{font-size:12px;color:var(--muted);margin:0 0 16px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;background:white;cursor:pointer;transition:.2s;color:var(--ink)}
+.service:hover{border-color:#9caf9f;transform:translateY(-2px)}.service.selected{border:1.5px solid var(--green);background:#f4f7f2;box-shadow:inset 0 0 0 1px var(--green)}
+.service strong{display:block;font-size:14px;margin-bottom:7px}.service span{font-size:11px;color:var(--muted)}.service em{float:right;font-style:normal;font-weight:700;font-size:13px;color:var(--green)}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.calendar-head strong{font-size:13px}.nav{border:1px solid var(--line);background:white;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--green)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{padding:9px 2px;border:1px solid var(--line);background:white;border-radius:9px;cursor:pointer;text-align:center;color:var(--ink)}.day small{display:block;color:var(--muted);font-size:9px;margin-bottom:6px}.day b{font-size:13px}.day:disabled{opacity:.3;cursor:not-allowed}.day.selected{background:var(--green);color:white;border-color:var(--green)}.day.selected small{color:#dbe5dc}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{padding:11px 4px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer;font-size:12px}.slot:hover{border-color:#91a695}.slot.selected{background:var(--green);color:white;border-color:var(--green)}.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px 'DM Sans';outline:none;background:#fff}.field input:focus,.field textarea:focus{border-color:#78927e}.field textarea{resize:vertical;min-height:75px}
+.btn{width:100%;border:0;border-radius:10px;padding:15px;background:var(--green);color:white;font:600 13px 'DM Sans';letter-spacing:.3px;cursor:pointer;transition:.2s}.btn:hover{background:#263f32;transform:translateY(-1px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.summary{position:sticky;top:20px;background:#eef1e9;border-radius:18px;padding:26px}.summary h3{font:600 24px 'Playfair Display';margin:0 0 20px}.sumrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #dce3d9;font-size:12px}.sumrow span{color:var(--muted)}.sumrow strong{text-align:right;font-weight:600}.total{display:flex;justify-content:space-between;padding:18px 0 6px;font-size:14px}.total strong{font-size:19px;color:var(--green)}.note{font-size:10px;line-height:1.6;color:#78837a;margin-top:18px}
+.demo{margin-top:20px;padding:12px 14px;border:1px dashed #c5b18f;border-radius:10px;background:#fbf8f1;color:#786548;font-size:10px;line-height:1.5}
+.footer{text-align:center;color:#929b93;font-size:10px;letter-spacing:1px;margin-top:35px}
+.success{display:none;text-align:center;padding:35px 20px}.success .check{width:56px;height:56px;border-radius:50%;background:#e5eee4;color:var(--green);display:grid;place-items:center;font-size:26px;margin:0 auto 18px}.success h2{font:600 32px 'Playfair Display';margin:0 0 10px}.success p{font-size:13px;color:var(--muted);line-height:1.7}.success button{margin-top:16px;max-width:260px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static;order:-1}.wrap{padding-top:36px}.summary h3{margin-bottom:10px}.sumrow{padding:8px 0}}
+@media(max-width:520px){.top{padding:0 20px}.topright{font-size:10px}.panel{padding:18px}.services{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.days{gap:4px}.day{padding:8px 1px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.steps{gap:4px}.step{font-size:9px;padding:9px 2px}.step b{margin-right:2px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">KLID<small>MASÁŽNÍ STUDIO</small></div><div class="topright">ONLINE REZERVACE&nbsp; · &nbsp;000 000 000</div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">Dopřejte si chvíli pro sebe</div><h1>Rezervujte si svůj klid.</h1><p>Vyberte si masáž, termín a čas. O zbytek se postaráme.</p></div>
+<div class="layout">
+<section class="panel" id="bookingPanel">
+<div class="steps"><div class="step active"><b>1</b>Služba</div><div class="step"><b>2</b>Termín</div><div class="step"><b>3</b>Vaše údaje</div></div>
+<div class="section"><h2>Vyberte masáž</h2><p class="hint">Zvolte proceduru, která vám právě nejvíce vyhovuje.</p>
+<div class="services" id="services">
+<button class="service selected" data-name="Klasická masáž" data-duration="60 min" data-price="900"><strong>Klasická masáž</strong><span>Uvolnění a regenerace</span><em>900 Kč</em></button>
+<button class="service" data-name="Relaxační masáž" data-duration="60 min" data-price="950"><strong>Relaxační masáž</strong><span>Zklidnění těla i mysli</span><em>950 Kč</em></button>
+<button class="service" data-name="Masáž zad a šíje" data-duration="30 min" data-price="550"><strong>Masáž zad a šíje</strong><span>Cílená úleva od napětí</span><em>550 Kč</em></button>
+<button class="service" data-name="Aroma masáž" data-duration="90 min" data-price="1250"><strong>Aroma masáž</strong><span>Jemná péče s vůní olejů</span><em>1 250 Kč</em></button>
+</div></div>
+<div class="section"><h2>Vyberte termín</h2><p class="hint">Zobrazujeme volné ukázkové termíny na následující dny.</p>
+<div class="calendar-head"><button class="nav" id="prev" aria-label="Předchozí týden">‹</button><strong id="monthLabel"></strong><button class="nav" id="next" aria-label="Další týden">›</button></div><div class="days" id="days"></div>
+</div>
+<div class="section"><h2>Vyberte čas</h2><p class="hint" id="timeHint">Nejprve vyberte datum.</p><div class="slots" id="slots"></div></div>
+<div class="section"><h2>Kontaktní údaje</h2><p class="hint">Abychom věděli, na koho rezervace čeká.</p>
+<div class="fields">
+<div class="field"><label for="name">Jméno a příjmení</label><input id="name" placeholder="Vaše jméno" autocomplete="name" required></div>
+<div class="field"><label for="phone">Telefon</label><input id="phone" placeholder="000 000 000" autocomplete="tel" required></div>
+<div class="field full"><label for="email">E-mail</label><input id="email" type="email" placeholder="vas@email.cz" autocomplete="email" required></div>
+<div class="field full"><label for="message">Poznámka (nepovinné)</label><textarea id="message" placeholder="Máte pro nás nějakou zprávu?"></textarea></div>
+</div></div>
+<button class="btn" id="book" disabled>Dokončit rezervaci</button>
+<div class="success" id="success"><div class="check">✓</div><h2>Máte vybráno.</h2><p id="successText"></p><button class="btn" id="again">Vytvořit další rezervaci</button></div>
+</section>
+<aside class="summary"><h3>Vaše rezervace</h3><div class="sumrow"><span>Služba</span><strong id="sService">Klasická masáž</strong></div><div class="sumrow"><span>Délka</span><strong id="sDuration">60 min</strong></div><div class="sumrow"><span>Datum</span><strong id="sDate">Nevybráno</strong></div><div class="sumrow"><span>Čas</span><strong id="sTime">Nevybráno</strong></div><div class="total"><span>Celkem</span><strong id="sPrice">900 Kč</strong></div><p class="note">Rezervaci si před odesláním můžete zkontrolovat. V reálném provozu by následovalo potvrzení studiem.</p><div class="demo"><b>DEMO UKÁZKA</b><br>Rezervace se ukládá pouze v tomto prohlížeči. Neodesílá se do studia a termín není skutečně blokován.</div></aside>
+</div>
+<div class="footer">KLID · MASÁŽNÍ STUDIO · CHVÍLE, KTERÁ PATŘÍ JEN VÁM</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let service={name:'Klasická masáž',duration:'60 min',price:900}, selectedDate=null,selectedTime=null,weekOffset=0;
+const times=['09:00','10:00','11:00','12:30','14:00','15:00','16:00','17:00'];
+const czDate=d=>new Intl.DateTimeFormat('cs-CZ',{day:'numeric',month:'long',year:'numeric'}).format(d);
+function updateSummary(){$('sService').textContent=service.name;$('sDuration').textContent=service.duration;$('sPrice').textContent=service.price.toLocaleString('cs-CZ')+' Kč';$('sDate').textContent=selectedDate?czDate(selectedDate):'Nevybráno';$('sTime').textContent=selectedTime||'Nevybráno';$('book').disabled=!(selectedDate&&selectedTime);}
+document.querySelectorAll('.service').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.service').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');service={name:btn.dataset.name,duration:btn.dataset.duration,price:+btn.dataset.price};updateSummary();}));
+function renderDays(){const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()+1+weekOffset*7);$('days').innerHTML='';$('monthLabel').textContent=new Intl.DateTimeFormat('cs-CZ',{month:'long',year:'numeric'}).format(start);for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const b=document.createElement('button');b.className='day'+(selectedDate&&d.toDateString()===selectedDate.toDateString()?' selected':'');b.innerHTML=`<small>${new Intl.DateTimeFormat('cs-CZ',{weekday:'short'}).format(d)}</small><b>${d.getDate()}</b>`;b.addEventListener('click',()=>{selectedDate=d;selectedTime=null;renderDays();renderSlots();updateSummary();});$('days').appendChild(b);}}
+function renderSlots(){$('slots').innerHTML='';$('timeHint').textContent=selectedDate?'Dostupné ukázkové časy pro '+czDate(selectedDate):'Nejprve vyberte datum.';times.forEach((t,i)=>{const b=document.createElement('button');b.className='slot'+(selectedTime===t?' selected':'');b.textContent=t;b.addEventListener('click',()=>{selectedTime=t;renderSlots();updateSummary();});$('slots').appendChild(b);});}
+$('prev').onclick=()=>{if(weekOffset>0){weekOffset--;renderDays();}};$('next').onclick=()=>{weekOffset++;renderDays();};
+$('book').onclick=()=>{const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();if(!name||!phone||!email||!$('email').checkValidity()){alert('Vyplňte prosím jméno, telefon a platný e-mail.');return;}const booking={service:service.name,date:selectedDate.toISOString(),time:selectedTime,name,phone,email,message:$('message').value,created:new Date().toISOString()};let list=JSON.parse(localStorage.getItem('klidDemoBookings')||'[]');list.push(booking);localStorage.setItem('klidDemoBookings',JSON.stringify(list));$('successText').textContent=`${service.name}, ${czDate(selectedDate)} v ${selectedTime}. Děkujeme, ${name}. Toto je pouze ukázková rezervace uložená v tomto prohlížeči.`;$('success').style.display='block';document.querySelectorAll('.section,.steps,#book').forEach(el=>el.style.display='none');};
+$('again').onclick=()=>location.reload();
+renderDays();renderSlots();updateSummary();
+</script>
+</body></html>
