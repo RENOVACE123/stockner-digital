@@ -1,118 +1,489 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKNA PRO — filmová animace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF3F6">
+<title>Světlík Okna – prodej a montáž oken</title>
+<meta name="description" content="Plastová, dřevo-hliníková a hliníková okna. Zaměření zdarma, montáž vlastním týmem, záruka 10 let.">
+<!-- Ukázkový web s vymyšlenou firmou: vyhledávače ho neindexují. U skutečného klienta tento řádek smaž. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314212B'/%3E%3Crect x='14' y='12' width='36' height='40' rx='3' fill='%238DBBD6' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M32 12v40M14 32h36' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Světlík Okna","telephone":"000000000","email":"info@svetlik-okna.example","address":{"@type":"PostalAddress","streetAddress":"Okenní 1","addressLocality":"Vaše město","addressCountry":"CZ"},"openingHours":["Mo-Fr 08:00-17:00","Sa 09:00-12:00"]}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101713;color:#fff;font-family:'DM Sans',sans-serif}
-.top{position:absolute;z-index:20;top:0;left:0;right:0;padding:24px 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0b100de8,transparent)}
-.logo{font:800 20px Manrope;letter-spacing:2px}.logo span{color:#c6d59d}.top a{color:white;text-decoration:none;border:1px solid #ffffff80;border-radius:30px;padding:12px 18px;font-size:13px}
-.story{height:390vh;position:relative}.stage{height:100vh;min-height:620px;position:sticky;top:0;overflow:hidden;background:#18211b;perspective:1200px}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}.scene.active{opacity:1;visibility:visible}
-.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0d1511c9 0%,#0d15116b 38%,transparent 75%),linear-gradient(0deg,#0d1511a8,transparent 45%)}
-.copy{position:absolute;z-index:10;left:8vw;top:23%;max-width:560px;text-shadow:0 3px 25px #0009;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#d4e4b0;font-weight:800}
-h1{font:800 clamp(46px,6.6vw,88px)/.98 Manrope;letter-spacing:-4px;margin:18px 0}.copy p{font-size:16px;line-height:1.75;color:#f1f2eb;max-width:430px}
-.step{position:absolute;z-index:12;left:8vw;right:8vw;bottom:7%;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.step small{font-size:11px;letter-spacing:2px;color:#ffffffc9}.step b{font:700 14px Manrope;letter-spacing:2px}
-.bar{position:absolute;z-index:15;bottom:0;left:0;height:4px;width:0;background:#c6d59d}.hint{position:absolute;z-index:12;right:6vw;bottom:7%;font-size:10px;letter-spacing:2px;color:#ffffffb8}
-.room{position:absolute;inset:-3%;transform-origin:53% 48%;background:linear-gradient(115deg,#c7c4b8,#e8e4d8 55%,#a8b1a3);overflow:hidden}
-.room-wall{position:absolute;inset:0;background:linear-gradient(110deg,#d9d4c8 0 57%,#c4c0b5 57% 100%)}
-.room-floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(8deg,#554b3d,#9a8b73);clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
-.view{position:absolute;left:24%;top:12%;width:57%;height:64%;overflow:hidden;background:linear-gradient(#9fc1d1 0%,#dce4dc 52%,#829b75 53%,#536b4a 100%);box-shadow:0 22px 65px #18251f55}
-.view:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 45%,#fff8 46%,transparent 47%),linear-gradient(0deg,#3b624a55,transparent 45%)}
-.outside-tree{position:absolute;bottom:0;width:38%;height:75%;background:#476b4b;clip-path:polygon(50% 0,68% 28%,60% 28%,83% 56%,68% 56%,100% 100%,0 100%,29% 56%,14% 56%,38% 28%,30% 28%);filter:drop-shadow(10px 6px 6px #263b2b66)}
-.tree-a{left:4%}.tree-b{right:4%;height:90%;width:45%}
-.window-frame{position:absolute;inset:0;border:17px solid #f4f1e8;box-shadow:inset 0 0 0 3px #a5a295,0 0 0 2px #8f8c80}
-.window-frame:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:13px;background:#f4f1e8;box-shadow:0 0 0 2px #a5a295}
-.window-frame:after{content:"";position:absolute;top:50%;left:0;right:0;height:12px;background:#f4f1e8;box-shadow:0 0 0 2px #a5a295}
-.sofa{position:absolute;bottom:8%;left:7%;width:30%;height:18%;background:#7b8072;border-radius:22px 22px 4px 4px;box-shadow:0 20px 20px #0003}
-.sofa:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-15px;height:20px;background:#514d43}
-.exterior{position:absolute;inset:0;background:linear-gradient(#91aab3 0%,#d7ded6 58%,#81916e 58%,#42563d 100%);overflow:hidden}
-.sun{position:absolute;right:16%;top:12%;width:90px;height:90px;border-radius:50%;background:#fff3ce;box-shadow:0 0 70px #fff8}
-.ground{position:absolute;left:-10%;right:-10%;bottom:-9%;height:37%;background:linear-gradient(160deg,#718c5e,#344b37);border-radius:50% 50% 0 0}
-.house-camera{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;transform-style:preserve-3d}
-.house3d{position:relative;width:min(64vw,760px);height:min(55vw,480px);min-width:330px;min-height:280px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(2deg);will-change:transform}
-.house3d svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 28px 25px #17251c66)}
-.house-shadow{position:absolute;left:13%;right:7%;bottom:3%;height:11%;background:#18251f77;filter:blur(24px);border-radius:50%;transform:rotate(-5deg)}
-.macro{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 42%,#9fb5b0,#34473e 65%,#14221b);overflow:hidden}
-.macro-window{position:absolute;left:34%;top:12%;width:52%;height:76%;transform:rotate(-7deg);transform-origin:center;filter:drop-shadow(0 35px 40px #0008)}
-.macro-window .glass{position:absolute;inset:8% 8% 8% 8%;background:linear-gradient(125deg,#d9edf0aa,#91b8bd55 45%,#e6f0ed99 46%,#77969a88);border:2px solid #d5e0dc;box-shadow:inset 0 0 60px #fff8}
-.macro-window .profile{position:absolute;background:linear-gradient(90deg,#29332f,#e3e5dc 18%,#8d9890 35%,#f0f0e9 52%,#3b4740 80%,#202923);box-shadow:inset 0 0 0 2px #ffffff55}
-.profile.left{left:0;top:0;bottom:0;width:9%}.profile.right{right:0;top:0;bottom:0;width:9%}.profile.top{left:0;right:0;top:0;height:9%}.profile.bottom{left:0;right:0;bottom:0;height:9%}
-.profile.seal{left:9%;right:9%;top:48%;height:2.5%;background:#252d29;box-shadow:0 3px 0 #dce1d9}
-.macro-caption{position:absolute;right:8%;bottom:12%;color:#eaf1e7;font-size:12px;letter-spacing:2px}
-.below{background:#f2f0e8;color:#1d2b24;padding:88px 7vw}.section-head{max-width:760px;margin:0 auto 42px;text-align:center}.section-head .eyebrow{color:#71834f}.section-head h2{font:800 clamp(34px,5vw,58px)/1 Manrope;letter-spacing:-2px;margin:14px 0}.section-head p{color:#69736a;line-height:1.7}
-.review-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{background:#fff;padding:28px;border:1px solid #e0e2d8;min-height:210px}.stars{letter-spacing:3px;color:#8b9b57;font-size:17px}.review blockquote{margin:18px 0;color:#3e4941;line-height:1.7}.review strong{font-size:13px}.review small{display:block;color:#879087;margin-top:5px}
-.contact{background:#18251f;color:#f5f3e9;padding:86px 7vw}.contact-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}.contact h2{font:800 clamp(36px,5vw,60px)/1 Manrope;letter-spacing:-2px;margin:15px 0}.contact p{color:#c3ccc2;line-height:1.7}.contact-details{margin-top:30px;display:grid;gap:16px}.contact-details a{color:#e0e8c5;text-decoration:none;font-size:18px}.contact-form{background:#24332b;padding:28px;display:grid;gap:13px}.contact-form label{font-size:12px;color:#d4ddce;letter-spacing:1px}.contact-form input,.contact-form textarea{width:100%;padding:14px;border:1px solid #607064;background:#18251f;color:white;font:inherit}.contact-form textarea{min-height:110px;resize:vertical}.contact-form button{border:0;background:#c6d59d;color:#1d2b24;padding:15px 20px;font-weight:800;cursor:pointer}.form-note{font-size:11px;color:#aeb9ad}footer{background:#101713;color:#aeb9ad;padding:22px 7vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}
-@media(max-width:700px){.top{padding:17px 5vw}.copy{left:7vw;right:7vw;top:19%}h1{font-size:48px;letter-spacing:-2px}.copy p{font-size:14px}.step{left:7vw;right:7vw;bottom:6%}.hint{display:none}.house3d{width:95vw;height:68vw;min-width:0;min-height:0}.macro-window{left:16%;width:72%;top:20%;height:62%}.review-grid,.contact-inner{grid-template-columns:1fr}.below,.contact{padding:65px 6vw}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+  :root { --bg:#EEF3F6; --card:#fff; --ink:#14212B; --muted:#566874; --line:#D3DEE5; --accent:#0F6E8C; --oak:#C58B4E;
+    --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:80px; --r:14px; --ring:3px solid var(--accent); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:400 18px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; overflow-x:clip; -webkit-tap-highlight-color:rgba(15,110,140,.18); }
+  h1,h2,h3 { font-family:"Instrument Serif",Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.01em; line-height:1.02; margin:0; }
+  h2 { font-size:clamp(2.2rem,5vw,3.8rem); margin-bottom:var(--s4); }
+  em { font-style:italic; color:var(--accent); }
+  a { color:inherit; }
+  a, button, input, select, textarea, label { touch-action:manipulation; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:var(--ring); outline-offset:3px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 var(--s4); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 var(--s4); background:var(--accent); color:#fff; font:800 1rem "Manrope",sans-serif; border:2px solid var(--accent); border-radius:999px; text-decoration:none; cursor:pointer; }
+  .btn:hover { background:#0B5871; border-color:#0B5871; }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn.ghost:hover { background:var(--ink); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:var(--s2); }
+
+  header.top { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(238,243,246,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font:400 1.7rem "Instrument Serif",serif; text-decoration:none; }
+  .brand svg { width:26px; height:26px; }
+  nav { display:flex; align-items:center; gap:var(--s4); font-weight:600; font-size:.95rem; }
+  nav a { text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+  .phone { font-weight:800; text-decoration:none; padding:10px 0; white-space:nowrap; }
+
+  /* ---------- průlet domem ---------- */
+  .flight { height:640vh; position:relative; }
+  .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; perspective:1100px; perspective-origin:50% 50%; background:linear-gradient(#B7D9EC 0%,#DDEEF6 55%,#EEF6FA 100%); }
+  .world { position:absolute; inset:0; transform-style:preserve-3d; transform-origin:50% 52%; transform:scale(1.05) rotateX(-14deg) rotateY(-28deg); will-change:transform; }
+  .house3d { position:absolute; left:50%; top:52%; width:0; height:0; transform-style:preserve-3d; }
+  .ground { position:absolute; left:-900px; top:-900px; width:1800px; height:1800px; transform:translateY(112px) rotateX(90deg); background:radial-gradient(circle,#B2C99A 0,#97B181 32%,#82A06F 55%,rgba(130,160,111,0) 70%); }
+  .shadow { position:absolute; left:-205px; top:-165px; width:410px; height:330px; transform:translateY(111px) rotateX(90deg); background:rgba(20,33,43,.3); border-radius:30px; box-shadow:0 0 50px 40px rgba(20,33,43,.18); }
+  .face { position:absolute; backface-visibility:hidden; background-image:linear-gradient(transparent 90%,rgba(0,0,0,.07) 90%); }
+  .f-front { left:-180px; top:-110px; width:360px; height:220px; transform:translateZ(140px); background-color:#F6F2EA; }
+  .f-back { left:-180px; top:-110px; width:360px; height:220px; transform:rotateY(180deg) translateZ(140px); background-color:#E7E1D6; }
+  .f-right { left:-140px; top:-110px; width:280px; height:220px; transform:rotateY(90deg) translateZ(180px); background-color:#E9E4DA; }
+  .f-left { left:-140px; top:-110px; width:280px; height:220px; transform:rotateY(-90deg) translateZ(180px); background-color:#DDD7CC; }
+  .gable { position:absolute; left:-140px; top:-220px; width:280px; height:110px; clip-path:polygon(50% 0,0 100%,100% 100%); background:#E9E4DA; backface-visibility:hidden; }
+  .g-r { transform:rotateY(90deg) translateZ(180px); } .g-l { transform:rotateY(-90deg) translateZ(180px); background:#DDD7CC; }
+  .roof { position:absolute; left:-192px; top:-89px; width:384px; height:178px; background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 14px),#8F5B45; }
+  .r-f { transform:translate3d(0,-165px,70px) rotateX(51.8deg); } .r-b { transform:translate3d(0,-165px,-70px) rotateX(-51.8deg); background-color:#7F4F3B; }
+  .win { position:absolute; border-radius:3px; box-shadow:inset 0 0 0 6px #fff;
+    background:linear-gradient(#fff,#fff) center/4px 100% no-repeat, linear-gradient(#fff,#fff) center/100% 4px no-repeat,
+      linear-gradient(120deg,rgba(255,255,255,.5) 0 22%,transparent 22% 48%,rgba(255,255,255,.22) 48% 58%,transparent 58%), linear-gradient(#8DBBD6,#3F7799); }
+  .win::after { content:""; position:absolute; left:-6px; right:-6px; bottom:-9px; height:9px; background:#CFC8BA; border-radius:2px; }
+  .door { position:absolute; background:linear-gradient(90deg,#7B5438,#6A4630); border-radius:4px 4px 0 0; box-shadow:inset 0 0 0 5px #5B3B27; }
+  .door::after { content:""; position:absolute; right:10px; top:60%; width:6px; height:16px; border-radius:3px; background:#E3C27A; }
+
+  .inside { position:absolute; inset:0; z-index:3; overflow:hidden; transform-origin:72% 42%; will-change:transform,opacity; }
+  .sash { position:absolute; left:52%; top:14%; width:40%; height:56%; border:16px solid #fff; border-radius:4px; box-shadow:0 0 0 200vmax #D3C4AE, inset 0 0 0 2px rgba(0,0,0,.08); }
+  .sash::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:12px; margin-left:-6px; background:#fff; }
+  .sill { position:absolute; left:46%; top:calc(70% + 4px); width:52%; height:16px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.18); }
+  .curtain { position:absolute; top:8%; height:70%; width:5%; background:repeating-linear-gradient(90deg,#EFE8DD 0 8px,#DED3C4 8px 16px); }
+  .cu-l { left:47%; } .cu-r { right:1%; }
+  .pot { position:absolute; left:84%; top:calc(70% - 34px); width:34px; height:36px; background:linear-gradient(90deg,#B86F4B,#9A5836); clip-path:polygon(0 0,100% 0,85% 100%,15% 100%); z-index:2; }
+  .leaf { position:absolute; width:16px; height:54px; border-radius:50% 50% 0 50%; background:linear-gradient(#5E9B62,#2F6B3C); z-index:1; transform-origin:50% 100%; }
+  .inside::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%,transparent 35%,rgba(40,25,10,.38)); pointer-events:none; }
+
+  .cap { position:absolute; z-index:6; pointer-events:none; left:var(--s4); right:var(--s4); }
+  .cap a { pointer-events:auto; }
+  .c0 { left:5vw; bottom:12vh; max-width:min(560px,42vw); }
+  .c0 h1 { font-size:clamp(2.8rem,7vw,6rem); margin-bottom:var(--s3); }
+  .c0 p { margin:0 0 var(--s4); max-width:40ch; color:#3C4B55; }
+  .c1, .c2 { top:15vh; max-width:420px; left:5vw; opacity:0; }
+  .c1 h2, .c2 h2 { font-size:clamp(2rem,4.4vw,3.4rem); margin-bottom:var(--s2); }
+  .c1 p, .c2 p { margin:0; color:#3C4B55; }
+  .callouts { position:absolute; z-index:6; right:4vw; top:50%; transform:translateY(-50%); width:min(320px,34vw); display:grid; gap:var(--s3); pointer-events:none; }
+  .co { background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; box-shadow:0 8px 24px rgba(20,33,43,.12); }
+  .js .co { opacity:0; }
+  .co b { display:block; font:400 1.35rem "Instrument Serif",serif; line-height:1.1; margin-bottom:4px; }
+  .co span { color:var(--muted); font-size:.92rem; line-height:1.35; display:block; }
+  .prog { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(20,33,43,.1); z-index:7; }
+  .prog i { display:block; height:100%; width:0; background:var(--accent); }
+  .skip { position:absolute; z-index:8; right:var(--s4); bottom:var(--s4); font-size:.9rem; font-weight:600; background:rgba(255,255,255,.9); padding:8px 14px; border-radius:999px; text-decoration:none; }
+  .skip:hover { background:#fff; }
+
+  /* ---------- obsah ---------- */
+  .facts { background:var(--ink); color:#fff; }
+  .facts .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s4); padding-top:var(--s5); padding-bottom:var(--s5); }
+  .facts b { display:block; font:400 1.7rem "Instrument Serif",serif; margin-bottom:4px; } .facts span { color:#B8C7D0; font-size:.95rem; }
+  section.blk { padding:var(--s6) 0; }
+  .lead { max-width:56ch; color:var(--muted); margin:0 0 var(--s5); }
+  .tabs { display:flex; gap:var(--s2); flex-wrap:wrap; margin-bottom:var(--s4); }
+  .tab { min-height:48px; padding:0 var(--s4); border-radius:999px; border:2px solid var(--ink); background:transparent; font:800 .98rem "Manrope",sans-serif; color:var(--ink); cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--ink); color:#fff; }
+  .panel { display:grid; grid-template-columns:5fr 6fr; gap:var(--s5); background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:var(--s5); }
+  .panel svg { width:100%; height:auto; background:var(--bg); border-radius:var(--r); padding:var(--s3); }
+  .panel h3 { font-size:2.2rem; margin-bottom:var(--s2); }
+  .panel p { margin:0 0 var(--s3); color:var(--muted); }
+  .par { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); margin:0 0 var(--s3); }
+  .par div { border-top:2px solid var(--ink); padding-top:8px; } .par dt { font-size:.82rem; color:var(--muted); } .par dd { margin:0; font-weight:800; }
+  .pc { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); font-size:.95rem; } .pc ul { margin:0; padding-left:1.1em; } .pc b { display:block; margin-bottom:4px; }
+  .note { font-size:.88rem; color:var(--muted); margin:var(--s3) 0 0; }
+
+  .calcwrap { display:grid; grid-template-columns:6fr 5fr; gap:var(--s5); align-items:start; }
+  fieldset { border:0; padding:0; margin:0 0 var(--s4); }
+  legend { font-weight:800; margin-bottom:var(--s2); padding:0; }
+  .chipr { position:relative; display:inline-block; margin:0 var(--s2) var(--s2) 0; }
+  .chipr input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .chipr span { display:inline-flex; align-items:center; min-height:48px; padding:0 var(--s4); border:2px solid var(--ink); border-radius:999px; font-weight:600; background:var(--card); }
+  .chipr input:checked + span { background:var(--ink); color:#fff; }
+  .chipr input:focus-visible + span { outline:var(--ring); outline-offset:3px; }
+  .dims { display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--s3); }
+  label.f { display:grid; gap:6px; font-weight:600; font-size:.95rem; }
+  input[type=number], input[type=text], input[type=tel], input[type=email], textarea, select { font:inherit; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:var(--s2); padding:12px 14px; min-height:52px; width:100%; }
+  textarea { min-height:110px; resize:vertical; }
+  [aria-invalid="true"] { border-color:#B3261E !important; }
+  .step { display:flex; } .step button { width:52px; min-height:52px; border:2px solid var(--line); background:var(--card); font:800 1.3rem "Manrope"; cursor:pointer; } .step input { text-align:center; border-radius:0; }
+  .step button:first-child { border-radius:var(--s2) 0 0 var(--s2); } .step button:last-child { border-radius:0 var(--s2) var(--s2) 0; }
+  .chk { display:flex; align-items:center; gap:12px; font-weight:400; min-height:48px; }
+  .chk input { width:24px; height:24px; accent-color:var(--accent); flex:none; }
+  .quote { position:sticky; top:84px; background:var(--ink); color:#fff; border-radius:var(--r); padding:var(--s5); }
+  .quote small { color:#B8C7D0; }
+  .quote .tot { font:400 clamp(2rem,3.6vw,2.8rem) "Instrument Serif",serif; line-height:1.05; margin:var(--s2) 0 var(--s3); }
+  .quote ul { list-style:none; margin:0 0 var(--s3); padding:0; display:grid; gap:6px; font-size:.95rem; color:#D6E1E7; }
+  .quote .btn { background:#fff; color:var(--ink); border-color:#fff; width:100%; }
+  .cerr { color:#B3261E; font-weight:600; min-height:1.3em; margin:0; }
+
+  .tl { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s5) var(--s4); counter-reset:t; }
+  .tl li { counter-increment:t; border-top:2px solid var(--ink); padding-top:var(--s3); }
+  .tl li::before { content:counter(t,decimal-leading-zero); font:400 2.6rem "Instrument Serif",serif; color:var(--accent); display:block; line-height:1; margin-bottom:6px; }
+  .tl b { display:block; font-size:1.1rem; } .tl small { color:var(--accent); font-weight:800; } .tl p { margin:6px 0 0; color:var(--muted); font-size:.95rem; }
+  .sub { display:grid; grid-template-columns:1fr 1fr; gap:var(--s5); margin-top:var(--s6); align-items:center; }
+  .ba { position:relative; aspect-ratio:16/9; border-radius:var(--r); overflow:hidden; --p:50%; user-select:none; touch-action:pan-y; }
+  .layer { position:absolute; inset:0; display:flex; gap:6%; align-items:center; justify-content:center; }
+  .after { background:#E6ECEF; } .before { background:#B9B2A0; clip-path:inset(0 calc(100% - var(--p)) 0 0); }
+  .fw { width:22%; aspect-ratio:3/4; border:8px solid; border-radius:3px; position:relative; }
+  .after .fw { border-color:#fff; background:linear-gradient(135deg,#A7D5EA,#4F89A9); box-shadow:0 0 0 1px rgba(0,0,0,.1); }
+  .before .fw { border-color:#B6A262; background:linear-gradient(135deg,#6F777C,#3E454A); }
+  .before .fw::after { content:""; position:absolute; left:20%; top:-4%; width:3px; height:70%; background:rgba(255,255,255,.45); transform:rotate(24deg); }
+  .tagl { position:absolute; top:12px; padding:4px 12px; border-radius:999px; background:rgba(20,33,43,.8); color:#fff; font-size:.82rem; font-weight:600; z-index:2; } .tl1 { left:12px; } .tl2 { right:12px; }
+  .bar { position:absolute; top:0; bottom:0; left:var(--p); width:3px; margin-left:-1px; background:#fff; z-index:2; pointer-events:none; }
+  .bar::after { content:"⇆"; position:absolute; top:50%; left:50%; width:40px; height:40px; margin:-20px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.3); color:var(--ink); }
+  .ba input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; z-index:3; margin:0; }
+  .ba:focus-within { outline:var(--ring); outline-offset:3px; }
+  .rv { display:grid; gap:var(--s4); } .rv blockquote { margin:0; padding-left:var(--s3); border-left:3px solid var(--oak); } .rv cite { display:block; margin-top:6px; font-style:normal; color:var(--muted); font-size:.92rem; }
+
+  .shop { background:var(--ink); color:#fff; }
+  .shop .grid { display:grid; grid-template-columns:5fr 6fr; gap:var(--s5); }
+  .shop h2 { color:#fff; }
+  .big { display:inline-block; font:400 clamp(2.4rem,6vw,4rem) "Instrument Serif",serif; text-decoration:none; color:#fff; margin-bottom:var(--s3); }
+  .shop p { margin:0 0 var(--s3); color:#D6E1E7; } .shop small { display:block; color:#9FB3BE; font-size:.88rem; }
+  .shop .btn.ghost { color:#fff; border-color:#fff; } .shop .btn.ghost:hover { background:#fff; color:var(--ink); }
+  .fcard { background:var(--card); color:var(--ink); border-radius:var(--r); padding:var(--s5); }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); } .fields .full { grid-column:1 / -1; }
+  .err { color:#B3261E; font-size:.88rem; min-height:1.2em; font-weight:600; }
+  .hp { position:absolute; left:-9999px; }
+  .status { margin:var(--s3) 0 0; min-height:1.4em; font-weight:600; }
+  .ok h3 { font-size:clamp(2rem,4vw,2.8rem); color:var(--accent); margin-bottom:var(--s3); }
+  footer { padding:var(--s4) 0 var(--s5); font-size:.88rem; color:var(--muted); }
+  .callbar { display:none; }
+
+  @media (max-width:900px) {
+    nav a { display:none; }
+    .c0 { left:var(--s4); right:var(--s4); max-width:none; bottom:6vh; }
+    .c0 h1 { font-size:clamp(2.4rem,11vw,3.6rem); }
+    .sash { left:8%; top:9%; width:84%; height:36%; border-width:12px; }
+    .sill { left:2%; width:96%; top:calc(45% + 4px); } .pot { left:78%; top:calc(45% - 34px); } .curtain { top:5%; height:44%; width:6%; } .cu-l { left:0; } .cu-r { right:0; }
+    .inside { transform-origin:50% 27%; }
+    .c1, .c2 { left:var(--s4); right:var(--s4); top:11vh; max-width:none; }
+    .callouts { left:var(--s3); right:var(--s3); top:auto; bottom:var(--s5); transform:none; width:auto; grid-template-columns:repeat(3,1fr); gap:var(--s2); }
+    .co { padding:10px; } .co b { font-size:1.05rem; } .co span { font-size:.78rem; }
+    .skip { bottom:auto; top:76px; right:var(--s3); }
+    .facts .wrap { grid-template-columns:1fr 1fr; }
+    .panel, .calcwrap, .sub, .shop .grid { grid-template-columns:1fr; }
+    .panel { padding:var(--s4); } .quote { position:static; }
+    .tl { grid-template-columns:1fr; }
+    .callbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:40; align-items:center; justify-content:center; min-height:calc(56px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:var(--accent); color:#fff; font-weight:800; text-decoration:none; }
+    body.typing .callbar { display:none; }
+    footer { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width:560px) { body { font-size:17px; } .wrap { padding:0 var(--s3); } .fields, .dims, .par, .pc { grid-template-columns:1fr; } .dims { grid-template-columns:1fr 1fr; } .dims .count { grid-column:1 / -1; } .panel { padding:var(--s3); } .fcard, .quote { padding:var(--s4); } }
+  @media (hover:none) { .btn:hover { background:var(--accent); border-color:var(--accent); } .btn.ghost:hover { background:transparent; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .flight { height:auto; } .stage { position:relative; } .inside { display:none; } .skip, .prog { display:none; }
+    .c1, .c2 { display:none; } .js .co { opacity:1; }
+  }
+</style>
+</head>
 <body>
-<header class="top"><div class="logo">OKNA<span>PRO</span></div><a href="#kontakt">Nezávazná nabídka ↗</a></header>
-<section class="story" id="story"><div class="stage">
- <div class="scene active" id="s1">
-  <div class="room" id="room"><div class="room-wall"></div><div class="room-floor"></div><div class="view"><i class="outside-tree tree-a"></i><i class="outside-tree tree-b"></i><div class="window-frame"></div></div><div class="sofa"></div></div>
- </div>
- <div class="scene" id="s2">
-  <div class="exterior"><div class="sun"></div><div class="ground"></div>
-   <div class="house-camera"><div class="house-shadow"></div><div class="house3d" id="house3d">
-    <svg viewBox="0 0 900 560" role="img" aria-label="Detailní prostorová ilustrace moderního rodinného domu s velkými okny">
-     <defs>
-      <linearGradient id="front" x2="0" y2="1"><stop stop-color="#f4f1e8"/><stop offset="1" stop-color="#c9c8bd"/></linearGradient>
-      <linearGradient id="side" x2="1" y2="1"><stop stop-color="#9ca69e"/><stop offset="1" stop-color="#68786f"/></linearGradient>
-      <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#454d49"/><stop offset="1" stop-color="#202b27"/></linearGradient>
-      <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b9d7dc"/><stop offset=".48" stop-color="#52777c"/><stop offset="1" stop-color="#d5e5e2"/></linearGradient>
-      <linearGradient id="frame" x2="1"><stop stop-color="#202a27"/><stop offset=".5" stop-color="#65736d"/><stop offset="1" stop-color="#1b2622"/></linearGradient>
-     </defs>
-     <polygon points="180,210 560,120 780,205 780,445 560,510 180,425" fill="url(#side)" stroke="#58675f" stroke-width="3"/>
-     <polygon points="180,210 560,120 560,400 180,425" fill="url(#front)" stroke="#a9aaa0" stroke-width="3"/>
-     <polygon points="135,205 555,88 825,190 780,215 560,143 180,245" fill="url(#roof)" stroke="#1b2521" stroke-width="5"/>
-     <polygon points="180,245 560,143 560,158 180,260" fill="#303a35"/>
-     <polygon points="225,276 405,233 405,395 225,402" fill="url(#glass)" stroke="url(#frame)" stroke-width="13"/>
-     <path d="M315 255V399 M225 340L405 320" stroke="#293630" stroke-width="8"/>
-     <path d="M238 282L300 267L300 394L238 397Z" fill="#e6f1e9" opacity=".16"/>
-     <polygon points="595,222 730,267 730,390 595,350" fill="url(#glass)" stroke="url(#frame)" stroke-width="12"/>
-     <path d="M661 244V369" stroke="#26332d" stroke-width="8"/>
-     <polygon points="440,260 535,238 535,397 440,402" fill="#5c6a61" stroke="#303c35" stroke-width="10"/>
-     <polygon points="452,272 523,255 523,387 452,390" fill="url(#glass)" opacity=".8"/>
-     <circle cx="510" cy="331" r="5" fill="#d7d0b8"/>
-     <path d="M210 412L560 387 M575 365L748 410" stroke="#8e968c" stroke-width="7"/>
-     <path d="M180 425L560 400L780 445" fill="none" stroke="#a7aaa0" stroke-width="8"/>
-     <path d="M185 437L560 412L777 457" fill="none" stroke="#48594e" stroke-width="4"/>
-     <polygon points="160,450 560,424 800,470 800,490 560,445 160,472" fill="#596b59"/>
-     <g fill="#4d6948"><circle cx="125" cy="410" r="36"/><circle cx="100" cy="435" r="25"/><circle cx="805" cy="420" r="44"/><circle cx="845" cy="445" r="27"/></g>
-     <g fill="#d9d8c8" opacity=".85"><path d="M245 285L300 272V390L245 395Z"/><path d="M612 233L655 248V355L612 343Z"/></g>
-     <path d="M0 490L900 490" stroke="#8fa17b" stroke-width="3"/>
-    </svg>
-   </div></div>
-  </div>
- </div>
- <div class="scene" id="s3"><div class="macro"><div class="macro-window" id="macroWindow"><div class="glass"></div><div class="profile left"></div><div class="profile right"></div><div class="profile top"></div><div class="profile bottom"></div><div class="profile seal"></div></div><div class="macro-caption">IZOLAČNÍ SKLO · PROFIL · TĚSNĚNÍ</div></div></div>
- <div class="copy" id="copy"><div class="eyebrow" id="eyebrow">01 / POHLED ZE VNITŘ</div><h1 id="title">Začněte<br>pohledem ven.</h1><p id="desc">Kamera se vydává z interiéru k velkému oknu. Přibližuje se ke sklu, až se rám rozšíří přes celý obraz.</p></div>
- <div class="step"><small id="label">PŘÍBĚH OKNA — POSOUVEJTE DOLŮ</small><b id="number">01 / 03</b></div><div class="hint">SCÉNA SE PŘEHRAJE I AUTOMATICKY</div><div class="bar" id="bar"></div>
-</div></section>
-<section class="below"><div class="section-head"><div class="eyebrow">ZKUŠENOSTI ZÁKAZNÍKŮ</div><h2>Dobré okno poznáte každý den.</h2><p>Ukázkové recenze jsou součástí prezentačního dema — nejde o ověřená hodnocení skutečných zákazníků.</p></div>
- <div class="review-grid">
-  <article class="review"><div class="stars">★★★★★</div><blockquote>„Od první konzultace až po montáž vše proběhlo přehledně. Nová okna krásně těsní a celý dům je tišší.“</blockquote><strong>Jana K.</strong><small>Ukázková recenze · výměna oken</small></article>
-  <article class="review"><div class="stars">★★★★★</div><blockquote>„Oceňujeme vysvětlení jednotlivých možností i čistě odvedenou práci. Výsledek odpovídá domluvě.“</blockquote><strong>Martin S.</strong><small>Ukázková recenze · novostavba</small></article>
-  <article class="review"><div class="stars">★★★★★</div><blockquote>„Pomohli nám vybrat vhodné zasklení a vše srozumitelně vysvětlili. S výsledkem jsme spokojení.“</blockquote><strong>Petra a Tomáš</strong><small>Ukázková recenze · okna a dveře</small></article>
- </div>
-</section>
-<section class="contact" id="kontakt"><div class="contact-inner"><div><div class="eyebrow">POJĎME TO PROBRAT</div><h2>Začněme vašimi okny.</h2><p>Plánujete nová okna, výměnu nebo potřebujete poradit s výběrem? Ozvěte se nám.</p><div class="contact-details"><a href="tel:+420000000000">☎ &nbsp;000 000 000</a><a href="mailto:info@example.com">✉ &nbsp;info@example.com</a><span>Kontaktní údaje jsou v této ukázce fiktivní.</span></div></div>
-<form class="contact-form" id="contact-form"><label for="name">JMÉNO</label><input id="name" placeholder="Vaše jméno" required><label for="email">E-MAIL</label><input id="email" type="email" placeholder="vas@email.cz" required><label for="message">S ČÍM POTŘEBUJETE PORADIT?</label><textarea id="message" placeholder="Napište nám stručně, co plánujete…" required></textarea><button type="submit">ODESLAT POPTÁVKU</button><div class="form-note" id="form-note">Ukázkový formulář — údaje se nikam neodesílají.</div></form></div></section>
-<footer><span>© 2026 OKNA PRO — ukázkový web STOCKNER DIGITAL</span><span>Poctivá okna. Promyšlený detail.</span></footer>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="4" fill="#8DBBD6" stroke="#14212B" stroke-width="5"/><path d="M32 8v48M10 32h44" stroke="#14212B" stroke-width="4"/></svg>Světlík Okna</a>
+  <nav aria-label="Hlavní menu"><a href="#okna">Okna</a><a href="#cena">Cena</a><a href="#montaz">Montáž</a><a href="#prodejna">Prodejna</a></nav>
+  <a class="phone" href="tel:000000000">000 000 000</a>
+</div></header>
+
+<main id="top">
+  <section class="flight" id="flight" aria-label="Prohlídka domu s okny">
+    <div class="stage">
+      <div class="world" id="world">
+        <div class="ground"></div><div class="shadow"></div>
+        <div class="house3d">
+          <div class="face f-front">
+            <i class="win" style="left:36px;top:56px;width:100px;height:108px"></i><i class="door" style="left:150px;top:92px;width:60px;height:128px"></i><i class="win" style="left:224px;top:56px;width:100px;height:108px"></i>
+          </div>
+          <div class="face f-back"><i class="win" style="left:50px;top:56px;width:100px;height:108px"></i><i class="win" style="left:210px;top:56px;width:100px;height:108px"></i></div>
+          <div class="face f-right"><i class="win" style="left:90px;top:56px;width:100px;height:108px"></i></div>
+          <div class="face f-left"><i class="win" style="left:90px;top:56px;width:100px;height:108px"></i></div>
+          <div class="gable g-r"></div><div class="gable g-l"></div>
+          <div class="roof r-f"></div><div class="roof r-b"></div>
+        </div>
+      </div>
+      <div class="inside" id="inside" aria-hidden="true">
+        <div class="sash"></div><div class="curtain cu-l"></div><div class="curtain cu-r"></div><div class="sill"></div>
+        <div class="leaf" style="left:calc(84% + 4px);top:calc(70% - 86px);transform:rotate(-24deg)"></div><div class="leaf" style="left:calc(84% + 11px);top:calc(70% - 94px)"></div><div class="leaf" style="left:calc(84% + 18px);top:calc(70% - 84px);transform:rotate(26deg)"></div><div class="pot"></div>
+      </div>
+      <div class="cap c0" id="c0">
+        <h1>Okna, která drží <em>teplo i klid.</em></h1>
+        <p>Prodej a montáž oken s vlastním týmem. Zaměření zdarma a záruka 10 let.</p>
+        <div class="row"><a class="btn" href="#cena">Spočítat cenu</a><a class="btn ghost" href="tel:000000000">Zavolat 000 000 000</a></div>
+      </div>
+      <div class="cap c1" id="c1"><h2>Okna z <em>každé strany.</em></h2><p>Oblétáme celý dům. Posouvejte stránku dolů.</p></div>
+      <div class="cap c2" id="c2"><h2>A teď <em>zblízka.</em></h2><p>Takhle vypadá okno uvnitř.</p></div>
+      <div class="callouts" aria-label="Parametry okna">
+        <div class="co"><b>Trojsklo</b><span>Příklad: Ug 0,6 W/m²K</span></div>
+        <div class="co"><b>Teplý rámeček</b><span>Méně kondenzace u okraje skla</span></div>
+        <div class="co"><b>Profil se 6 komorami</b><span>Hloubka 82 mm, ocelová výztuha</span></div>
+      </div>
+      <a class="skip" href="#okna">Přeskočit prohlídku</a>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <div class="facts"><div class="wrap">
+    <div><b>Zaměření zdarma</b><span>Přijedeme, změříme a poradíme.</span></div>
+    <div><b>Záruka 10 let</b><span>Na okna i na provedenou montáž.</span></div>
+    <div><b>Vlastní montážníci</b><span>Žádní subdodavatelé.</span></div>
+    <div><b>Prodejna se vzorky</b><span>Okna si můžete osahat.</span></div>
+  </div></div>
+
+  <section class="blk" id="okna"><div class="wrap">
+    <h2>Tři materiály. <em>Jedno správné.</em></h2>
+    <p class="lead">Každý materiál se hodí na něco jiného. Poradíme podle domu, rozpočtu i vzhledu fasády.</p>
+    <div class="tabs" role="tablist" aria-label="Materiál oken">
+      <button class="tab" role="tab" id="t-plast" data-k="plast" aria-controls="panel">Plastová</button>
+      <button class="tab" role="tab" id="t-drevoalu" data-k="drevoalu" aria-controls="panel">Dřevo-hliník</button>
+      <button class="tab" role="tab" id="t-alu" data-k="alu" aria-controls="panel">Hliníková</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+    <p class="note">Parametry a ceny jsou ukázkové.</p>
+  </div></section>
+
+  <section class="blk" id="cena" style="padding-top:0"><div class="wrap">
+    <h2>Kolik to <em>zhruba stojí.</em></h2>
+    <p class="lead">Nastavte okna a hned uvidíte orientační cenu. Přesnou cenu dostanete po bezplatném zaměření.</p>
+    <div class="calcwrap">
+      <form id="calc" novalidate>
+        <fieldset><legend>Materiál</legend>
+          <label class="chipr"><input type="radio" name="mat" value="plast" checked><span>Plastová</span></label>
+          <label class="chipr"><input type="radio" name="mat" value="drevoalu"><span>Dřevo-hliník</span></label>
+          <label class="chipr"><input type="radio" name="mat" value="alu"><span>Hliníková</span></label>
+        </fieldset>
+        <fieldset><legend>Zasklení</legend>
+          <label class="chipr"><input type="radio" name="sklo" value="dvoj"><span>Dvojsklo</span></label>
+          <label class="chipr"><input type="radio" name="sklo" value="troj" checked><span>Trojsklo</span></label>
+        </fieldset>
+        <fieldset><legend>Rozměr jednoho okna a počet</legend>
+          <div class="dims">
+            <label class="f">Šířka (cm)<input id="w" type="number" inputmode="numeric" value="120" min="40" max="300"></label>
+            <label class="f">Výška (cm)<input id="h" type="number" inputmode="numeric" value="150" min="40" max="300"></label>
+            <div class="count"><label class="f" for="n">Počet oken</label><div class="step"><button type="button" data-d="-1" aria-label="Méně oken">−</button><input id="n" type="number" inputmode="numeric" value="4" min="1" max="40"><button type="button" data-d="1" aria-label="Více oken">+</button></div></div>
+          </div>
+        </fieldset>
+        <label class="chk"><input type="checkbox" name="mont" checked>Včetně demontáže starých oken a montáže</label>
+        <p class="cerr" id="cerr" role="alert"></p>
+      </form>
+      <aside class="quote" aria-live="polite">
+        <small>Orientační cena včetně DPH</small>
+        <div id="qres">
+          <div class="tot" id="qtot"></div>
+          <ul id="qlist"></ul>
+          <p class="note" style="color:#B8C7D0;margin:0 0 var(--s3)">Cena je nezávazná a ukázková. Přesnou nabídku dostanete po zaměření.</p>
+        </div>
+        <button class="btn" type="button" id="qorder">Poptat tuto sestavu</button>
+      </aside>
+    </div>
+  </div></section>
+
+  <section class="blk" id="montaz" style="padding-top:0"><div class="wrap">
+    <h2>Od zaměření po <em>předání.</em></h2>
+    <ol class="tl">
+      <li><b>Zaměření zdarma</b><small>do týdne</small><p>Přijedeme k vám, změříme otvory a poradíme s typem oken.</p></li>
+      <li><b>Nabídka</b><small>do 2 dnů</small><p>Dostanete cenu na papíře, bez skrytých položek.</p></li>
+      <li><b>Výroba</b><small>3 až 6 týdnů</small><p>Okna se vyrábějí na míru podle zaměření.</p></li>
+      <li><b>Demontáž</b><small>1 den</small><p>Stará okna vybouráme a úklid zvládneme my.</p></li>
+      <li><b>Montáž</b><small>1 až 2 dny</small><p>Osadíme, utěsníme, zapěníme a ošetříme špalety.</p></li>
+      <li><b>Předání</b><small>v den dokončení</small><p>Ukážeme seřízení a dostanete záruční list.</p></li>
+    </ol>
+    <div class="sub">
+      <div>
+        <div class="ba" id="ba"><div class="layer after"><i class="fw"></i><i class="fw"></i><i class="fw"></i></div><div class="layer before"><i class="fw"></i><i class="fw"></i><i class="fw"></i></div><span class="tagl tl1">Před</span><span class="tagl tl2">Po</span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Porovnání před a po výměně oken"></div>
+        <p class="note">Ukázková ilustrace. Posouvejte posuvník.</p>
+      </div>
+      <div class="rv">
+        <h3 style="font-size:2.2rem">Co zákazníci říkají</h3>
+        <blockquote>Přišli v domluvený den, za dva dny bylo hotovo a bylo uklizeno. V zimě poznám rozdíl.<cite>Pavla S., rodinný dům</cite></blockquote>
+        <blockquote>Cena v nabídce seděla do koruny. Žádné doplatky.<cite>Roman K., byt</cite></blockquote>
+        <p class="note" style="margin:0">Ukázkové recenze.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:var(--s5);max-width:62ch">Pomůžeme s podklady k dotačním programům na výměnu oken. Podmínky se mění, proto je vždy ověříme aktuálně.</p>
+  </div></section>
+
+  <section class="blk shop" id="prodejna"><div class="wrap grid">
+    <div>
+      <h2>Přijďte se <em style="color:#8DD0E8">podívat.</em></h2>
+      <a class="big" href="tel:000000000">000 000 000</a>
+      <p><a href="mailto:info@svetlik-okna.example" style="font-weight:800">info@svetlik-okna.example</a></p>
+      <p>Prodejna Světlík Okna<br>Okenní 1, Vaše město<small>Parkování přímo před prodejnou.</small></p>
+      <p>Po–Pá 8–17 h<br>So 9–12 h<small>Mimo otevírací dobu po domluvě.</small></p>
+      <!-- Do odkazu dej skutečnou adresu klienta. -->
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Okenn%C3%AD+1" target="_blank" rel="noopener">Otevřít v mapách</a>
+    </div>
+    <div class="fcard" id="formbox">
+      <form id="f" novalidate>
+        <div class="fields">
+          <label class="f">Jméno<input type="text" name="jmeno" autocomplete="name" aria-describedby="e1"><span class="err" id="e1"></span></label>
+          <label class="f">Telefon<input type="tel" name="telefon" inputmode="tel" autocomplete="tel" aria-describedby="e2"><span class="err" id="e2"></span></label>
+          <label class="f">E-mail (nepovinné)<input type="email" name="email" autocomplete="email"></label>
+          <label class="f">Obec<input type="text" name="obec" autocomplete="address-level2"></label>
+          <label class="f full">Zpráva<textarea name="zprava" id="zprava"></textarea></label>
+          <label class="chk full"><input type="checkbox" name="zamereni" checked>Chci bezplatné zaměření u mě doma</label>
+          <label class="chk full"><input type="checkbox" name="souhlas" aria-describedby="e3"><span>Souhlasím se zpracováním jména a kontaktu za účelem odpovědi na poptávku.</span></label>
+          <span class="err full" id="e3"></span>
+          <div class="hp" aria-hidden="true"><label>Nevyplňovat<input name="web" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <button class="btn" type="submit" id="send" style="margin-top:var(--s3)">Odeslat poptávku</button>
+        <p class="status" id="st" role="status"></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">Ukázkový web. Firma Světlík Okna, telefon 000 000 000, ceny a údaje jsou vymyšlené.</div></footer>
+<a class="callbar" href="tel:000000000">Zavolat 000 000 000</a>
+
 <script>
-(()=>{const story=document.getElementById('story'),scenes=[...document.querySelectorAll('.scene')],room=document.getElementById('room'),house=document.getElementById('house3d'),macro=document.getElementById('macroWindow'),ey=document.getElementById('eyebrow'),title=document.getElementById('title'),desc=document.getElementById('desc'),number=document.getElementById('number'),label=document.getElementById('label'),bar=document.getElementById('bar'),copy=document.getElementById('copy');
-const words=[['01 / POHLED ZE VNITŘ','Začněte<br>pohledem ven.','Kamera se vydává z interiéru k velkému oknu. Přibližuje se ke sklu, až rám vyplní celý obraz.'],['02 / POHLED ZVENKU','Teď se podívejte<br>na celý dům.','Kamera vyletí ven, odhalí celou fasádu a plynule obletí dům. Uvidíte, jak okna navazují na architekturu zepředu i z boku.'],['03 / DETAIL OKNA','A teď až<br>k samotnému sklu.','Přiblížení končí u detailu profilu, těsnění a izolačního skla. Právě tady se pozná přesnost zpracování.']];
-function render(p){let idx=p<.32?0:p<.72?1:2;let local=idx===0?p/.32:idx===1?(p-.32)/.40:(p-.72)/.28;scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));ey.textContent=words[idx][0];title.innerHTML=words[idx][1];desc.textContent=words[idx][2];number.textContent='0'+(idx+1)+' / 03';label.textContent=['KAMERA PROLÉTÁ K OKNU','KAMERA OBÍHÁ DŮM A UKAZUJE FASÁDU','MAKRO DETAIL RÁMU A ZASKLENÍ'][idx];bar.style.width=(p*100)+'%';
-room.style.transform=`scale(${1+local*1.6}) translate(${local*-2}%,${local*-1}%)`;
-house.style.transform=`rotateY(${-24+local*58}deg) rotateX(${2+Math.sin(local*Math.PI)*4}deg) scale(${1.02+Math.sin(local*Math.PI)*.13}) translateX(${Math.sin(local*Math.PI*2)*2}%)`;
-macro.style.transform=`rotate(-7deg) scale(${1+local*.55}) translate(${local*-2}%,${local*-1}%)`;
-copy.style.opacity=(idx===0&&local>.72)?Math.max(0,1-(local-.72)/.28):idx===1&&local>.82?Math.max(.15,1-(local-.82)/.18):idx===2?Math.max(.2,1-local*.5):1;
-copy.style.transform=`translateY(${idx===1?-local*12:0}px)`;
-}
-let started=performance.now(),duration=15500,manual=false,raf;function play(now){if(manual)return;let p=Math.min(1,(now-started)/duration);render(p);if(p<1)raf=requestAnimationFrame(play);else label.textContent='PŘÍBĚH DOKONČEN — POSUŇTE DOLŮ PRO RECENZE A KONTAKT';}raf=requestAnimationFrame(play);
-function scroll(){let r=story.getBoundingClientRect(),max=story.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/max));if(Math.abs(p)>.012){manual=true;cancelAnimationFrame(raf);render(p);}}addEventListener('scroll',scroll,{passive:true});
-document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('form-note').textContent='Děkujeme — toto je pouze ukázkový formulář a zpráva nebyla odeslána.';});
-})();
-</script></body></html>
+  // Sem vlož adresu webhooku z n8n (uzel Webhook, POST). Bez ní běží formulář v ukázkovém režimu.
+  var WEBHOOK_URL = "VLOZ_SEM_ADRESU_Z_N8N";
+  document.documentElement.classList.add("js");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- Průlet domem ----------
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ss(a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  var flight = $("flight"), world = $("world"), inside = $("inside"), c0 = $("c0"), c1 = $("c1"), c2 = $("c2"), cos = document.querySelectorAll(".co"), prog = $("prog");
+  function frame() {
+    var r = flight.getBoundingClientRect(), vh = innerHeight, W = innerWidth, p = cl(-r.top / (r.height - vh));
+    var K = Math.max(0.5, Math.min(1.25, Math.min(W / 820, vh / 640)));
+    var sf = Math.min(W * 0.58, 480) / 100, t = ss(0.74, 0.96, p);
+    var s = mix(mix(2.6 * K, K, ss(0.02, 0.22, p)), sf, t);
+    var ry = -360 * ss(0.22, 0.72, p);
+    var rx = mix(-12, -3, ss(0.72, 0.92, p)) - 16 * Math.sin(Math.PI * cl((p - 0.22) / 0.5));
+    var tx = 94 * s * 1.15 * t - (W > 900 ? W * 0.12 * t : 0), ty = -0.02 * vh * t;
+    world.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + s.toFixed(3) + ") rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    inside.style.transform = "scale(" + (1 + ss(0, 0.2, p) * 9).toFixed(3) + ")";
+    inside.style.opacity = 1 - ss(0.08, 0.19, p);
+    inside.style.visibility = p > 0.2 ? "hidden" : "visible";
+    c0.style.opacity = 1 - ss(0, 0.06, p); c0.style.visibility = p > 0.08 ? "hidden" : "visible";
+    c1.style.opacity = ss(0.26, 0.32, p) * (1 - ss(0.64, 0.7, p));
+    c2.style.opacity = ss(0.78, 0.84, p);
+    for (var i = 0; i < cos.length; i++) {
+      var o = ss(0.8 + i * 0.045, 0.86 + i * 0.045, p);
+      cos[i].style.opacity = o; cos[i].style.transform = "translateX(" + ((1 - o) * 20).toFixed(1) + "px)";
+    }
+    prog.style.width = (p * 100).toFixed(1) + "%";
+  }
+  if (!reduce) {
+    var tick = false;
+    addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(function () { frame(); tick = false; }); } }, { passive: true });
+    addEventListener("resize", frame); frame();
+  }
+
+  // ---------- Materiály ----------
+  var PROD = {
+    plast: { n:"Plastová okna", d:"Nejlepší poměr ceny a výkonu. Skoro bez údržby, vhodná na většinu domů a bytů.", u:"0,9", k:"6 komor", p:"od 4 800 Kč/m²", col:"#F4F6F7", ch:6, pros:["Nejnižší cena","Bez údržby","Výborná izolace"], cons:["Širší rámy","Méně přírodní vzhled"] },
+    drevoalu: { n:"Dřevo-hliníková okna", d:"Dřevo uvnitř, hliník venku. Teplý vzhled v interiéru a fasáda, která nepotřebuje nátěry.", u:"0,8", k:"dřevo 78 mm", p:"od 11 500 Kč/m²", col:"#C58B4E", ch:3, pros:["Přírodní vzhled uvnitř","Dlouhá životnost","Bez údržby zvenku"], cons:["Nejvyšší cena","Delší dodací doba"] },
+    alu: { n:"Hliníková okna", d:"Štíhlé rámy a velké prosklení. Moderní vzhled a velká pevnost, hodí se na velkoformátová okna.", u:"1,0", k:"s tepelnou přerušením", p:"od 8 900 Kč/m²", col:"#9AA5AE", ch:4, pros:["Štíhlé rámy","Velká prosklení","Pevná konstrukce"], cons:["Dražší než plast","Vyžaduje kvalitní přerušení mostu"] }
+  };
+  function prof(m) {
+    var s = '<svg viewBox="0 0 240 130" role="img" aria-label="Průřez profilem okna"><rect x="8" y="10" width="140" height="110" rx="8" fill="' + m.col + '" stroke="#14212B" stroke-width="3"/>';
+    for (var i = 0; i < m.ch; i++) { s += '<rect x="' + (22 + (i % 3) * 40) + '" y="' + (26 + Math.floor(i / 3) * 46) + '" width="32" height="36" rx="4" fill="#E3ECF1" stroke="#14212B" stroke-width="1.5"/>'; }
+    for (var g = 0; g < 3; g++) { s += '<rect x="' + (160 + g * 22) + '" y="14" width="8" height="102" fill="#BEE0F0" stroke="#14212B" stroke-width="2"/>'; }
+    return s + "</svg>";
+  }
+  var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  function showProd(k) {
+    var m = PROD[k];
+    tabs.forEach(function (b) { var on = b.dataset.k === k; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+    $("panel").setAttribute("aria-labelledby", "t-" + k);
+    $("panel").innerHTML = prof(m) + '<div><h3>' + m.n + '</h3><p>' + m.d + '</p><dl class="par"><div><dt>Uw (ukázkově)</dt><dd>' + m.u + ' W/m²K</dd></div><div><dt>Konstrukce</dt><dd>' + m.k + '</dd></div><div><dt>Cena</dt><dd>' + m.p + '</dd></div></dl><div class="pc"><div><b>Výhody</b><ul>' +
+      m.pros.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul></div><div><b>Na co si dát pozor</b><ul>' + m.cons.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></div></div>";
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { showProd(b.dataset.k); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); showProd(n.dataset.k); }
+    });
+  });
+  showProd("plast");
+
+  // ---------- Kalkulačka ----------
+  var BASE = { plast:4800, drevoalu:11500, alu:8900 }, NAME = { plast:"plastová", drevoalu:"dřevo-hliníková", alu:"hliníková" };
+  function money(n) { return (Math.round(n / 100) * 100).toLocaleString("cs-CZ").replace(/\s/g, "\u00a0") + "\u00a0Kč"; }
+  var cf = $("calc"), lastCalc = "";
+  function calc() {
+    var mat = cf.elements.mat.value, sk = cf.elements.sklo.value, w = Number($("w").value), h = Number($("h").value), n = Number($("n").value), mont = cf.elements.mont.checked;
+    if (!(w >= 40 && w <= 300 && h >= 40 && h <= 300 && n >= 1 && n <= 40)) {
+      $("cerr").textContent = "Zadejte šířku a výšku 40 až 300 cm a počet oken 1 až 40.";
+      $("qres").hidden = true; $("qorder").disabled = true; return;
+    }
+    $("cerr").textContent = ""; $("qres").hidden = false; $("qorder").disabled = false;
+    var area = Math.max(0.5, w * h / 10000), okno = area * BASE[mat] * (sk === "troj" ? 1.15 : 1), mo = mont ? 1900 : 0, tot = (okno + mo) * n;
+    $("qtot").textContent = "od " + money(tot * 0.92) + " do " + money(tot * 1.08);
+    $("qlist").innerHTML = "<li>" + n + "× " + NAME[mat] + " okno " + w + "×" + h + " cm, " + (sk === "troj" ? "trojsklo" : "dvojsklo") + "</li><li>Jedno okno asi " + money(okno + mo) + (mont ? " s montáží" : "") + "</li>";
+    lastCalc = "Kalkulace: " + n + "× " + NAME[mat] + " okno " + w + "×" + h + " cm, " + (sk === "troj" ? "trojsklo" : "dvojsklo") + (mont ? ", včetně montáže" : ", bez montáže") + ". Orientačně " + money(tot) + ".";
+  }
+  cf.addEventListener("input", calc); cf.addEventListener("change", calc); cf.addEventListener("submit", function (e) { e.preventDefault(); });
+  [].slice.call(cf.querySelectorAll(".step button")).forEach(function (b) {
+    b.addEventListener("click", function () { var n = $("n"); n.value = Math.max(1, Math.min(40, Number(n.value || 1) + Number(b.dataset.d))); calc(); });
+  });
+  $("qorder").addEventListener("click", function () {
+    $("zprava").value = lastCalc;
+    $("prodejna").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    setTimeout(function () { document.querySelector("#f [name=jmeno]").focus({ preventScroll: true }); }, reduce ? 0 : 500);
+  });
+  calc();
+
+  // ---------- Před / Po ----------
+  var ba = $("ba");
+  ba.querySelector("input").addEventListener("input", function () { ba.style.setProperty("--p", this.value + "%"); });
+
+  // ---------- Poptávka ----------
+  var f = $("f"), send = $("send"), st = $("st");
+  function nameOk() { return f.elements.jmeno.value.trim().length >= 2; }
+  function telOk() { return f.elements.telefon.value.replace(/\D/g, "").length >= 9; }
+  function field(input, ok, msg, id) {
+    var e = $(id);
+    if (ok) { input.removeAttribute("aria-invalid"); e.textContent = ""; } else { input.setAttribute("aria-invalid", "true"); e.textContent = msg; }
+    return ok;
+  }
+  f.elements.jmeno.addEventListener("input", function () { if (nameOk()) { field(this, true, "", "e1"); } });
+  f.elements.telefon.addEventListener("input", function () { if (telOk()) { field(this, true, "", "e2"); } });
+  f.elements.souhlas.addEventListener("change", function () { if (this.checked) { field(this, true, "", "e3"); } });
+  f.addEventListener("focusin", function () { document.body.classList.add("typing"); });
+  f.addEventListener("focusout", function () { document.body.classList.remove("typing"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f.elements.web.value) { return; }
+    var a = field(f.elements.jmeno, nameOk(), "Napište prosím své jméno.", "e1");
+    var b = field(f.elements.telefon, telOk(), "Telefon má mít aspoň 9 číslic.", "e2");
+    var c = field(f.elements.souhlas, f.elements.souhlas.checked, "Pro odeslání je potřeba souhlas.", "e3");
+    if (!(a && b && c)) { st.textContent = "Opravte prosím označená pole."; (a ? (b ? f.elements.souhlas : f.elements.telefon) : f.elements.jmeno).focus(); return; }
+    var data = new FormData(f), jmeno = f.elements.jmeno.value.trim().replace(/[<>&"]/g, "");
+    send.disabled = true; st.textContent = "Odesílám…";
+    function done(demo) {
+      $("formbox").innerHTML = '<div class="ok"><h3 tabindex="-1">Děkujeme, ' + jmeno + '.</h3><p>Ozveme se vám do jednoho pracovního dne a domluvíme zaměření.</p>' + (demo ? '<p class="note">Ukázkový režim: poptávka se zatím nikam neodesílá.</p>' : "") + "</div>";
+      document.querySelector("#formbox h3").focus();
+    }
+    if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
+    fetch(WEBHOOK_URL, { method:"POST", body:data })
+      .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
+      .catch(function () { send.disabled = false; st.textContent = "Odeslání se nepovedlo. Zkuste to znovu, nebo zavolejte na 000 000 000."; });
+  });
+</script>
+</body>
+</html>
