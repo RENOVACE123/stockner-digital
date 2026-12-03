@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Břitva Barber – pánské střihy a holení</title>
+<meta name="description" content="Pánské střihy, úprava vousů a klasické holení břitvou. Rezervujte si termín online.">
+<!-- Ukázkový web s vymyšlenou firmou: vyhledávače ho neindexují. U skutečného klienta tento řádek smaž. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Břitva Barber">
+<meta property="og:description" content="Pánské střihy, vousy a holení břitvou. Rezervace online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1633'/%3E%3Cpath d='M8 40L40 8h16L24 56z' fill='%23D4202F'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Břitva Barber","telephone":"000000000","address":{"@type":"PostalAddress","streetAddress":"Fiktivní 123","addressLocality":"Demo město","addressCountry":"CZ"},"openingHours":["Mo-Fr 09:00-20:00","Sa 09:00-16:00"]}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#D4202F; --blue:#10337F; --navy:#0A1633; --white:#F6F4EF; --muted:#4C5878; --line:#D9D6CE;
+    --s1:4px; --s2:8px; --s3:14px; --s4:20px; --s5:28px; --s6:48px; --r-sm:4px; --r-md:8px; --r-pill:999px; --bw:2px; --ring:3px solid var(--red); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--white); color:var(--navy); font:18px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; overflow-x:hidden; }
+  h1,h2,h3,.disp { font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; font-weight:900; text-transform:uppercase; line-height:.92; margin:0; letter-spacing:.01em; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline:var(--ring); outline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .stripes { height:14px; background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--white) 14px 28px,var(--blue) 28px 42px,var(--white) 42px 56px); background-size:79.2px 100%; animation:sx 3s linear infinite; }
+  @keyframes sx { to { background-position-x:79.2px; } }
+  @keyframes sy { to { background-position-y:79.2px; } }
+  @keyframes mq { to { transform:translateX(-50%); } }
+  .bar { position:fixed; top:0; left:0; right:0; height:4px; background:var(--red); transform:scaleX(0); transform-origin:left; z-index:30; }
+
+  header { position:fixed; top:4px; left:0; right:0; z-index:20; background:rgba(246,244,239,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; height:64px; }
+  .logo { font-size:2rem; text-decoration:none; font-family:"Big Shoulders Display",Impact,sans-serif; font-weight:900; text-transform:uppercase; }
+  .logo b { color:var(--red); }
+  nav { display:flex; gap:26px; align-items:center; }
+  nav a { text-decoration:none; font-weight:600; font-size:.95rem; }
+  nav a:hover { color:var(--red); }
+  .btn { display:inline-block; background:var(--red); color:#fff; border:0; font:800 1rem "Archivo",sans-serif; text-decoration:none; padding:var(--s3) var(--s5); min-height:48px; border-radius:var(--r-sm); cursor:pointer; }
+  .btn:hover { background:#B51926; }
+  .btn.ghost { background:transparent; color:var(--navy); border:2px solid var(--navy); }
+  .btn.ghost:hover { background:var(--navy); color:var(--white); }
+  header .btn { padding:var(--s2) var(--s4); min-height:44px; }
+
+  .hero { position:relative; padding:130px 0 70px; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:center; }
+  h1 { font-size:clamp(3rem,11.5vw,9.2rem); }
+  h1 span { color:transparent; -webkit-text-stroke:3px var(--red); }
+  .hero p { max-width:44ch; color:var(--muted); margin:26px 0 30px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; }
+  .meta { margin-top:34px; font-weight:600; font-size:.95rem; color:var(--muted); }
+  .art { position:relative; height:clamp(340px,62vh,560px); display:flex; justify-content:center; align-items:center; }
+  .pole { position:relative; width:clamp(96px,13vw,150px); height:100%; border:6px solid var(--navy); border-radius:999px; overflow:hidden;
+    background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px); background-size:100% 79.2px; animation:sy 2.4s linear infinite; }
+  .pole::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 35%,rgba(10,22,51,.28)); }
+  .cap { position:absolute; left:50%; transform:translateX(-50%); width:clamp(120px,16vw,184px); height:34px; background:var(--navy); border-radius:10px; }
+  .cap.t { top:calc(50% - clamp(170px,31vh,280px) - 28px); } .cap.b { bottom:calc(50% - clamp(170px,31vh,280px) - 28px); }
+  .clip { position:absolute; width:clamp(90px,12vw,150px); left:-4%; bottom:-6%; filter:drop-shadow(8px 12px 0 rgba(10,22,51,.18)); will-change:transform; }
+
+  .marq { background:var(--red); color:#fff; overflow:hidden; white-space:nowrap; }
+  .marq div { display:inline-block; padding:14px 0; font:900 2rem "Big Shoulders Display",Impact,sans-serif; text-transform:uppercase; animation:mq 28s linear infinite; }
+
+  section { padding:11vh 0; }
+  h2 { font-size:clamp(2.6rem,7vw,5.4rem); margin-bottom:5vh; }
+  .dark { background:var(--navy); color:var(--white); position:relative; overflow:hidden; }
+  .dark .muted { color:#9AA7C7; }
+  .svc { list-style:none; margin:0; padding:0; position:relative; z-index:1; }
+  .svc li { display:grid; grid-template-columns:1fr auto; gap:6px 24px; padding:22px 14px; border-top:2px solid rgba(246,244,239,.18); transition:background .25s, padding-left .25s; }
+  .svc li:last-child { border-bottom:2px solid rgba(246,244,239,.18); }
+  .svc li:hover { background:var(--red); padding-left:28px; }
+  .svc .n { font:900 clamp(1.8rem,4.4vw,3rem)/1 "Big Shoulders Display",Impact,sans-serif; text-transform:uppercase; }
+  .svc .p { font:900 clamp(1.8rem,4.4vw,3rem)/1 "Big Shoulders Display",Impact,sans-serif; text-align:right; }
+  .svc small { grid-column:1 / -1; color:#9AA7C7; font-size:.95rem; }
+  .svc li:hover small { color:#fff; }
+  .clip2 { position:absolute; right:-2%; top:6%; width:clamp(120px,22vw,300px); opacity:.2; will-change:transform; }
+  .note { font-size:.9rem; margin-top:20px; }
+
+  .team, .gal { display:grid; gap:20px; }
+  .team { grid-template-columns:repeat(3,1fr); }
+  .gal { grid-template-columns:repeat(4,1fr); }
+  .ph { position:relative; aspect-ratio:3/4; overflow:hidden; background:#16244E; }
+  .ph svg { position:absolute; inset:0; width:100%; height:100%; }
+  .ph::before { content:""; position:absolute; inset:0; z-index:1; background:var(--img) center/cover no-repeat; }
+  .ph b { z-index:2; position:absolute; left:16px; bottom:12px; right:16px; color:#fff; font:900 2rem/1 "Big Shoulders Display",Impact,sans-serif; text-transform:uppercase; text-shadow:0 2px 12px rgba(0,0,0,.5); }
+  .ph b small { display:block; font:600 .9rem "Archivo",sans-serif; text-transform:none; opacity:.9; margin-top:4px; }
+  .ph::after { content:""; z-index:2; position:absolute; left:0; right:0; bottom:0; height:6px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .5s; }
+  .ph:hover::after { transform:scaleX(1); }
+
+  .book { background:var(--blue); color:#fff; }
+  .card { background:var(--white); color:var(--navy); border-radius:var(--r-md); padding:clamp(22px,4vw,44px); display:grid; grid-template-columns:1.6fr 1fr; gap:36px; }
+  .step { margin:0 0 26px; }
+  .step h3 { font-size:1.5rem; margin-bottom:12px; }
+  .step h3 span { color:var(--red); }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { font:600 .95rem "Archivo",sans-serif; background:#fff; color:var(--navy); border:2px solid var(--navy); padding:var(--s2) var(--s4); min-height:44px; border-radius:var(--r-pill); cursor:pointer; }
+  .chip:hover:not(:disabled) { border-color:var(--red); }
+  .chip[aria-pressed="true"] { background:var(--red); border-color:var(--red); color:#fff; }
+  .chip:disabled { opacity:.35; text-decoration:line-through; cursor:not-allowed; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .fields label { display:grid; gap:6px; font-weight:600; font-size:.95rem; }
+  .fields input { font:inherit; padding:var(--s3); min-height:48px; border:var(--bw) solid var(--navy); border-radius:var(--r-sm); background:#fff; }
+  .hp { position:absolute; left:-9999px; }
+  .sum { background:var(--navy); color:var(--white); border-radius:var(--r-md); padding:var(--s5); align-self:start; position:sticky; top:90px; }
+  .sum h3 { font-size:1.6rem; color:#fff; margin-bottom:14px; }
+  .sum dl { margin:0 0 18px; display:grid; gap:10px; }
+  .sum dt { font-size:.8rem; color:#9AA7C7; }
+  .sum dd { margin:0; font-weight:600; }
+  .sum .tot { font:900 2.6rem/1 "Big Shoulders Display",Impact,sans-serif; color:#fff; margin:0 0 16px; }
+  .sum .btn { width:100%; }
+  .status { margin:12px 0 0; min-height:1.4em; font-weight:600; font-size:.95rem; }
+  .ok { text-align:center; padding:8vh 10px; grid-column:1 / -1; }
+  .ok h3 { font-size:clamp(2.4rem,6vw,4rem); color:var(--red); margin-bottom:14px; }
+
+  .rev { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:30px; align-items:start; }
+  .rv:first-child p { font:900 clamp(1.7rem,3vw,2.5rem)/1.08 "Big Shoulders Display",Impact,sans-serif; text-transform:uppercase; }
+  .rv { border-top:6px solid var(--red); padding-top:18px; }
+  .st { color:var(--red); letter-spacing:.14em; }
+  .rv p { margin:10px 0 12px; font-size:1.05rem; }
+  .rv cite { font-style:normal; color:var(--muted); font-size:.95rem; }
+
+  .info { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; position:relative; z-index:1; }
+  .info h3 { font-size:1.6rem; color:var(--red); margin-bottom:10px; }
+  .info p { margin:0; }
+  .info table { border-collapse:collapse; width:100%; }
+  .info td { padding:4px 0; } .info td:last-child { text-align:right; font-weight:600; }
+  .dark .btn { margin-top:5vh; }
+
+  .faq { max-width:760px; }
+  .faq details { border-top:2px solid var(--navy); padding:18px 0; }
+  .faq details:last-child { border-bottom:2px solid var(--navy); }
+  .faq summary { cursor:pointer; font:900 1.7rem/1.1 "Big Shoulders Display",Impact,sans-serif; text-transform:uppercase; }
+  .faq p { margin:10px 0 0; color:var(--muted); }
+
+  footer { background:var(--navy); color:#9AA7C7; padding:34px 0 40px; font-size:.9rem; }
+  footer .disp { color:var(--white); font-size:2rem; margin-bottom:6px; }
+  .cta { display:none; }
+
+  nav a.nav-tel { display:none; }
+  .err { color:var(--red); font-size:.9rem; font-weight:600; min-height:1.3em; }
+  .fields input[aria-invalid="true"] { border-color:var(--red); }
+  .btn:disabled { background:transparent; border:var(--bw) solid #5A6A99; color:#9AA7C7; cursor:not-allowed; }
+  .ok .btn { margin-top:var(--s5); }
+  .rise { opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity:1; transform:none; }
+
+  @media (max-width:860px) {
+    nav a:not(.btn):not(.nav-tel) { display:none; }
+    nav a.nav-tel { display:inline-block; font-weight:800; }
+    .hero { padding:96px 0 48px; }
+    #cd { flex-wrap:nowrap; overflow-x:auto; padding-bottom:var(--s2); }
+    #cd .chip { flex:0 0 auto; }
+    .hero .wrap, .card, .info, .rev { grid-template-columns:1fr; }
+    .team, .gal { grid-template-columns:1fr 1fr; }
+    .team .ph:last-child { grid-column:1 / -1; aspect-ratio:16/10; }
+    .art { height:240px; }
+    .cap.t { top:calc(50% - 120px - 28px); } .cap.b { bottom:calc(50% - 120px - 28px); }
+    .sum { position:static; }
+    .cta { display:block; position:fixed; left:14px; right:14px; bottom:14px; z-index:25; text-align:center; transform:translateY(160%); transition:transform .4s; }
+    .cta.on { transform:none; }
+    footer { padding-bottom:90px; }
+  }
+  @media (max-width:520px) { body { font-size:17px; } .fields { grid-template-columns:1fr; } h1 span { color:var(--red); -webkit-text-stroke:0; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .stripes, .pole, .marq div { animation:none; }
+    .rise { opacity:1; transform:none; transition:none; }
+    .bar { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+
+<!-- Holicí strojek: vlastní kresba, použij jako <use href="#strojek"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="strojek" viewBox="0 0 200 480">
+    <g fill="#D5DAE1"><rect x="62" y="8" width="6" height="26"/><rect x="72" y="8" width="6" height="26"/><rect x="82" y="8" width="6" height="26"/><rect x="92" y="8" width="6" height="26"/><rect x="102" y="8" width="6" height="26"/><rect x="112" y="8" width="6" height="26"/><rect x="122" y="8" width="6" height="26"/><rect x="132" y="8" width="6" height="26"/></g>
+    <rect x="56" y="30" width="88" height="36" rx="4" fill="#AEB6C2"/>
+    <rect x="42" y="62" width="116" height="408" rx="46" fill="#D4202F"/>
+    <rect x="54" y="84" width="14" height="330" rx="7" fill="#fff" opacity=".28"/>
+    <rect x="82" y="112" width="36" height="76" rx="18" fill="#0A1633"/><circle cx="100" cy="134" r="12" fill="#fff"/>
+    <rect x="68" y="214" width="64" height="26" rx="4" fill="#F6F4EF"/><rect x="76" y="224" width="48" height="6" fill="#10337F"/>
+    <g stroke="#fff" stroke-width="4" opacity=".4"><path d="M70 300h60M70 322h60M70 344h60M70 366h60M70 388h60"/></g>
+  </symbol>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#16161A"/><stop offset=".95" stop-color="#16161A" stop-opacity="0"/></linearGradient>
+  <symbol id="torzo" viewBox="0 0 300 400">
+    <path d="M10 400C18 330 80 292 150 292s132 38 140 108z" fill="#0A1633"/>
+    <path d="M112 296l38 50 38-50z" fill="#F6F4EF"/><path d="M150 346l-11 54h22z" fill="#D4202F"/>
+  </symbol>
+  <symbol id="tvar" viewBox="0 0 300 400">
+    <rect x="122" y="235" width="56" height="70" fill="currentColor"/><rect x="122" y="235" width="56" height="70" fill="#0A1633" opacity=".18"/>
+    <circle cx="88" cy="196" r="13" fill="currentColor"/><circle cx="212" cy="196" r="13" fill="currentColor"/>
+    <ellipse cx="150" cy="190" rx="62" ry="76" fill="currentColor"/>
+    <g fill="#0A1633"><circle cx="127" cy="192" r="5"/><circle cx="173" cy="192" r="5"/></g>
+    <g stroke="#0A1633" stroke-width="4" fill="none" stroke-linecap="round"><path d="M114 176q13-8 24 0M162 176q13-8 24 0M134 226q16 10 32 0"/></g>
+  </symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Břitva <b>Barber</b></a>
+  <nav aria-label="Hlavní menu">
+    <a href="#sluzby">Ceník</a><a href="#tym">Tým</a><a href="#recenze">Recenze</a><a href="#kontakt">Kontakt</a>
+    <a class="nav-tel" href="tel:000000000">Volat</a>
+    <a class="btn" href="#rezervace">Rezervovat</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ostrý střih.<br><span>Čisté holení.</span></h1>
+        <p>Pánský barber shop. Střih, vousy a holení břitvou. Termín si vyberete online za půl minuty, bez telefonování.</p>
+        <div class="row"><a class="btn" href="#rezervace">Rezervovat termín</a><a class="btn ghost" href="#sluzby">Ceník</a></div>
+        <p class="meta">Střih od 450 Kč &nbsp;·&nbsp; Po–Pá 9–20 h, So 9–16 h &nbsp;·&nbsp; Fiktivní 123</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="cap t"></div><div class="pole"></div><div class="cap b"></div>
+        <svg class="clip" viewBox="0 0 200 480" data-rot="22"><use href="#strojek"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="marq" aria-hidden="true"><div>Střih / Vousy / Holení břitvou / Péče / Střih / Vousy / Holení břitvou / Péče / Střih / Vousy / Holení břitvou / Péče / Střih / Vousy / Holení břitvou / Péče /&nbsp;</div></div>
+
+  <section class="dark" id="sluzby">
+    <svg class="clip2" viewBox="0 0 200 480" data-rot="-18" aria-hidden="true"><use href="#strojek"/></svg>
+    <div class="wrap">
+      <h2 class="rise">Ceník</h2>
+      <ul class="svc" id="svc"></ul>
+      <p class="note muted rise">Dlouhé nebo husté vlasy se mohou lišit o pár desítek korun, řekneme vám to předem.</p>
+    </div>
+  </section>
+
+  <section id="tym">
+    <div class="wrap">
+      <h2 class="rise">Kdo vás ostříhá</h2>
+      <div class="team">
+        <div class="ph rise" style="--img:url(foto/tomas.jpg)" role="img" aria-label="Barber Tomáš"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#10337F"/><circle cx="150" cy="170" r="130" fill="#F6F4EF" opacity=".1"/><use href="#torzo"/><g style="color:#E8B98F"><use href="#tvar"/></g><path d="M88 172C84 108 124 82 160 84c46 2 60 42 52 88-10-36-40-48-72-42-26 4-44 20-52 42z" fill="#3A2A22"/><path d="M92 204c3 66 113 66 116 0-8 38-24 52-58 52s-50-14-58-52z" fill="#3A2A22"/><path d="M128 232q22-10 44 0q-22 12-44 0z" fill="#3A2A22"/></svg><b>Tomáš<small>Klasické střihy a holení</small></b></div>
+        <div class="ph rise" style="--img:url(foto/dan.jpg)" role="img" aria-label="Barber Dan"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#D4202F"/><circle cx="150" cy="170" r="130" fill="#F6F4EF" opacity=".12"/><use href="#torzo"/><g style="color:#C98E64"><use href="#tvar"/></g><path d="M90 166C86 104 120 72 150 72s64 32 60 94c-6-30-22-46-60-46s-54 16-60 46z" fill="#16161A"/><path d="M94 200c4 56 108 56 112 0-6 40-30 54-56 54s-50-14-56-54z" fill="#16161A" opacity=".28"/><circle cx="212" cy="212" r="4" fill="#D5A94A"/></svg><b>Dan<small>Fade a moderní styly</small></b></div>
+        <div class="ph rise" style="--img:url(foto/eva.jpg)" role="img" aria-label="Barberka Eva"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#0A1633"/><circle cx="150" cy="170" r="130" fill="#D4202F" opacity=".35"/><use href="#torzo"/><g style="color:#F0C7A3"><use href="#tvar"/></g><path d="M86 192C74 100 126 70 150 72s78 28 64 120c-4-40-20-66-64-66s-60 26-64 66z" fill="#6B3A1E"/><circle cx="150" cy="58" r="26" fill="#6B3A1E"/></svg><b>Eva<small>Vousy a péče o pleť</small></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rise">Naše práce</h2>
+      <div class="gal">
+        <div class="ph rise" style="--img:url(foto/g1.jpg)" role="img" aria-label="Fade střih zezadu"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#10337F"/><path d="M10 400C18 330 80 292 150 292s132 38 140 108z" fill="#0A1633"/><g fill="#E8B98F"><rect x="122" y="235" width="56" height="70"/><circle cx="86" cy="198" r="13"/><circle cx="214" cy="198" r="13"/><ellipse cx="150" cy="190" rx="62" ry="76"/></g><ellipse cx="150" cy="178" rx="65" ry="82" fill="url(#fade)"/></svg></div>
+        <div class="ph rise" style="--img:url(foto/g2.jpg)" role="img" aria-label="Úprava vousů"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#0A1633"/><use href="#torzo"/><g style="color:#C98E64"><use href="#tvar"/></g><path d="M92 204c3 66 113 66 116 0-8 38-24 52-58 52s-50-14-58-52z" fill="#2B1B14"/><path d="M128 232q22-10 44 0q-22 12-44 0z" fill="#2B1B14"/><path d="M90 166C86 104 120 72 150 72s64 32 60 94c-6-30-22-46-60-46s-54 16-60 46z" fill="#16161A"/><use href="#strojek" x="196" y="196" width="64" height="154" transform="rotate(-42 228 273)"/></svg></div>
+        <div class="ph rise" style="--img:url(foto/g3.jpg)" role="img" aria-label="Klasický střih"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#D4202F"/><use href="#torzo"/><g style="color:#F0C7A3"><use href="#tvar"/></g><path d="M88 172C84 108 124 82 160 84c46 2 60 42 52 88-10-36-40-48-72-42-26 4-44 20-52 42z" fill="#3A2A22"/><g transform="translate(212 116) rotate(28)" fill="none" stroke="#F6F4EF" stroke-width="7" stroke-linecap="round"><path d="M0 0L38 110M38 0L0 110"/><circle cx="-6" cy="124" r="13"/><circle cx="44" cy="124" r="13"/></g></svg></div>
+        <div class="ph rise" style="--img:url(foto/g4.jpg)" role="img" aria-label="Holení břitvou"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#10337F"/><use href="#torzo"/><g style="color:#E8B98F"><use href="#tvar"/></g><path d="M90 166C86 104 120 72 150 72s64 32 60 94c-6-30-22-46-60-46s-54 16-60 46z" fill="#16161A"/><g fill="#fff"><circle cx="110" cy="236" r="22"/><circle cx="150" cy="248" r="26"/><circle cx="190" cy="236" r="22"/><circle cx="130" cy="222" r="16"/><circle cx="172" cy="222" r="16"/><circle cx="96" cy="214" r="14"/><circle cx="204" cy="214" r="14"/></g><g transform="translate(222 150) rotate(28)"><rect x="0" y="0" width="14" height="96" rx="5" fill="#D4202F"/><rect x="3" y="-72" width="8" height="76" fill="#D5DAE1"/></g></svg></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="book" id="rezervace">
+    <div class="wrap">
+      <h2 class="rise">Rezervace</h2>
+      <div class="card rise" id="card">
+        <form id="f" novalidate>
+          <div class="step"><h3><span>1</span> Služba</h3><div class="chips" id="cs"></div></div>
+          <div class="step"><h3><span>2</span> Barber</h3><div class="chips" id="cb"></div></div>
+          <div class="step"><h3><span>3</span> Den</h3><div class="chips" id="cd"></div></div>
+          <div class="step"><h3><span>4</span> Čas</h3><div class="chips" id="ct"></div><p class="note" id="tn" style="margin:10px 0 0;color:var(--muted)">Nejdřív vyberte den.</p></div>
+          <div class="step"><h3><span>5</span> Vaše údaje</h3>
+            <div class="fields">
+              <label>Jméno<input name="jmeno" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></label>
+              <label>Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e2"><span class="err" id="e2"></span></label>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Nevyplňovat<input name="web" tabindex="-1" autocomplete="off"></label></div>
+            <p class="note" style="margin:12px 0 0;color:var(--muted)">DEMO UKÁZKA: údaje se nikam neodesílají ani neukládají. Telefon a adresa jsou fiktivní.</p>
+          </div>
+        </form>
+        <aside class="sum" aria-live="polite">
+          <h3>Vaše rezervace</h3>
+          <dl><div><dt>Služba</dt><dd id="s1">Zatím nevybráno</dd></div><div><dt>Barber</dt><dd id="s2">Kdokoliv</dd></div><div><dt>Termín</dt><dd id="s3">Zatím nevybráno</dd></div></dl>
+          <p class="tot" id="s4">0 Kč</p>
+          <button class="btn" type="button" id="go">Potvrdit rezervaci</button>
+          <p class="status" id="st" role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="recenze">
+    <div class="wrap">
+      <h2 class="rise">Co říkají zákazníci</h2>
+      <div class="rev">
+        <div class="rv rise"><div class="st" aria-label="5 z 5">★★★★★</div><p>Nejlepší fade, jaký jsem kdy měl. Přijdu na čas a odcházím za 45 minut hotový.</p><cite>Ondřej M.</cite></div>
+        <div class="rv rise"><div class="st" aria-label="5 z 5">★★★★★</div><p>Holení břitvou je zážitek. Čisto, klid, žádné fronty. Rezervace funguje bez telefonování.</p><cite>Filip R.</cite></div>
+        <div class="rv rise"><div class="st" aria-label="5 z 5">★★★★★</div><p>Vzal jsem tam syna na první střih. Trpělivost a výsledek na jedničku.</p><cite>Petr H.</cite></div>
+      </div>
+      <p class="note rise" style="color:var(--muted)">Ukázkové recenze.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="kontakt">
+    <div class="wrap">
+      <h2 class="rise">Kde nás najdete</h2>
+      <div class="info rise">
+        <div><h3>Adresa</h3><p>Břitva Barber<br>Fiktivní 123<br>Demo město</p></div>
+        <div><h3>Otevírací doba</h3><table><tr><td>Pondělí–Pátek</td><td>9–20 h</td></tr><tr><td>Sobota</td><td>9–16 h</td></tr><tr><td>Neděle</td><td>zavřeno</td></tr></table></div>
+        <div><h3>Jak k nám</h3><p>Adresa studia: Fiktivní 123, Demo město. Telefon: <a href="tel:000000000">000 000 000</a><br>E-mail: <a href="mailto:fiktivni@example.com">fiktivni@example.com</a></p><p style="margin-top:10px"><!-- Dej odkaz na skutečný Instagram klienta. --><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p></div>
+      </div>
+      <!-- Do odkazu dej skutečnou adresu klienta. -->
+      <a class="btn rise" href="#kontakt" target="_blank" rel="noopener">Fiktivní adresa · DEMO</a>
+    </div>
+  </section>
+
+  <section id="otazky">
+    <div class="wrap">
+      <h2 class="rise">Časté otázky</h2>
+      <div class="faq rise">
+        <details><summary>Musím se objednat předem?</summary><p>Doporučujeme to. Termíny jsou na odpoledne a sobotu rychle pryč. Když máte štěstí, vezmeme vás i bez objednání.</p></details>
+        <details><summary>Co když nestihnu přijít?</summary><p>Zavolejte nám nebo napište aspoň den předem. Termín uvolníme někomu dalšímu.</p></details>
+        <details><summary>Stříháte i děti?</summary><p>Ano, od pěti let. Dětský střih trvá asi půl hodiny.</p></details>
+        <details><summary>Můžu platit kartou?</summary><p>Ano, kartou i hotově.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="stripes" aria-hidden="true"></div>
+<footer><div class="wrap"><div class="disp">Břitva Barber</div>Ukázkový web. Název firmy, jména, ceny a údaje jsou vymyšlené. Obrázky strojku a tyče jsou vlastní kresby.</div></footer>
+<a class="btn cta" href="#rezervace">Rezervovat termín</a>
+
+<script>
+  // Sem vlož adresu webhooku z n8n (uzel Webhook, POST). Bez ní běží rezervace v ukázkovém režimu.
+  var WEBHOOK_URL = ""; // DEMO: rezervace se nikam neodesílá.
+
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SERVICES = [
+    { n:"Pánský střih", p:450, m:45, d:"Mytí, střih nůžkami nebo strojkem a styling." },
+    { n:"Střih a vousy", p:690, m:60, d:"Kompletní péče o vlasy i vousy." },
+    { n:"Úprava vousů", p:350, m:30, d:"Tvar, kontury a horký ručník." },
+    { n:"Holení břitvou", p:490, m:40, d:"Klasické holení s horkým ručníkem a péčí." },
+    { n:"Dětský střih", p:320, m:30, d:"Pro kluky od pěti let." }
+  ];
+  var BARBERS = ["Kdokoliv", "Tomáš", "Dan", "Eva"];
+  var sel = { s:null, b:0, d:null, t:null }, sending = false;
+  var f = document.getElementById("f"), go = document.getElementById("go"), st = document.getElementById("st");
+
+  // Ceník
+  document.getElementById("svc").innerHTML = SERVICES.map(function (x) {
+    return '<li class="rise"><span class="n">' + x.n + '</span><span class="p">' + x.p + ' Kč</span><small>' + x.d + ' · ' + x.m + ' min</small></li>';
+  }).join("");
+
+  function chips(id, items, onPick, pressed) {
+    var box = document.getElementById(id);
+    box.innerHTML = "";
+    items.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = it.label; b.disabled = !!it.off;
+      if (it.off) { b.title = "Obsazeno"; b.setAttribute("aria-label", it.label + ", obsazeno"); }
+      b.setAttribute("aria-pressed", pressed === i ? "true" : "false");
+      b.addEventListener("click", function () { onPick(i); });
+      box.appendChild(b);
+    });
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h; }
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+
+  // Dny: příštích 10 dní bez nedělí
+  var days = [], t0 = new Date();
+  for (var i = 1; days.length < 10; i++) {
+    var d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i);
+    if (d.getDay() !== 0) { days.push(d); }
+  }
+  function slotsFor(d) {
+    var end = d.getDay() === 6 ? 16 : 20, out = [];
+    for (var h = 9; h < end; h++) { [0, 30].forEach(function (m) { out.push(("0" + h).slice(-2) + ":" + ("0" + m).slice(-2)); }); }
+    return out;
+  }
+  function drawService() { chips("cs", SERVICES.map(function (x) { return { label: x.n + " · " + x.p + " Kč" }; }), function (i) { sel.s = i; sel.t = null; refresh(); }, sel.s); }
+  function drawBarber() { chips("cb", BARBERS.map(function (x) { return { label: x }; }), function (i) { sel.b = i; sel.t = null; refresh(); }, sel.b); }
+  function drawDays() {
+    chips("cd", days.map(function (d) { return { label: d.toLocaleDateString("cs-CZ", { weekday:"short", day:"numeric", month:"numeric" }) }; }),
+      function (i) { sel.d = i; sel.t = null; refresh(); }, sel.d);
+  }
+  function drawTimes() {
+    var note = document.getElementById("tn");
+    if (sel.d === null) { document.getElementById("ct").innerHTML = ""; note.textContent = "Nejdřív vyberte den."; note.style.display = ""; return; }
+    var d = days[sel.d], sl = slotsFor(d);
+    var k = sel.s === null ? 1 : Math.ceil(SERVICES[sel.s].m / 30);
+    function busy(t) { return hash(iso(d) + t + BARBERS[sel.b]) % 100 < 30; }
+    var items = sl.map(function (t, i) {
+      for (var j = 0; j < k; j++) { if (i + j >= sl.length || busy(sl[i + j])) { return { label: t, off: true }; } }
+      return { label: t, off: false };
+    });
+    var free = items.filter(function (x) { return !x.off; }).length;
+    chips("ct", items, function (i) { sel.t = sl[i]; refresh(); }, sl.indexOf(sel.t));
+    note.textContent = free ? "" : "V tento den už není volný termín pro vybranou službu. Zkuste jiný den nebo jiného barbera.";
+    note.style.display = free ? "none" : "";
+  }
+
+  // Validace
+  function nameOk() { return f.elements.jmeno.value.trim().length >= 2; }
+  function telOk() { return f.elements.telefon.value.replace(/\D/g, "").length >= 9; }
+  function missing() {
+    if (sel.s === null) { return "Vyberte službu."; }
+    if (sel.d === null) { return "Vyberte den."; }
+    if (!sel.t) { return "Vyberte čas."; }
+    if (!nameOk() || !telOk()) { return "Doplňte jméno a telefon."; }
+    return "";
+  }
+  function updateGo() { if (sending) { return; } var m = missing(); go.disabled = !!m; st.textContent = m; }
+  function field(input, ok, msg, errId) {
+    var e = document.getElementById(errId);
+    if (ok) { input.removeAttribute("aria-invalid"); e.textContent = ""; } else { input.setAttribute("aria-invalid", "true"); e.textContent = msg; }
+  }
+  f.elements.jmeno.addEventListener("blur", function () { field(this, nameOk(), "Napište prosím své jméno.", "e1"); });
+  f.elements.telefon.addEventListener("blur", function () { field(this, telOk(), "Telefon má mít aspoň 9 číslic.", "e2"); });
+  f.elements.jmeno.addEventListener("input", function () { if (nameOk()) { field(this, true, "", "e1"); } updateGo(); });
+  f.elements.telefon.addEventListener("input", function () { if (telOk()) { field(this, true, "", "e2"); } updateGo(); });
+  f.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  function refresh() {
+    drawService(); drawBarber(); drawDays(); drawTimes();
+    var s = sel.s === null ? null : SERVICES[sel.s];
+    document.getElementById("s1").textContent = s ? s.n + " (" + s.m + " min)" : "Zatím nevybráno";
+    document.getElementById("s2").textContent = BARBERS[sel.b];
+    document.getElementById("s3").textContent = sel.d !== null && sel.t ? days[sel.d].toLocaleDateString("cs-CZ", { weekday:"long", day:"numeric", month:"long" }) + " v " + sel.t : "Zatím nevybráno";
+    document.getElementById("s4").textContent = (s ? s.p : 0) + " Kč";
+    updateGo();
+  }
+  refresh();
+
+  go.addEventListener("click", function () {
+    if (missing() || f.elements.web.value) { return; }
+    var jmeno = f.elements.jmeno.value.trim();
+    var data = new FormData();
+    data.append("sluzba", SERVICES[sel.s].n); data.append("barber", BARBERS[sel.b]);
+    data.append("datum", iso(days[sel.d])); data.append("cas", sel.t);
+    data.append("jmeno", jmeno); data.append("telefon", f.elements.telefon.value);
+    sending = true; go.disabled = true; st.textContent = "Odesílám…";
+    function done(demo) {
+      document.getElementById("card").innerHTML = '<div class="ok"><h3 tabindex="-1">Hotovo, ' + jmeno.replace(/[<>&"]/g, "") + '!</h3><p>Rezervace: ' + SERVICES[sel.s].n + ', ' +
+        days[sel.d].toLocaleDateString("cs-CZ", { weekday:"long", day:"numeric", month:"long" }) + ' v ' + sel.t + '.</p>' +
+        (demo ? '<p class="note" style="color:var(--muted)">Ukázkový režim: rezervace se zatím nikam neodesílá.</p>' : '<p>Potvrzení vám pošleme na telefon.</p>') +
+        '<button class="btn" type="button" onclick="location.reload()">Nová rezervace</button></div>';
+      document.querySelector("#card h3").focus();
+    }
+    if (WEBHOOK_URL.indexOf("http") !== 0) { done(true); return; }
+    fetch(WEBHOOK_URL, { method:"POST", body:data })
+      .then(function (r) { if (!r.ok) { throw new Error("x"); } done(false); })
+      .catch(function () { sending = false; updateGo(); st.textContent = "Demo rezervace nebyla odeslána. Kontakt: 000 000 000."; go.disabled = false; });
+  });
+
+  // Objevování prvků
+  var rise = document.querySelectorAll(".rise");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (a) { a.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    rise.forEach(function (el) { io.observe(el); });
+  } else { rise.forEach(function (el) { el.classList.add("in"); }); }
+
+  // Scroll: pruh průběhu, otáčení strojků, tlačítko na mobilu
+  var tick = false;
+  function onScroll() {
+    var y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    document.querySelector(".bar").style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    if (!reduce) {
+      document.querySelectorAll("[data-rot]").forEach(function (el) {
+        var r = el.getBoundingClientRect(), p = (vh - r.top) / (vh + r.height);
+        el.style.transform = "rotate(" + (Number(el.dataset.rot) + (p - 0.5) * 50) + "deg)";
+      });
+    }
+    var book = document.getElementById("rezervace").getBoundingClientRect();
+    document.querySelector(".cta").classList.toggle("on", y > vh * 0.8 && (book.top > vh * 0.6 || book.bottom < vh * 0.3));
+    tick = false;
+  }
+  addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+</script>
+</body>
+</html>
