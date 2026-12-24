@@ -329,7 +329,7 @@
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function mix(a, b, t) { return a + (b - a) * t; }
   function money(n) { return Number(n).toLocaleString("cs-CZ").replace(/\s/g, "\u00a0") + "\u00a0Kč"; }
-  function esc(t) { return String(t).replace(/[<>&"]/g, ""); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
   var SERV = [
     { n:"Masáž šíje a ramen", m:30, p:490, d:"Uvolnění ztuhlého krku a ramen po práci u počítače." },

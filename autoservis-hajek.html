@@ -313,7 +313,7 @@
   var QUOTE = { ano: "V pohodě, to zvládneme.", opatrne: "Podíváme se na to.", ne: "Zavolejte, pomůžeme vám." };
   var cur = null;
   function kc(n) { return n.toLocaleString("cs-CZ").replace(/\s/g, "\u00a0"); }
-  function esc(t) { return String(t).replace(/[<>&"]/g, ""); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
   var list = document.getElementById("sy");
   SY.forEach(function (y, i) {
